@@ -1,6 +1,6 @@
 # Status
 
-Sole status owner for `pantry`. Software status uses `proposed`, `implemented`, `exercised`, and `measured`. Recipe status uses `proposed`, `cooked`, and `tuned`. Claims below link their verification evidence and note what remains unverified.
+Sole status owner for `pantry`. Software status uses `proposed`, `implemented`, `exercised`, and `measured`. Recipe status uses `proposed`, `cooked`, and `tuned`. Claims below link their verification evidence and note what remains unverified. Recipe rows are exempt from the machine-receipt link: a recipe's evidence is a dated tasting log, not a test run.
 
 ## Components
 
@@ -14,4 +14,4 @@ Sole status owner for `pantry`. Software status uses `proposed`, `implemented`, 
 
 | Recipe | Status | Pantry fit | Notes |
 | --- | --- | --- | --- |
-| [cremini-yolk-glaze-pasta](../recipes/cremini-yolk-glaze-pasta.md) | proposed | Ready with confirmed stock (cremini, pasta, eggs, real Parmigiano-Reggiano, beef tallow, garlic, black pepper, olive oil, optional Costco pesto) plus `assumed_staple` kosher salt | One-pot Dutch oven workflow in 3-stage Pantry Flow Notation (measurement-free `## Cook` prose split into prep/par-boil, sauce base, and one-pot finish, with `## Reference quantities` at bottom); not yet kitchen-cooked or tasted |
+| [cremini-yolk-glaze-pasta](../recipes/cremini-yolk-glaze-pasta.md) | proposed | Ready with confirmed stock (cremini, pasta, eggs, real Parmigiano-Reggiano, beef tallow, garlic, black pepper, olive oil) plus `assumed_staple` kosher salt and optional acid brightener | One-pot Dutch oven workflow in 3-stage Pantry Flow Notation (measurement-free `## Cook` prose split into prep/par-boil, sauce base, and one-pot finish, with `## Reference quantities` at bottom); pesto is excluded rather than used; not yet kitchen-cooked or tasted |
