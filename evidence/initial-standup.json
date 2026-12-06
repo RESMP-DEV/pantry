@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-06T05:35:23Z",
+  "claim": "Initial Lapis-structured pantry repository stand-up passes quality, pantry schema/recipe validation, fast unit tests, and complete subprocess tests.",
+  "source_revision": "ba7f835a58029a4274a61885cfec9b9da1462d71",
+  "dirty": false,
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.15.2 (pytest runner 3.12.16)"
+  },
+  "commands": [
+    {
+      "command": "just quality",
+      "exit_code": 0,
+      "summary": "7/7 checks passed (claude-symlink, required-files, gitignore, forbidden-paths, ruff-check, ruff-format-check, pytest-fast 10 passed)"
+    },
+    {
+      "command": "just pantry-check",
+      "exit_code": 0,
+      "summary": "2/2 checks passed (16 pantry items validated; cremini-yolk-glaze-pasta valid with status=proposed and 3 variants)"
+    },
+    {
+      "command": "just test-fast",
+      "exit_code": 0,
+      "summary": "10 passed, 3 deselected in 0.04s"
+    },
+    {
+      "command": "just test-complete",
+      "exit_code": 0,
+      "summary": "3 passed, 10 deselected in 0.30s"
+    }
+  ],
+  "non_claims": [
+    "Does not prove physical kitchen stock accuracy for assumed_staple items.",
+    "Does not prove stovetop emulsion execution or flavor balance; cremini-yolk-glaze-pasta remains status=proposed until cooked and logged."
+  ],
+  "passed": true
+}
