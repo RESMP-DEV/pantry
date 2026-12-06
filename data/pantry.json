@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-05",
+  "notes": "Initial pantry baseline captured during the cremini mushroom pasta build. Items marked assumed_staple are common kitchen staples not explicitly confirmed in the session; update status as you verify your shelves.",
+  "items": [
+    {
+      "id": "cremini_mushrooms",
+      "name": "Cremini mushrooms (or generic button mushrooms)",
+      "category": "produce",
+      "status": "confirmed_on_hand",
+      "default_unit": "g",
+      "notes": "Baseline everyday mushroom category; baby bella or white button are direct swaps."
+    },
+    {
+      "id": "dried_morels",
+      "name": "Dried morel mushrooms",
+      "category": "dried_goods",
+      "status": "reserve",
+      "default_unit": "g",
+      "notes": "Held in reserve for optional umami-boosted variants; rehydrate in hot water and strain grit before using soaking liquid."
+    },
+    {
+      "id": "small_pasta",
+      "name": "Small shaped pasta (orecchiette, casarecce, fusilli, radiatori, gemelli, or farfalle)",
+      "category": "pasta",
+      "status": "confirmed_on_hand",
+      "default_unit": "g",
+      "notes": "Preferred for light emulsified mushroom glazes because ridges and cups catch browned mushroom pieces."
+    },
+    {
+      "id": "angel_hair_pasta",
+      "name": "Angel hair pasta (capellini)",
+      "category": "pasta",
+      "status": "confirmed_on_hand",
+      "default_unit": "g",
+      "notes": "Needs higher pasta-water ratio and shorter boil (90s early) to prevent clumping in egg-yolk emulsions."
+    },
+    {
+      "id": "eggs",
+      "name": "Large eggs",
+      "category": "dairy_eggs",
+      "status": "confirmed_on_hand",
+      "default_unit": "count",
+      "notes": "Yolks provide emulsified silkiness without heavy cream."
+    },
+    {
+      "id": "animal_fat",
+      "name": "Savory animal fat (duck fat, beef tallow, schmaltz, lard, or unsalted butter)",
+      "category": "fats",
+      "status": "confirmed_on_hand",
+      "default_unit": "tbsp",
+      "notes": "Replaces bacon's savory depth during the mushroom sear. If using butter, add after moisture evaporates so milk solids brown cleanly instead of scorching."
+    },
+    {
+      "id": "olive_oil",
+      "name": "Extra-virgin olive oil (or neutral plant oil)",
+      "category": "fats",
+      "status": "confirmed_on_hand",
+      "default_unit": "tbsp",
+      "notes": "Pairs with animal fat for high-heat browning and loosening finishing accents."
+    },
+    {
+      "id": "costco_pesto",
+      "name": "Costco (Kirkland Signature) basil pesto",
+      "category": "condiments",
+      "status": "confirmed_on_hand",
+      "default_unit": "tsp",
+      "notes": "Contains basil, sunflower/olive oil, Parmigiano-Reggiano, Pecorino Romano, pine nuts, garlic, and salt. Use sparingly as an aromatic-cheesy accent rather than the main sauce."
+    },
+    {
+      "id": "kosher_salt",
+      "name": "Kosher salt",
+      "category": "staples",
+      "status": "assumed_staple",
+      "default_unit": "tsp",
+      "notes": "For pasta boiling water (~1% salinity, ~10 g per liter) and mushroom finishing."
+    },
+    {
+      "id": "black_pepper",
+      "name": "Freshly cracked black pepper",
+      "category": "staples",
+      "status": "assumed_staple",
+      "default_unit": "tsp",
+      "notes": "Coarsely cracked; bloomed briefly in the hot mushroom fat for carbonara-adjacent aromatic bite."
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic cloves (optional)",
+      "category": "produce",
+      "status": "assumed_staple",
+      "default_unit": "clove",
+      "notes": "Optional; thinly sliced or lightly smashed and infused gently after mushrooms brown."
+    },
+    {
+      "id": "hard_aged_cheese",
+      "name": "Grated Parmigiano-Reggiano or Pecorino (optional)",
+      "category": "dairy_eggs",
+      "status": "assumed_staple",
+      "default_unit": "g",
+      "notes": "Optional stabilizer for the yolk glaze; if omitted, the Kirkland pesto accent still contributes aged cheese notes."
+    },
+    {
+      "id": "acid_brightener",
+      "name": "Lemon juice or dry white wine / vinegar splash (optional)",
+      "category": "staples",
+      "status": "assumed_staple",
+      "default_unit": "tsp",
+      "notes": "Optional tiny splash at the end to lift the animal fat and earthy mushrooms."
+    },
+    {
+      "id": "heavy_cream",
+      "name": "Heavy cream",
+      "category": "dairy_eggs",
+      "status": "explicitly_absent",
+      "default_unit": "ml",
+      "notes": "Not stocked and intentionally excluded from mushroom pasta builds."
+    },
+    {
+      "id": "tomatoes",
+      "name": "Tomatoes (fresh, canned, or paste)",
+      "category": "produce",
+      "status": "explicitly_absent",
+      "default_unit": "g",
+      "notes": "Not on hand; avoid tomato-based sauces."
+    },
+    {
+      "id": "bacon",
+      "name": "Bacon, pancetta, or guanciale",
+      "category": "proteins",
+      "status": "explicitly_absent",
+      "default_unit": "g",
+      "notes": "Not on hand; use savory animal fat plus hard-seared mushrooms (or optional dried morels) for depth instead."
+    }
+  ]
+}

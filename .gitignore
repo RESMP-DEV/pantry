@@ -1,0 +1,34 @@
+# Local semantic indexes and agent state (shared instructions stay tracked).
+.sindexer/
+/.worktrees/
+/.codex/
+/.claude/
+/.qoder/
+
+# Machine-generated verification receipts and runtime state. Sanitized evidence/ is tracked.
+/build/
+/runtime/
+/.cache/
+
+# Python environments and caches.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ty_cache/
+
+# Local credentials and environment files.
+.env
+.env.*
+!.env.example
+
+# OS and editor artifacts.
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+*~

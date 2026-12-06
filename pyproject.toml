@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+testpaths = ["scripts/tests"]
+markers = [
+  "complete: subprocess, live-filesystem, and end-to-end verification tests",
+]

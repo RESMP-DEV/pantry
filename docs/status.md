@@ -1,0 +1,17 @@
+# Status
+
+Sole status owner for `pantry`. Software status uses `proposed`, `implemented`, `exercised`, and `measured`. Recipe status uses `proposed`, `cooked`, and `tuned`. Claims below link their verification evidence and note what remains unverified.
+
+## Components
+
+| Component | Status | Evidence | Remaining / non-claims |
+| --- | --- | --- | --- |
+| Repository scaffold and hygiene gate (`scripts/check_quality.py`) | exercised | [evidence/initial-standup.json](../evidence/initial-standup.json) | Mechanical checks verify layout, symlink, Ruff lint/format, and unit tests; they do not evaluate prose quality or culinary balance |
+| Pantry inventory and recipe validator (`scripts/check_pantry.py`) | exercised | [evidence/initial-standup.json](../evidence/initial-standup.json) | Validates schema, ingredient IDs, exclusion rules, and scaling sanity; does not verify real kitchen stock levels |
+| CLI dispatcher and recipe scaler (`scripts/pantry.py`, `justfile`) | exercised | [evidence/initial-standup.json](../evidence/initial-standup.json) | Subprocess tests exercise `quality`, `check`, `inventory`, `recipes`, and `show`; no interactive TUI or stock-mutation verb implemented |
+
+## Recipes
+
+| Recipe | Status | Pantry fit | Notes |
+| --- | --- | --- | --- |
+| [cremini-yolk-glaze-pasta](../recipes/cremini-yolk-glaze-pasta.md) | proposed | Ready with confirmed stock (plus `assumed_staple` salt, pepper, optional garlic/cheese) | Authored from pantry constraints (no cream, no tomatoes, no bacon, restrained pesto); not yet kitchen-cooked or tasted |

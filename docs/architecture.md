@@ -1,0 +1,48 @@
+# Architecture and plan
+
+This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns what is implemented, exercised, or kitchen-tested, and [evidence/](../evidence/) owns durable sanitized receipts.
+
+## Philosophy and priority ordering
+
+`pantry` exists to make cooking from real on-hand ingredients repeatable, honest, and easy to iterate on. Priority order is strict:
+
+1. **Culinary clarity and accuracy**: exact ratios, thermal technique, and honest separation between proposed ideas and cooked/tuned recipes come first.
+2. **Single-source pantry integrity**: one canonical pantry file (`data/pantry.json`) and one canonical file per recipe (`recipes/<slug>.md`) with machine-checked cross-references so recipes never drift from stocked ingredients or explicit exclusions.
+3. **Low-friction kitchen ergonomics**: fast terminal lookup, scaling by servings or anchor weight (such as dried pasta grams), and zero third-party runtime dependencies.
+4. **Future tooling restraint**: no web UI, database server, or external API integration until the local text-and-CLI loop proves insufficient.
+
+## Ownership table
+
+| Concern | Canonical owner | Boundary |
+| --- | --- | --- |
+| Pantry state and ingredient metadata | `data/pantry.json` | Owns canonical ingredient IDs, categories, stock status (`confirmed_on_hand`, `reserve`, `assumed_staple`, `explicitly_absent`), and notes |
+| Recipe specifications and technique | `recipes/<slug>.md` | One file per recipe; `+++` TOML frontmatter owns structured metadata, ingredients, ratios, exclusions, and status; Markdown body owns method, variations, and tasting log |
+| Command dispatch and kitchen rendering | `scripts/pantry.py` | Thin CLI invoked by `justfile`; handles `quality`, `check`, `test-fast`, `test-complete`, `format`, `inventory`, `recipes`, and `show` |
+| Repository hygiene verification | `scripts/check_quality.py` | Verifies `CLAUDE.md` symlink, canonical docs, `.gitignore` invariants, absence of `.github/workflows`, Ruff lint/format, and fast unit tests |
+| Pantry and recipe domain verification | `scripts/check_pantry.py` | Verifies JSON/TOML schemas, ingredient ID resolution, exclusion conflicts, scaling math sanity, and stock-coverage diagnostics |
+| Current implementation and recipe status | `docs/status.md` | Sole status table linking code, tests, and evidence receipts |
+
+## Open choices
+
+| Topic | Current position | Decision gate |
+| --- | --- | --- |
+| Pantry stock updates | Hand-edited JSON in `data/pantry.json` | Add an `inventory set` CLI subcommand only after at least three real stock-update edits feel tedious |
+| Recipe scaling units | Grams for solids and pasta, teaspoons/tablespoons/milliliters for liquids and accents, whole counts for eggs | Standardize dual metric/volume conversions only after cooking at least three recipes from `just show` |
+| Variant representation | Variants documented inside the flagship recipe file and declared as structured `variants` entries in frontmatter | Split a variant into its own `recipes/<slug>.md` only once it diverges in base technique or pantry set enough to deserve independent scaling |
+| Nutritional or macro tracking | Out of scope | Do not add nutrition tables unless explicitly requested for a meal-planning milestone |
+
+## Chronological work log
+
+### 2026-12-05: Initial Lapis stand-up and cremini pasta build
+
+- Created `pantry` on the Lapis repository structure with `AGENTS.md`, relative `CLAUDE.md` symlink, single plan (`docs/architecture.md`), single status owner (`docs/status.md`), procedure file (`CONTRIBUTING.md`), thin `justfile`, dispatcher (`scripts/pantry.py`), domain checkers (`scripts/check_quality.py`, `scripts/check_pantry.py`), and two-tier tests (`scripts/tests/`).
+- Seeded `data/pantry.json` from the user's current pantry snapshot: cremini mushrooms, dried morels (reserve), pasta shapes, animal and plant fats, eggs, Costco (Kirkland Signature) basil pesto, basic dry-pantry staples marked `assumed_staple`, and explicit absences (`heavy_cream`, `tomatoes`, `bacon`).
+- Authored `recipes/cremini-yolk-glaze-pasta.md` (status: `proposed`) with the flagship brown-butter/animal-fat seared cremini + starchy egg-yolk glaze + restrained pesto-oil accent, plus two structured variants: dried-morel umami upgrade and crisp-pan angel hair variation.
+
+## Contracts to preserve
+
+- `AGENTS.md` is the sole instruction file; `CLAUDE.md` stays a relative symlink to `AGENTS.md`.
+- `scripts/pantry.py` and `scripts/check_*.py` run on stdlib Python 3.11+ without virtualenvs or third-party packages.
+- Every `check_*.py` run unlinks `build/reports/<mode>/receipt.json` before executing and writes a structured receipt on both pass and failure, including an explicit `scope` field stating what the check does not prove.
+- Every recipe references only canonical ingredient IDs defined in `data/pantry.json`, and `check_pantry.py` fails if an excluded ingredient appears in a recipe's required ingredients.
+- No `.github/workflows/` files are added; verification runs locally.
