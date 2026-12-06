@@ -6,13 +6,46 @@
 
 `AGENTS.md` is the sole canonical instruction file. `CLAUDE.md` must remain a relative symlink to `AGENTS.md`; `scripts/check_quality.py` enforces this mechanically. Do not add parallel instruction, roadmap, component-summary, or speculative root directories (`reports/`, `tasks/`, `archives/`, `logs/`, `agent_workspace/`).
 
+## Freestyle posture
+
+`pantry` is a personal, taste-driven recipe repo, not a product codebase. It keeps the checks that carry real information and relaxes the ceremony that costs more than it returns here. Where this section conflicts with a general agent-workflow rule for work inside this repo, this section wins.
+
+Kept, because each is cheap and load-bearing:
+
+- Single instruction authority, with `CLAUDE.md` as a relative symlink.
+- Stdlib-only runtime and the thin `justfile` dispatcher.
+- Ingredient IDs resolving to `data/pantry.json`, and exclusion parity.
+- Pantry Flow Notation shape: measurement-free `## Cook` prose before `## Reference quantities`.
+- No `.github/workflows/`; verification runs locally.
+- Machine-readable receipts for schema, format, CLI, and tooling changes.
+
+Relaxed here, with the reason:
+
+- A worktree only when two agents actually work this repo concurrently; a single-owner edit stays on `main`, because one checkout and no parallel stream means the worktree rule bought nothing.
+- Recipe-content-only changes (prose, quantities, a variant, a tasting note) need a passing `just pantry-check`, not a fresh receipt per run. Receipts stay required for schema, format, CLI, and tooling changes.
+- No split-before-read and no mid-session ledger gating inside this repo; `.agent-exemptions.json` opts this repo out of those two gates, and the opt-out is logged rather than silent.
+- Recipe rows in `docs/status.md` carry no machine-receipt link; a recipe's evidence is a dated tasting log.
+- One non-authority notebook, `docs/kitchen-notes.md`, is sanctioned for cross-recipe kitchen knowledge such as heat retention, hold times, and substitution lessons. It is not a second plan or status file, and nothing routes to it as authority.
+- Culinary prose is never machine-gated. The checkers police structure and IDs only; no automated tier evaluates technique, balance, or taste, and none should try.
+- Decision records are proportional: the full format for schema, format, and CLI changes, one dated line for a recipe-content change.
+
+## Ingredient handling
+
+- Do not document a standard ingredient before using it. Baseline notes on salt, oil, eggs, pasta, and the like are not a prerequisite for work; `data/pantry.json` records what is on hand, not a literature review.
+- When suggesting combinations, assume there is plausibly some of an ingredient on hand. Suggesting a use for a pantry item is not a claim that it is in stock, and a suggestion must not be refused on a stock-status technicality. Only an `exclusions` entry is a hard rule, because that is a dish decision rather than a shelf fact.
+- Never spend a scarce or handmade ingredient as a minor filler. Use it where it is the point of the dish. The cremini recipe is the worked example: pesto was an optional accent, it wasted the jar, and it is now an exclusion rather than an ingredient.
+
+## Hook exemptions
+
+`.agent-exemptions.json` at the repo root opts this repo out of specific machine gates, by name and with a reason. Only the gates named there are affected, every exempted block is appended to `~/.local/share/agent-receipts/repo-exemptions.jsonl`, and the two zero-bypass gates (skills and AppleScript automation) are never exemptable. Add an exemption only when a gate actually blocks work here, and name the blocked work in the reason.
+
 ## Honesty and scope-gating
 
 - An investigation or recipe-brainstorming task is not authorization to build unrequested tools or web apps.
 - A quality or maintenance task does not authorize feature wiring or pantry-schema redesigns.
 - Keep mocks, placeholder ingredients, and un-cooked recipes labeled until replaced or exercised.
 - Status distinguishes `implemented`, `exercised`, `measured`, and `proposed` for software components, and `proposed`, `cooked`, and `tuned` for recipes. A recipe authored in Markdown is `proposed`, never `cooked`, until an actual kitchen run and tasting log are recorded.
-- Decision records and receipts must carry the claim, pinned revision hash and dirty flag, exact command and result, receipt path, and explicit non-claims naming what the run does not prove.
+- Decision records for schema, format, and CLI changes carry the claim, pinned revision hash and dirty flag, exact command and result, receipt path, and explicit non-claims naming what the run does not prove. A recipe-content change records one dated line in the plan's work log instead.
 
 ## Establish context
 
@@ -32,9 +65,9 @@
 
 ## Coordination rules
 
-- One worktree per implementation agent under the primary checkout's ignored `.worktrees/` directory, created only after the shared scaffold is committed.
+- Create a worktree only when two agents work this repo concurrently; otherwise stay on `main`. Worktrees, when needed, live under the primary checkout's ignored `.worktrees/` directory.
 - A worker's green local test run is never integration acceptance; verify the combined tree with `just quality`, `just pantry-check`, and `just test-complete`.
-- Machine-generated receipts live in ignored `build/reports/<mode>/receipt.json` and are unlinked at startup so an interrupted run cannot leave a stale PASS. Durable sanitized receipts live in tracked `evidence/`.
+- Machine-generated receipts live in ignored `build/reports/<mode>/receipt.json` and are unlinked at startup so an interrupted run cannot leave a stale PASS. Durable sanitized receipts live in tracked `evidence/`. Receipts are required for schema, format, CLI, and tooling changes; a recipe-content-only change needs a passing `just pantry-check` and no fresh receipt.
 
 ## Contracts to preserve
 

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "reason": "pantry is a personal, taste-driven recipe repo. It keeps the checks that carry real information and opts out of workflow ceremony that costs more than it returns here; see the Freestyle posture section of AGENTS.md.",
+  "gates": {
+    "delegation-gate": {
+      "enabled": false,
+      "why": "A split-before-read requirement blocks ordinary prose and recipe work in a single-owner repo that has no worker fleet to protect."
+    },
+    "task-ledger-hook": {
+      "enabled": false,
+      "why": "Mid-session idea intake and reconciliation is ceremony with no reader in a personal recipe repo."
+    },
+    "ah-require-toolbelt": {
+      "enabled": true,
+      "why": "Kept: raw-shell hygiene is cheap, and a per-command marker already exists for a justified exception."
+    },
+    "agent-receipts-enforce": {
+      "enabled": true,
+      "why": "Kept: this repo still wants receipts for schema, format, CLI, and tooling changes."
+    }
+  }
+}

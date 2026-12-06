@@ -52,6 +52,12 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 - Updated `scripts/check_pantry.py` to enforce the `## Cook` single-block measurement-free rule and bottom `## Reference quantities` placement mechanically, and updated `scripts/pantry.py show` to print the cook narrative before scaled reference quantities.
 - Refined `## Cook` in `recipes/cremini-yolk-glaze-pasta.md` into three clean stage paragraphs: (1) compact salted water, prep, 2-minutes-before-al-dente par-boil, and reserving starchy water; (2) returning the empty Dutch oven to the heat (keeping starchy water at hand), dry-starting cremini, tallow sear, pepper, off-burner garlic, and deglaze sauce base; and (3) re-adding the resting pasta for the off-burner Parmigiano-yolk finish.
 
+### 2026-12-05: Pesto removed, freestyle posture and gate exemptions adopted
+
+- Removed `costco_pesto` from `recipes/cremini-yolk-glaze-pasta.md` entirely: the optional ingredient block, the plating accent, the `integrated-sage-glaze` variant, and its reference-quantity line are gone, and `costco_pesto` now sits in the recipe `exclusions` so `scripts/check_pantry.py` rejects a future reintroduction as a required ingredient. Brightness now comes from the already-listed optional `acid_brightener` at the deglaze and at plating; `data/pantry.json` is unchanged because the jar is still on hand and still tracked as inventory.
+- Adopted an explicit freestyle posture in `AGENTS.md`: this repo keeps the checks that carry real information (single instruction authority, stdlib-only runtime, ingredient-ID resolution, exclusion parity, Pantry Flow Notation shape, no workflows) and relaxes the ceremony that costs more than it returns here (per-agent worktrees, per-run receipts for recipe-content-only edits, split-before-read and mid-session ledger gating).
+- Added `.agent-exemptions.json` at the repo root and recorded two ingredient-handling rules in `AGENTS.md`: standard ingredients need no baseline documentation before use, combination suggestions assume plausible on-hand stock rather than being refused on a stock-status technicality, and a scarce or handmade ingredient is never spent as a minor filler. The pesto decision is the worked example.
+
 ## Contracts to preserve
 
 - `AGENTS.md` is the sole instruction file; `CLAUDE.md` stays a relative symlink to `AGENTS.md`.
