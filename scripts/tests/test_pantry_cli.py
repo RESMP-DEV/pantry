@@ -45,6 +45,24 @@ def _copy_repo_fixture(root: Path) -> Path:
     return root
 
 
+def _copy_repo_tree(dest: Path) -> Path:
+    """Copy the whole repository into dest so a run cannot touch real receipts."""
+    shutil.copytree(
+        ROOT,
+        dest,
+        ignore=shutil.ignore_patterns(
+            ".git",
+            "build",
+            ".worktrees",
+            "__pycache__",
+            ".pytest_cache",
+            ".ruff_cache",
+        ),
+        symlinks=True,
+    )
+    return dest
+
+
 def _version_of(interpreter: str) -> str | None:
     """Return the version reported by interpreter, or None when unusable."""
     proc = subprocess.run(
@@ -94,16 +112,20 @@ def test_format_qty_clean_output() -> None:
 
 
 @pytest.mark.complete
-def test_cli_check_and_quality_subprocesses_write_receipts() -> None:
+def test_cli_check_and_quality_subprocesses_write_receipts(tmp_path: Path) -> None:
+    # The subprocesses must run against a throwaway copy: running them in the
+    # real root would overwrite build/reports/ with a test-generated receipt.
+    repo = _copy_repo_tree(tmp_path / "repo")
+
     check_proc = subprocess.run(
         [sys.executable, "scripts/pantry.py", "check"],
-        cwd=ROOT,
+        cwd=repo,
         capture_output=True,
         text=True,
         check=False,
     )
     assert check_proc.returncode == 0, check_proc.stdout + check_proc.stderr
-    check_receipt = ROOT / "build" / "reports" / "pantry-check" / "receipt.json"
+    check_receipt = repo / "build" / "reports" / "pantry-check" / "receipt.json"
     assert check_receipt.is_file()
     payload = json.loads(check_receipt.read_text(encoding="utf-8"))
     assert payload["passed"] is True
@@ -111,13 +133,13 @@ def test_cli_check_and_quality_subprocesses_write_receipts() -> None:
 
     qual_proc = subprocess.run(
         [sys.executable, "scripts/pantry.py", "quality", "--skip-tests"],
-        cwd=ROOT,
+        cwd=repo,
         capture_output=True,
         text=True,
         check=False,
     )
     assert qual_proc.returncode == 0, qual_proc.stdout + qual_proc.stderr
-    qual_receipt = ROOT / "build" / "reports" / "quality" / "receipt.json"
+    qual_receipt = repo / "build" / "reports" / "quality" / "receipt.json"
     assert qual_receipt.is_file()
     q_payload = json.loads(qual_receipt.read_text(encoding="utf-8"))
     assert q_payload["passed"] is True
