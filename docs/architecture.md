@@ -8,7 +8,7 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 
 1. **Culinary clarity and accuracy**: exact ratios, thermal technique, and honest separation between proposed ideas and cooked/tuned recipes come first.
 2. **Single-source pantry integrity**: one canonical pantry file (`data/pantry.json`) and one canonical file per recipe (`recipes/<slug>.md`) with machine-checked cross-references so recipes never drift from stocked ingredients or explicit exclusions.
-3. **Low-friction kitchen ergonomics**: fast terminal lookup, scaling by servings or anchor weight (such as dried pasta grams), and zero third-party runtime dependencies.
+3. **Low-friction kitchen ergonomics**: fast terminal lookup, scaling by servings or anchor amount (`--anchor`), everyday kitchen units (no grams for savory cooking), and zero third-party runtime dependencies.
 4. **Future tooling restraint**: no web UI, database server, or external API integration until the local text-and-CLI loop proves insufficient.
 
 ## Ownership table
@@ -27,7 +27,7 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 | Topic | Current position | Decision gate |
 | --- | --- | --- |
 | Pantry stock updates | Hand-edited JSON in `data/pantry.json` | Add an `inventory set` CLI subcommand only after at least three real stock-update edits feel tedious |
-| Recipe scaling units | Grams for solids and pasta, teaspoons/tablespoons/milliliters for liquids and accents, whole counts for eggs | Standardize dual metric/volume conversions only after cooking at least three recipes from `just show` |
+| Recipe scaling units | Everyday US kitchen units (`oz`, `cup`, `tbsp`, `tsp`, `clove`, `yolk`) plus visual cues (half a 1 lb box, 1 pack mushrooms); no grams for savory cooking | Introduce gram weights only for baking/pastry recipes if a baking category is added later |
 | Variant representation | Variants documented inside the flagship recipe file and declared as structured `variants` entries in frontmatter | Split a variant into its own `recipes/<slug>.md` only once it diverges in base technique or pantry set enough to deserve independent scaling |
 | Nutritional or macro tracking | Out of scope | Do not add nutrition tables unless explicitly requested for a meal-planning milestone |
 
@@ -38,6 +38,12 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 - Created `pantry` on the Lapis repository structure with `AGENTS.md`, relative `CLAUDE.md` symlink, single plan (`docs/architecture.md`), single status owner (`docs/status.md`), procedure file (`CONTRIBUTING.md`), thin `justfile`, dispatcher (`scripts/pantry.py`), domain checkers (`scripts/check_quality.py`, `scripts/check_pantry.py`), and two-tier tests (`scripts/tests/`).
 - Seeded `data/pantry.json` from the user's current pantry snapshot: cremini mushrooms, dried morels (reserve), pasta shapes, animal and plant fats, eggs, Costco (Kirkland Signature) basil pesto, basic dry-pantry staples marked `assumed_staple`, and explicit absences (`heavy_cream`, `tomatoes`, `bacon`).
 - Authored `recipes/cremini-yolk-glaze-pasta.md` (status: `proposed`) with the flagship brown-butter/animal-fat seared cremini + starchy egg-yolk glaze + restrained pesto-oil accent, plus two structured variants: dried-morel umami upgrade and crisp-pan angel hair variation.
+
+### 2026-12-05: Real Parmigiano-Reggiano, beef tallow, everyday kitchen units, and one-pot Dutch oven workflow
+
+- Confirmed real block Parmigiano-Reggiano (`parmigiano_reggiano`), `beef_tallow`, `garlic`, and `black_pepper` as `confirmed_on_hand` in `data/pantry.json`.
+- Replaced gram measurements across `data/pantry.json` and `recipes/cremini-yolk-glaze-pasta.md` with everyday kitchen units (`oz`, `cup`, `tbsp`, `tsp`, `clove`, `yolk`) and visual cues, and made the CLI anchor flag unit-agnostic (`--anchor`).
+- Reworked `recipes/cremini-yolk-glaze-pasta.md` around a one-pot small-to-medium Dutch oven workflow (par-boil pasta 2 minutes early, dry-start cremini in the emptied pot, sear in beef tallow, bloom pepper and off-burner garlic, deglaze-quench, and use the drained pasta as a thermal sink to protect the Parmigiano-yolk crema from cast-iron residual heat), keeping Costco pesto as an optional finishing accent and flipping angel hair to a reverse-order variant.
 
 ## Contracts to preserve
 

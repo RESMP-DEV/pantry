@@ -29,6 +29,6 @@ inventory *args:
 recipes *args:
     python3 scripts/pantry.py recipes {{args}}
 
-# Render a recipe for kitchen use, optionally scaled by pasta weight or servings.
+# Render a recipe for kitchen use, optionally scaled by servings or anchor amount.
 show slug *args:
     python3 scripts/pantry.py show {{slug}} {{args}}

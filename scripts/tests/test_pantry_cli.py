@@ -88,10 +88,10 @@ def test_cli_inventory_recipes_and_scaled_show() -> None:
             "scripts/pantry.py",
             "show",
             "cremini-yolk-glaze-pasta",
-            "--anchor-grams",
-            "300",
+            "--anchor",
+            "12",
             "--variant",
-            "angel-hair-crisp-pan",
+            "angel-hair-reverse-order",
         ],
         cwd=ROOT,
         capture_output=True,
@@ -100,8 +100,9 @@ def test_cli_inventory_recipes_and_scaled_show() -> None:
     )
     assert show.returncode == 0
     assert "scale x1.5" in show.stdout
-    assert "300 g Angel hair pasta" in show.stdout
-    assert "450 g Cremini mushrooms" in show.stdout
+    assert "12 oz Angel hair pasta" in show.stdout
+    assert "12 oz Cremini mushrooms" in show.stdout
+    assert "0.75 cup Parmigiano-Reggiano" in show.stdout
 
 
 @pytest.mark.complete

@@ -133,7 +133,7 @@ def cmd_show(
     slug: str,
     *,
     servings: float | None,
-    anchor_grams: float | None,
+    anchor: float | None,
     variant: str | None,
 ) -> int:
     rpath = root / "recipes" / f"{slug}.md"
@@ -146,7 +146,7 @@ def cmd_show(
     factor, scaled = check_pantry.scale_ingredients(
         meta,
         servings=servings,
-        anchor_amount=anchor_grams,
+        anchor_amount=anchor,
         variant_slug=variant,
     )
     eff_servings = float(meta["servings"]) * factor
@@ -222,7 +222,7 @@ def main(argv: list[str] | None = None) -> int:
     p_show = sub.add_parser("show")
     p_show.add_argument("slug")
     p_show.add_argument("--servings", type=float, default=None)
-    p_show.add_argument("--anchor-grams", type=float, default=None)
+    p_show.add_argument("--anchor", type=float, default=None)
     p_show.add_argument("--variant", type=str, default=None)
 
     ns = parser.parse_args(args_list)
@@ -270,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
             root,
             ns.slug,
             servings=ns.servings,
-            anchor_grams=ns.anchor_grams,
+            anchor=ns.anchor,
             variant=ns.variant,
         )
 

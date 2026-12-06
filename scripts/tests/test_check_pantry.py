@@ -130,17 +130,18 @@ def test_scale_ingredients_by_servings_anchor_and_variant() -> None:
     factor, scaled = check_pantry.scale_ingredients(meta, servings=4)
     assert factor == pytest.approx(2.0)
     by_id = {row["id"]: row for row in scaled}
-    assert by_id["small_pasta"]["scaled_amount"] == pytest.approx(400.0)
-    assert by_id["cremini_mushrooms"]["scaled_amount"] == pytest.approx(600.0)
+    assert by_id["small_pasta"]["scaled_amount"] == pytest.approx(16.0)
+    assert by_id["cremini_mushrooms"]["scaled_amount"] == pytest.approx(16.0)
     assert by_id["eggs"]["scaled_amount"] == pytest.approx(4.0)
+    assert by_id["parmigiano_reggiano"]["scaled_amount"] == pytest.approx(1.0)
 
     factor2, scaled2 = check_pantry.scale_ingredients(
-        meta, anchor_amount=100, variant_slug="angel-hair-crisp-pan"
+        meta, anchor_amount=4, variant_slug="angel-hair-reverse-order"
     )
     assert factor2 == pytest.approx(0.5)
     by_id2 = {row["id"]: row for row in scaled2}
     assert "angel_hair_pasta" in by_id2
-    assert by_id2["angel_hair_pasta"]["scaled_amount"] == pytest.approx(100.0)
+    assert by_id2["angel_hair_pasta"]["scaled_amount"] == pytest.approx(4.0)
     assert by_id2["eggs"]["scaled_amount"] == pytest.approx(1.0)
 
 

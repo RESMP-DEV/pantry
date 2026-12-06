@@ -1,55 +1,71 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-05",
-  "notes": "Initial pantry baseline captured during the cremini mushroom pasta build. Items marked assumed_staple are common kitchen staples not explicitly confirmed in the session; update status as you verify your shelves.",
+  "notes": "Pantry baseline using everyday kitchen units (no grams for savory cooking). Items marked assumed_staple are common kitchen staples not explicitly confirmed yet; update status as you verify your shelves.",
   "items": [
     {
       "id": "cremini_mushrooms",
       "name": "Cremini mushrooms (or generic button mushrooms)",
       "category": "produce",
       "status": "confirmed_on_hand",
-      "default_unit": "g",
-      "notes": "Baseline everyday mushroom category; baby bella or white button are direct swaps."
+      "default_unit": "oz",
+      "notes": "Baseline everyday mushroom category; 1 standard 8 oz pack yields ~3 cups quartered."
     },
     {
       "id": "dried_morels",
       "name": "Dried morel mushrooms",
       "category": "dried_goods",
       "status": "reserve",
-      "default_unit": "g",
-      "notes": "Held in reserve for optional umami-boosted variants; rehydrate in hot water and strain grit before using soaking liquid."
+      "default_unit": "piece",
+      "notes": "Held in reserve for optional umami-boosted variants; steep 4 to 5 small caps in 1/2 cup boiling water and strain grit."
     },
     {
       "id": "small_pasta",
       "name": "Small shaped pasta (orecchiette, casarecce, fusilli, radiatori, gemelli, or farfalle)",
       "category": "pasta",
       "status": "confirmed_on_hand",
-      "default_unit": "g",
-      "notes": "Preferred for light emulsified mushroom glazes because ridges and cups catch browned mushroom pieces."
+      "default_unit": "oz",
+      "notes": "Preferred for one-pot Dutch oven pasta-first workflow because sturdy small shapes hold well while mushrooms sear and catch browned chunks."
     },
     {
       "id": "angel_hair_pasta",
       "name": "Angel hair pasta (capellini)",
       "category": "pasta",
       "status": "confirmed_on_hand",
-      "default_unit": "g",
-      "notes": "Needs higher pasta-water ratio and shorter boil (90s early) to prevent clumping in egg-yolk emulsions."
+      "default_unit": "oz",
+      "notes": "Delicate thin strands; sear mushrooms first rather than holding cooked angel hair in a colander, and use extra pasta water."
     },
     {
       "id": "eggs",
       "name": "Large eggs",
       "category": "dairy_eggs",
       "status": "confirmed_on_hand",
-      "default_unit": "count",
-      "notes": "Yolks provide emulsified silkiness without heavy cream."
+      "default_unit": "yolk",
+      "notes": "Yolks combine with real Parmigiano-Reggiano and starchy pasta water into a glossy crema with zero heavy cream."
     },
     {
-      "id": "animal_fat",
-      "name": "Savory animal fat (duck fat, beef tallow, schmaltz, lard, or unsalted butter)",
+      "id": "parmigiano_reggiano",
+      "name": "Parmigiano-Reggiano (real aged block, freshly finely grated)",
+      "category": "dairy_eggs",
+      "status": "confirmed_on_hand",
+      "default_unit": "cup",
+      "notes": "Real Parmigiano-Reggiano, not pre-grated shaker cheese. Finely grated off the block, it binds with egg yolk and starchy water into a true silky emulsion."
+    },
+    {
+      "id": "beef_tallow",
+      "name": "Beef tallow",
       "category": "fats",
       "status": "confirmed_on_hand",
       "default_unit": "tbsp",
-      "notes": "Replaces bacon's savory depth during the mushroom sear. If using butter, add after moisture evaporates so milk solids brown cleanly instead of scorching."
+      "notes": "High smoke point and deep savory richness; replaces bacon fat cleanly when searing mushrooms and blooming black pepper."
+    },
+    {
+      "id": "animal_fat",
+      "name": "Other animal fats (butter, duck fat, schmaltz, or lard)",
+      "category": "fats",
+      "status": "confirmed_on_hand",
+      "default_unit": "tbsp",
+      "notes": "Available swap or blend alongside beef tallow."
     },
     {
       "id": "olive_oil",
@@ -57,7 +73,7 @@
       "category": "fats",
       "status": "confirmed_on_hand",
       "default_unit": "tbsp",
-      "notes": "Pairs with animal fat for high-heat browning and loosening finishing accents."
+      "notes": "Small slick for resting drained pasta in a one-pot workflow and loosening optional pesto accent."
     },
     {
       "id": "costco_pesto",
@@ -65,7 +81,23 @@
       "category": "condiments",
       "status": "confirmed_on_hand",
       "default_unit": "tsp",
-      "notes": "Contains basil, sunflower/olive oil, Parmigiano-Reggiano, Pecorino Romano, pine nuts, garlic, and salt. Use sparingly as an aromatic-cheesy accent rather than the main sauce."
+      "notes": "Optional restrained finishing accent (1 to 2 tsp loosened with oil or pasta water), not the primary sauce."
+    },
+    {
+      "id": "black_pepper",
+      "name": "Freshly cracked black pepper",
+      "category": "staples",
+      "status": "confirmed_on_hand",
+      "default_unit": "tsp",
+      "notes": "Coarsely cracked; bloomed briefly in the hot beef tallow with garlic."
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic cloves",
+      "category": "produce",
+      "status": "confirmed_on_hand",
+      "default_unit": "clove",
+      "notes": "Thinly sliced or lightly smashed; bloomed off-burner in residual Dutch oven tallow heat so it stays fragrant and never scorches."
     },
     {
       "id": "kosher_salt",
@@ -73,31 +105,7 @@
       "category": "staples",
       "status": "assumed_staple",
       "default_unit": "tsp",
-      "notes": "For pasta boiling water (~1% salinity, ~10 g per liter) and mushroom finishing."
-    },
-    {
-      "id": "black_pepper",
-      "name": "Freshly cracked black pepper",
-      "category": "staples",
-      "status": "assumed_staple",
-      "default_unit": "tsp",
-      "notes": "Coarsely cracked; bloomed briefly in the hot mushroom fat for carbonara-adjacent aromatic bite."
-    },
-    {
-      "id": "garlic",
-      "name": "Garlic cloves (optional)",
-      "category": "produce",
-      "status": "assumed_staple",
-      "default_unit": "clove",
-      "notes": "Optional; thinly sliced or lightly smashed and infused gently after mushrooms brown."
-    },
-    {
-      "id": "hard_aged_cheese",
-      "name": "Grated Parmigiano-Reggiano or Pecorino (optional)",
-      "category": "dairy_eggs",
-      "status": "assumed_staple",
-      "default_unit": "g",
-      "notes": "Optional stabilizer for the yolk glaze; if omitted, the Kirkland pesto accent still contributes aged cheese notes."
+      "notes": "For compact pasta boiling water plus a light pinch on mushrooms after browning."
     },
     {
       "id": "acid_brightener",
@@ -105,14 +113,14 @@
       "category": "staples",
       "status": "assumed_staple",
       "default_unit": "tsp",
-      "notes": "Optional tiny splash at the end to lift the animal fat and earthy mushrooms."
+      "notes": "Optional tiny splash during deglazing to cut through beef tallow and aged cheese."
     },
     {
       "id": "heavy_cream",
       "name": "Heavy cream",
       "category": "dairy_eggs",
       "status": "explicitly_absent",
-      "default_unit": "ml",
+      "default_unit": "cup",
       "notes": "Not stocked and intentionally excluded from mushroom pasta builds."
     },
     {
@@ -120,7 +128,7 @@
       "name": "Tomatoes (fresh, canned, or paste)",
       "category": "produce",
       "status": "explicitly_absent",
-      "default_unit": "g",
+      "default_unit": "cup",
       "notes": "Not on hand; avoid tomato-based sauces."
     },
     {
@@ -128,8 +136,8 @@
       "name": "Bacon, pancetta, or guanciale",
       "category": "proteins",
       "status": "explicitly_absent",
-      "default_unit": "g",
-      "notes": "Not on hand; use savory animal fat plus hard-seared mushrooms (or optional dried morels) for depth instead."
+      "default_unit": "oz",
+      "notes": "Not on hand; beef tallow plus hard-seared cremini (or optional dried morels) covers the savory depth instead."
     }
   ]
 }
