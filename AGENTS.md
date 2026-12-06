@@ -40,6 +40,6 @@
 
 1. `CLAUDE.md` is a relative symlink pointing to `AGENTS.md`.
 2. Zero external runtime dependencies for `scripts/pantry.py`, `scripts/check_quality.py`, and `scripts/check_pantry.py` (Python 3.11+ stdlib only; `ruff` and `pytest` are the development tools).
-3. Every recipe file is a single canonical Markdown file under `recipes/` with `+++` TOML frontmatter and Pantry Flow Notation: one uninterrupted, measurement-free `## Cook` prose block at the top (pure sequence, heat-surface juggling, sensory cues, and timing milestones) with `## Reference quantities` placed at the bottom for recreation. No duplicate JSON twin per recipe.
+3. Every recipe file is a single canonical Markdown file under `recipes/` with `+++` TOML frontmatter and Pantry Flow Notation: continuous, measurement-free prose inside `## Cook` at the top (split into 2 to 3 clean stage paragraphs for prep/par-cook, sauce/sear base, and one-pot finish, with no bulleted shortcuts or inline amounts) and `## Reference quantities` placed at the bottom for recreation. No duplicate JSON twin per recipe.
 4. Every ingredient referenced by a recipe resolves to a canonical item ID in `data/pantry.json`, and no recipe silently includes an item listed in its own `exclusions`.
 5. No `.github/workflows/` files; all verification runs locally.

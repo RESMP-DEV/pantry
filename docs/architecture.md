@@ -27,7 +27,7 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 | Topic | Current position | Decision gate |
 | --- | --- | --- |
 | Pantry stock updates | Hand-edited JSON in `data/pantry.json` | Add an `inventory set` CLI subcommand only after at least three real stock-update edits feel tedious |
-| Recipe notation | Pantry Flow Notation: one continuous measurement-free `## Cook` prose block first (sensory cues, timing, and heat juggling), with `## Reference quantities` cited at the bottom for recreation | Keep this notation for all savory recipes; only allow inline weights in a future baking/pastry category if one is added |
+| Recipe notation | Pantry Flow Notation: continuous measurement-free `## Cook` prose split into 2 to 3 natural stage paragraphs (prep/par-cook, sauce/sear base, and finish) with `## Reference quantities` cited at the bottom for recreation | Keep this notation for all savory recipes; only allow inline weights in a future baking/pastry category if one is added |
 | Recipe scaling units | Everyday US kitchen units (`oz`, `cup`, `tbsp`, `tsp`, `clove`, `yolk`) in frontmatter and bottom reference quantities; zero inline measurements inside `## Cook` | Introduce gram weights only for baking/pastry recipes if a baking category is added later |
 | Variant representation | Variants documented inside the flagship recipe file and declared as structured `variants` entries in frontmatter | Split a variant into its own `recipes/<slug>.md` only once it diverges in base technique or pantry set enough to deserve independent scaling |
 | Nutritional or macro tracking | Out of scope | Do not add nutrition tables unless explicitly requested for a meal-planning milestone |
@@ -50,6 +50,7 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 
 - Established Pantry Flow Notation as the canonical recipe format across `AGENTS.md`, `CONTRIBUTING.md`, `docs/architecture.md`, `scripts/check_pantry.py`, and `scripts/pantry.py`: one cohesive, uninterrupted, measurement-free `## Cook` block at the top capturing full step flow, timing (such as pulling pasta 2 minutes before al dente), sensory cues, and hot-vs-cool stovetop surface juggling, with `## Reference quantities` placed at the bottom for anyone recreating the dish later.
 - Updated `scripts/check_pantry.py` to enforce the `## Cook` single-block measurement-free rule and bottom `## Reference quantities` placement mechanically, and updated `scripts/pantry.py show` to print the cook narrative before scaled reference quantities.
+- Refined `## Cook` in `recipes/cremini-yolk-glaze-pasta.md` into three clean stage paragraphs: (1) compact salted water, prep, 2-minutes-before-al-dente par-boil, and reserving starchy water; (2) returning the empty Dutch oven to the heat (keeping starchy water at hand), dry-starting cremini, tallow sear, pepper, off-burner garlic, and deglaze sauce base; and (3) re-adding the resting pasta for the off-burner Parmigiano-yolk finish.
 
 ## Contracts to preserve
 
