@@ -58,6 +58,12 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 - Adopted an explicit freestyle posture in `AGENTS.md`: this repo keeps the checks that carry real information (single instruction authority, stdlib-only runtime, ingredient-ID resolution, exclusion parity, Pantry Flow Notation shape, no workflows) and relaxes the ceremony that costs more than it returns here (per-agent worktrees, per-run receipts for recipe-content-only edits, split-before-read and mid-session ledger gating).
 - Added `.agent-exemptions.json` at the repo root and recorded two ingredient-handling rules in `AGENTS.md`: standard ingredients need no baseline documentation before use, combination suggestions assume plausible on-hand stock rather than being refused on a stock-status technicality, and a scarce or handmade ingredient is never spent as a minor filler. The pesto decision is the worked example.
 
+### 2026-12-05: Live cook #1 findings for cremini-yolk-glaze-pasta
+
+- Promoted `recipes/cremini-yolk-glaze-pasta.md` from `proposed` to `cooked` based on live stovetop execution (pre-taste log recorded; final palate notes pending).
+- Confirmed pesto is a hard mismatch with the savory building blocks (not just an optional jar-waste concern); `costco_pesto` stays permanently excluded.
+- Updated `## Cook` and `## Tasting log` with empirical stovetop findings: dry-started tallow-seared cremini get deeply nutty; beef tallow (or another real animal fat) is load-bearing for punch; scooping a generous serving bowl of starchy pasta water (stray pasta pieces included) powers both top-tier deglazing and adding real Parmigiano-Reggiano surprisingly early (zero sizzle, low/off heat) to form the sauce base before folding in the egg yolks; calibrated effort honestly as active carbonara-level cooking rather than a quick weeknight pot.
+
 ## Contracts to preserve
 
 - `AGENTS.md` is the sole instruction file; `CLAUDE.md` stays a relative symlink to `AGENTS.md`.

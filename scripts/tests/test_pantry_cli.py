@@ -79,7 +79,8 @@ def test_cli_inventory_recipes_and_scaled_show() -> None:
         check=False,
     )
     assert rec.returncode == 0
-    assert "cremini-yolk-glaze-pasta [proposed]" in rec.stdout
+    assert "cremini-yolk-glaze-pasta [cooked]" in rec.stdout
+    assert "costco_pesto" in rec.stdout
     assert "-> VALID" in rec.stdout
 
     show = subprocess.run(
