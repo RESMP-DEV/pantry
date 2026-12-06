@@ -44,12 +44,20 @@
       "notes": "Yolks combine with real Parmigiano-Reggiano and starchy pasta water into a glossy crema with zero heavy cream."
     },
     {
+      "id": "pecorino_romano",
+      "name": "Pecorino Romano (real aged sheep's-milk block, freshly finely grated)",
+      "category": "dairy_eggs",
+      "status": "assumed_staple",
+      "default_unit": "cup",
+      "notes": "Preferred hard cheese for cremini yolk-glaze pasta (sharper, saltier carbonara-like bite and lower cost than Parmigiano-Reggiano)."
+    },
+    {
       "id": "parmigiano_reggiano",
       "name": "Parmigiano-Reggiano (real aged block, freshly finely grated)",
       "category": "dairy_eggs",
       "status": "confirmed_on_hand",
       "default_unit": "cup",
-      "notes": "Real Parmigiano-Reggiano, not pre-grated shaker cheese. Finely grated off the block, it binds with egg yolk and starchy water into a true silky emulsion."
+      "notes": "Real Parmigiano-Reggiano on hand; worked well in cook #1, though Pecorino Romano is preferred going forward for taste and cost."
     },
     {
       "id": "beef_tallow",

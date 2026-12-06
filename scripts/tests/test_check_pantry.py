@@ -141,7 +141,7 @@ def test_scale_ingredients_by_servings_anchor_and_variant() -> None:
     assert by_id["small_pasta"]["scaled_amount"] == pytest.approx(16.0)
     assert by_id["cremini_mushrooms"]["scaled_amount"] == pytest.approx(16.0)
     assert by_id["eggs"]["scaled_amount"] == pytest.approx(4.0)
-    assert by_id["parmigiano_reggiano"]["scaled_amount"] == pytest.approx(1.0)
+    assert by_id["pecorino_romano"]["scaled_amount"] == pytest.approx(1.0)
 
     factor2, scaled2 = check_pantry.scale_ingredients(
         meta, anchor_amount=4, variant_slug="angel-hair-reverse-order"

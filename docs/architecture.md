@@ -63,6 +63,7 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 - Promoted `recipes/cremini-yolk-glaze-pasta.md` from `proposed` to `cooked` based on live stovetop execution (pre-taste log recorded; final palate notes pending).
 - Confirmed pesto is a hard mismatch with the savory building blocks (not just an optional jar-waste concern); `costco_pesto` stays permanently excluded.
 - Updated `## Cook` and `## Tasting log` with empirical stovetop findings: dry-started tallow-seared cremini get deeply nutty; beef tallow (or another real animal fat) is load-bearing for punch; scooping a generous serving bowl of starchy pasta water (stray pasta pieces included) powers both top-tier deglazing and adding real Parmigiano-Reggiano surprisingly early (zero sizzle, low/off heat) to form the sauce base before folding in the egg yolks; calibrated effort honestly as active carbonara-level cooking rather than a quick weeknight pot.
+- 2026-12-05 (post-taste): Cook #1 rated exceptionally good; switched `cremini-yolk-glaze-pasta` cheese baseline to `pecorino_romano` (better carbonara-like flavor and lower cost than Parmigiano-Reggiano) and updated salting guidance to salt earlier (including optionally the reserved pasta-water bowl) plus careful small-increment post-cooking salting.
 
 ## Contracts to preserve
 
