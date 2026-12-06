@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-06T07:30:00Z",
+  "claim": "Five verification defects, the flow-notation measurement rule, and the optional-ingredient exclusion loophole are repaired, and the complete-tier subprocess test no longer overwrites the repository's own receipts.",
+  "source_revision": "051f2b3c5b219a7d2b75ba9184ba27d2d6cfdd4e",
+  "dirty": false,
+  "commands": [
+    {
+      "command": "just quality",
+      "exit_code": 0,
+      "result": "7 checks pass, including pytest-fast at 42 passed"
+    },
+    {
+      "command": "just test-fast",
+      "exit_code": 0,
+      "result": "42 passed, 12 deselected"
+    },
+    {
+      "command": "just test-complete",
+      "exit_code": 0,
+      "result": "12 passed, 42 deselected"
+    },
+    {
+      "command": "just pantry-check",
+      "exit_code": 0,
+      "result": "18 pantry items validated; recipe status=cooked, variants=2"
+    },
+    {
+      "command": "just recipes",
+      "exit_code": 0,
+      "result": "all recipes valid"
+    },
+    {
+      "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta --servings 0",
+      "exit_code": 1,
+      "result": "one-line error, no traceback"
+    },
+    {
+      "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta --servings 4 --anchor 12",
+      "exit_code": 1,
+      "result": "one-line error, no traceback"
+    },
+    {
+      "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta --variant nope",
+      "exit_code": 1,
+      "result": "one-line error naming available variants"
+    },
+    {
+      "command": "check_pantry.py --root <copy with 2 tbsp olive oil in Cook>",
+      "exit_code": 1,
+      "result": "rejected"
+    },
+    {
+      "command": "check_pantry.py --root <copy with 2 tablespoons olive oil in Cook>",
+      "exit_code": 1,
+      "result": "rejected"
+    },
+    {
+      "command": "check_pantry.py --root <copy with 5 to 6 cups of water in Cook>",
+      "exit_code": 0,
+      "result": "accepted, water is not an ingredient"
+    },
+    {
+      "command": "check_pantry.py --root <copy with one Cook paragraph>",
+      "exit_code": 1,
+      "result": "rejected"
+    },
+    {
+      "command": "check_pantry.py --root <copy with five Cook paragraphs>",
+      "exit_code": 1,
+      "result": "rejected"
+    },
+    {
+      "command": "check_pantry.py --root <copy with optional heavy_cream also in exclusions>",
+      "exit_code": 1,
+      "result": "rejected"
+    },
+    {
+      "command": "check_quality.py --root <copy with read-only receipt dir and stale PASS>",
+      "exit_code": 1,
+      "result": "no traceback; failure receipt with passed=false and a startup-error check"
+    }
+  ],
+  "receipts": [
+    "build/reports/quality/receipt.json",
+    "build/reports/test-fast/receipt.json",
+    "build/reports/test-complete/receipt.json",
+    "build/reports/pantry-check/receipt.json"
+  ],
+  "non_claims": [
+    "These checks police structure, IDs, exit codes, and error surfaces; none of them evaluates culinary technique, balance, or taste.",
+    "The ingredient-scoped measurement rule depends on the ingredient names in data/pantry.json, so a new ingredient with an unusual display name may need its keywords extended before quantities governing it are caught.",
+    "Two complete-tier tests still refresh the real pantry-check and test-fast receipts in place; the receipts they write describe the run that actually happened, so this is acceptable but means a receipt on disk may be newer than the last manual invocation.",
+    "The design-tool lane separation and its evidence live in the toolbelt repository, not here."
+  ]
+}
