@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import platform
 import shutil
 import subprocess
 import sys
@@ -10,9 +11,80 @@ from pathlib import Path
 
 import pytest
 
-from scripts import pantry
+from scripts import pantry, receipts
 
 ROOT = Path(__file__).resolve().parents[2]
+
+BROKEN_RECIPE = """+++
+slug = "broken-probe"
+title = "Broken probe recipe"
+status = "proposed"
+sauce_weight = "medium"
+servings = 4
+anchor_ingredient = "nonexistent_item"
+ingredients = [
+  { id = "nonexistent_item", amount = 1, unit = "oz" },
+]
+exclusions = []
++++
+
+## Cook
+
+Warm the nonexistent item slowly until it softens and the sauce comes together.
+
+## Reference quantities
+
+- 1 oz nonexistent item
+"""
+
+
+def _copy_repo_fixture(root: Path) -> Path:
+    """Copy the pantry data and recipes into a scratch root."""
+    shutil.copytree(ROOT / "data", root / "data")
+    shutil.copytree(ROOT / "recipes", root / "recipes")
+    return root
+
+
+def _version_of(interpreter: str) -> str | None:
+    """Return the version reported by interpreter, or None when unusable."""
+    proc = subprocess.run(
+        [interpreter, "-c", "import sys; print(sys.version.split()[0])"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    return proc.stdout.strip() or None
+
+
+def _alternate_python() -> str:
+    """Return a Python interpreter whose version differs from the running one."""
+    running = platform.python_version()
+    for candidate in (
+        "/usr/bin/python3",
+        shutil.which("python3.9"),
+        shutil.which("python3.10"),
+        shutil.which("python3.11"),
+        shutil.which("python3.13"),
+        shutil.which("python3.14"),
+        shutil.which("python3.15"),
+    ):
+        if not candidate or not Path(candidate).exists():
+            continue
+        version = _version_of(candidate)
+        if version and version != running:
+            return candidate
+    return sys.executable
+
+
+def _assert_single_error_line(err: str) -> None:
+    """Assert stderr carries one error line and no traceback."""
+    assert "Traceback" not in err
+    lines = [line for line in err.strip().splitlines() if line.strip()]
+    assert len(lines) == 1
+    assert lines[0].startswith("Error:")
 
 
 def test_format_qty_clean_output() -> None:
@@ -120,3 +192,193 @@ def test_justfile_dispatcher_entry_points() -> None:
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert "[PASS] pantry-schema" in proc.stdout
+
+
+def test_show_rejects_non_positive_servings(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_repo_fixture(tmp_path)
+    rc = pantry.cmd_show(
+        tmp_path, "cremini-yolk-glaze-pasta", servings=0, anchor=None, variant=None
+    )
+    assert rc == 1
+    err = capsys.readouterr().err
+    _assert_single_error_line(err)
+    assert "servings" in err
+
+
+def test_show_rejects_servings_together_with_anchor(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_repo_fixture(tmp_path)
+    rc = pantry.cmd_show(
+        tmp_path, "cremini-yolk-glaze-pasta", servings=4, anchor=12, variant=None
+    )
+    assert rc == 1
+    err = capsys.readouterr().err
+    _assert_single_error_line(err)
+    assert "at most one" in err
+
+
+def test_show_rejects_unknown_variant(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_repo_fixture(tmp_path)
+    rc = pantry.cmd_show(
+        tmp_path, "cremini-yolk-glaze-pasta", servings=None, anchor=None, variant="nope"
+    )
+    assert rc == 1
+    err = capsys.readouterr().err
+    _assert_single_error_line(err)
+    assert "unknown variant" in err
+
+
+def test_inventory_reports_corrupt_pantry_json_as_one_line(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_repo_fixture(tmp_path)
+    (tmp_path / "data" / "pantry.json").write_text("{ not json", encoding="utf-8")
+    rc = pantry.cmd_inventory(tmp_path, None)
+    assert rc == 1
+    err = capsys.readouterr().err
+    _assert_single_error_line(err)
+    assert "data/pantry.json" in err
+
+
+def test_recipes_reports_corrupt_pantry_json_as_one_line(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_repo_fixture(tmp_path)
+    (tmp_path / "data" / "pantry.json").write_text("{ not json", encoding="utf-8")
+    rc = pantry.cmd_recipes(tmp_path)
+    assert rc == 1
+    err = capsys.readouterr().err
+    _assert_single_error_line(err)
+    assert "data/pantry.json" in err
+
+
+def test_show_reports_corrupt_pantry_json_as_one_line(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_repo_fixture(tmp_path)
+    (tmp_path / "data" / "pantry.json").write_text("{ not json", encoding="utf-8")
+    rc = pantry.cmd_show(
+        tmp_path, "cremini-yolk-glaze-pasta", servings=None, anchor=None, variant=None
+    )
+    assert rc == 1
+    err = capsys.readouterr().err
+    _assert_single_error_line(err)
+    assert "data/pantry.json" in err
+
+
+def test_cmd_recipes_returns_nonzero_when_a_recipe_is_invalid(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_repo_fixture(tmp_path)
+    (tmp_path / "recipes" / "broken-probe.md").write_text(
+        BROKEN_RECIPE, encoding="utf-8"
+    )
+    rc = pantry.cmd_recipes(tmp_path)
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "broken-probe" in out
+    assert "INVALID" in out
+
+
+def test_cmd_recipes_returns_zero_when_every_recipe_is_valid(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_repo_fixture(tmp_path)
+    rc = pantry.cmd_recipes(tmp_path)
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "-> VALID" in out
+
+
+def test_test_tier_receipt_records_the_pytest_interpreter(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The receipt must name the interpreter that ran pytest, not the dispatcher."""
+    interpreter = _alternate_python()
+    expected_version = _version_of(interpreter)
+    assert expected_version is not None
+    fake_pytest = tmp_path / "fake-pytest"
+    fake_pytest.write_text(
+        f"#!{interpreter}\nimport sys\nsys.exit(0)\n", encoding="utf-8"
+    )
+    fake_pytest.chmod(0o755)
+
+    class _ShutilStub:
+        @staticmethod
+        def which(name: str) -> str | None:
+            if name == "pytest":
+                return str(fake_pytest)
+            return shutil.which(name)
+
+    monkeypatch.setattr(pantry, "shutil", _ShutilStub)
+
+    rc = pantry._run_pytest_tier(tmp_path, "test-fast", "not complete")
+    assert rc == 0
+    payload = json.loads(
+        (tmp_path / "build" / "reports" / "test-fast" / "receipt.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert payload["platform"]["python"] == expected_version
+    assert payload["platform"]["python_executable"] == interpreter
+    assert payload["checks"][0]["python"] == expected_version
+    if expected_version != platform.python_version():
+        assert payload["platform"]["python"] != platform.python_version()
+
+
+@pytest.mark.complete
+def test_test_fast_receipt_names_the_pytest_interpreter_not_the_dispatcher() -> None:
+    dispatcher = shutil.which("python3")
+    pytest_bin = shutil.which("pytest")
+    assert dispatcher is not None and pytest_bin is not None
+    interpreter, version = receipts.resolve_python_interpreter(pytest_bin)
+    assert version is not None
+    dispatcher_version = _version_of(dispatcher)
+
+    proc = subprocess.run(
+        [dispatcher, "scripts/pantry.py", "test-fast"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    payload = json.loads(
+        (ROOT / "build" / "reports" / "test-fast" / "receipt.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert payload["platform"]["python"] == version
+    assert payload["platform"]["python_executable"] == interpreter
+    if dispatcher_version != version:
+        assert payload["platform"]["python"] != dispatcher_version
+
+
+@pytest.mark.complete
+def test_just_recipes_exits_nonzero_when_a_recipe_is_invalid(tmp_path: Path) -> None:
+    just_bin = shutil.which("just")
+    assert just_bin is not None, "just must be installed in the baseline toolchain"
+    repo = tmp_path / "repo"
+    shutil.copytree(
+        ROOT,
+        repo,
+        ignore=shutil.ignore_patterns(
+            ".git", "build", ".worktrees", "__pycache__", ".pytest_cache"
+        ),
+        symlinks=True,
+    )
+    (repo / "recipes" / "broken-probe.md").write_text(BROKEN_RECIPE, encoding="utf-8")
+    proc = subprocess.run(
+        [just_bin, "recipes"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode != 0
+    assert "INVALID" in proc.stdout
