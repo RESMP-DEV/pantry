@@ -14,4 +14,4 @@ Sole status owner for `pantry`. Software status uses `proposed`, `implemented`, 
 
 | Recipe | Status | Pantry fit | Notes |
 | --- | --- | --- | --- |
-| [cremini-yolk-glaze-pasta](../recipes/cremini-yolk-glaze-pasta.md) | proposed | Ready with confirmed stock (cremini, pasta, eggs, real Parmigiano-Reggiano, beef tallow, garlic, black pepper, olive oil, optional Costco pesto) plus `assumed_staple` kosher salt | One-pot Dutch oven workflow using everyday kitchen units (no grams); thermal-mass guardrails documented, not yet kitchen-cooked or tasted |
+| [cremini-yolk-glaze-pasta](../recipes/cremini-yolk-glaze-pasta.md) | proposed | Ready with confirmed stock (cremini, pasta, eggs, real Parmigiano-Reggiano, beef tallow, garlic, black pepper, olive oil, optional Costco pesto) plus `assumed_staple` kosher salt | One-pot Dutch oven workflow written in Pantry Flow Notation (measurement-free single-block `## Cook` first, `## Reference quantities` at bottom); not yet kitchen-cooked or tasted |

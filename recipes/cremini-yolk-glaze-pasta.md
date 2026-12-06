@@ -22,28 +22,28 @@ id = "cremini_mushrooms"
 amount = 8
 unit = "oz"
 role = "lead"
-note = "1 standard pack (~3 cups quartered into chunky bites; stretch to 10 to 12 oz if you want it extra mushroom-heavy)"
+note = "1 standard pack (~3 cups quartered into chunky bites; stretch higher if you want it mushroom-heavy)"
 
 [[ingredients]]
 id = "beef_tallow"
 amount = 1.5
 unit = "tbsp"
 role = "fat"
-note = "Small spoonful for searing the dry-started mushrooms and blooming pepper and garlic; high smoke point and rich savory depth"
+note = "Modest spoonful for searing the dry-started mushrooms and blooming pepper and garlic"
 
 [[ingredients]]
 id = "eggs"
 amount = 2
 unit = "yolk"
 role = "emulsifier"
-note = "2 large yolks (save whites for breakfast); combined with real Parmigiano-Reggiano for a tight, silky crema"
+note = "Large yolks beaten with finely grated real Parmigiano-Reggiano into a smooth crema paste"
 
 [[ingredients]]
 id = "parmigiano_reggiano"
 amount = 0.5
 unit = "cup"
 role = "emulsifier"
-note = "Freshly, finely grated from a real Parmigiano-Reggiano block (lightly packed; ~2 to 3 generous handfuls off a Microplane), plus extra to finish"
+note = "Freshly, finely grated from a real Parmigiano-Reggiano block, plus extra to finish"
 
 [[ingredients]]
 id = "black_pepper"
@@ -57,21 +57,21 @@ id = "garlic"
 amount = 2
 unit = "clove"
 role = "aromatic"
-note = "Thinly sliced or lightly smashed; bloomed off-burner in residual tallow heat so it turns fragrant without scorching"
+note = "Thinly sliced or lightly smashed; bloomed off-burner in residual tallow heat"
 
 [[ingredients]]
 id = "olive_oil"
 amount = 0.5
 unit = "tbsp"
 role = "fat"
-note = "A light drizzle on the drained pasta while waiting for mushrooms, plus a splash if loosening the optional pesto accent"
+note = "Light slick for resting drained pasta, plus a splash if loosening optional pesto accent"
 
 [[ingredients]]
 id = "kosher_salt"
 amount = 1.5
 unit = "tsp"
 role = "seasoning"
-note = "Mostly for the compact pasta water, plus a light pinch on browned mushrooms (real Parmigiano brings plenty of salt)"
+note = "Mostly for the compact pasta water, plus a light pinch on browned mushrooms"
 
 [[ingredients]]
 id = "costco_pesto"
@@ -79,7 +79,7 @@ amount = 2
 unit = "tsp"
 role = "accent"
 optional = true
-note = "Optional finishing contrast: loosen with a splash of pasta water or olive oil and dot on top at plating"
+note = "Optional finishing contrast dotted on top at plating, not the main sauce"
 
 [[ingredients]]
 id = "acid_brightener"
@@ -87,106 +87,50 @@ amount = 0.5
 unit = "tsp"
 role = "optional"
 optional = true
-note = "Optional tiny squeeze of lemon or splash of white wine during deglazing to lift the beef tallow"
+note = "Optional tiny splash of lemon or white wine during deglazing"
 
 [[variants]]
 slug = "morel-umami-upgrade"
 title = "Dried-Morel 'No-Bacon' Umami Upgrade"
 adds = ["dried_morels"]
-summary = "Steep 4 to 5 small dried morels in 1/2 cup boiling water; mince finely and crisp alongside the cremini in beef tallow, then strain the soaking liquid through a paper towel to deglaze the Dutch oven."
+summary = "Steep a small handful of dried morels in boiling water while prepping, mince them finely to crisp in the beef tallow alongside the cremini, and use the strained soaking liquid for the off-burner deglaze."
 
 [[variants]]
 slug = "angel-hair-reverse-order"
 title = "One-Pot Angel Hair (Reverse-Order) Variant"
 swaps = { small_pasta = "angel_hair_pasta" }
-summary = "Do NOT hold cooked angel hair while mushrooms sear. Sear the cremini in the Dutch oven first, scoop them onto a plate, boil angel hair in the mushroom-fond pot for 2 minutes, drain/reserve extra pasta water, and finish off-heat."
+summary = "Flip the order for thin strands: dry-start and sear the cremini with tallow, pepper, and garlic first, scoop them onto a warm plate, boil the angel hair right in the Dutch oven until well shy of done, and recombine off-burner with generous pasta water."
 
 [[variants]]
 slug = "integrated-sage-glaze"
 title = "Integrated Pesto-Parmigiano Crema Variant"
-summary = "Stir 2 tsp to 1 tbsp Costco pesto directly into the yolk and Parmigiano paste before tempering for a lightly herbal, pale gold-sage glaze."
+summary = "Fold a small spoonful of Costco pesto directly into the yolk and Parmigiano paste before tempering for a lightly herbal, pale gold-sage glaze."
 +++
 
-## Culinary concept
+## Cook
 
-Real block Parmigiano-Reggiano plus egg yolks plus beef tallow turns this into a genuine carbonara-adjacent mushroom pasta with zero bacon, zero cream, and zero tomatoes:
-
-1. **Real Parmigiano-Reggiano + egg yolks = true crema**: Freshly, finely grated Parmigiano-Reggiano (not pre-grated shaker cheese, which has anti-caking starch that fights emulsification) beaten with 2 egg yolks and a splash of warm pasta water forms a thick paste. Its aged casein proteins bind beef tallow and starchy pasta water into a glossy, clingy, light glaze with far better stability than yolks alone.
-2. **Dry-started cremini + beef tallow + bloomed pepper and garlic**: Dry-starting quartered cremini drives off their water so they actually brown instead of steaming. Beef tallow handles high heat cleanly and adds the deep savory-roasted backbone bacon normally supplies, while blooming coarse black pepper and sliced garlic in the tallow makes the whole pot smell incredible.
-3. **Costco pesto becomes purely optional**: With real Parmigiano-Reggiano carrying the savory-cheesy body, the dish is complete on its own. Keep 1 to 2 tsp loosened Kirkland pesto strictly as an optional bright herbal contrast dotted on top at plating.
-
-## Dutch oven thermal mass: what helps and what can bite you
-
-A small-to-medium enameled or bare cast-iron Dutch oven works great for a one-pot build, as long as you respect its thermal inertia at two exact moments:
-
-- **Where thermal mass helps**: When dry mushrooms hit the pot, cast iron does not crash in temperature, so moisture evaporates fast and Maillard browning is strong. It also dries out in 10 seconds right after draining pasta.
-- **Trap 1 (scorched garlic)**: Turning the burner off does not stop a cast-iron floor from staying at 180 to 200 C+ for another minute. Always **pull the Dutch oven physically off the burner** onto a wooden board, trivet, or cold burner before dropping in the sliced garlic, and quench with pasta water within 20 to 30 seconds.
-- **Trap 2 (scrambled yolk / clumped Parmigiano)**: Both egg yolks and finely grated Parmigiano tighten and turn grainy above ~75 to 80 C (165 to 175 F). The good news is that the **pasta-first one-pot order actually fixes this for you**:
-  1. Deglazing off-burner with 1/4 cup pasta water pulls a huge amount of heat out of the iron through evaporation.
-  2. Dumping the slightly cooled, drained pasta back into the pot acts as a **thermal sink**, dragging the pot-and-pasta equilibrium right down into the **65 to 72 C (150 to 162 F)** glossy-emulsion window.
-  3. **Hiss & hand check**: Never add the yolk-Parmigiano paste while the pot is still actively sizzling. Wait until sizzling stops completely, toss the pasta for 20 to 30 seconds so temperatures equalize, and hover a hand an inch over the pasta. It should feel warmly steamy, not blistering. If the pot still feels way too hot, simply scoop the mushrooms and pasta into the warm bowl you already have out and toss the crema there.
-
-## Equipment
-
-- 1 small-to-medium Dutch oven (3.5 to 5.5 qt; cast iron or enameled cast iron)
-- 1 colander (or slotted spider + bowl) to hold the par-cooked pasta
-- 1 mug or measuring cup to save starchy pasta water
-- 1 small bowl + fork to build the yolk-Parmigiano paste
-
-## One-pot method
-
-### 1. Prep while water heats (5 min)
-
-- Set the Dutch oven over high heat with **just enough water to comfortably cover 8 oz pasta** (about 5 to 6 cups / 1.2 to 1.5 L) and **~1.25 tsp kosher salt**. Low water volume concentrates the starch so the final glaze clings without needing heavy sauce.
-- Quarter **8 oz cremini** into chunky bite-size pieces (avoid thin slices).
-- Thinly slice **2 cloves garlic** and coarsely crack **1 tsp black pepper**.
-- In a small bowl, beat **2 large egg yolks** with **1/2 cup finely grated Parmigiano-Reggiano** and a pinch of black pepper into a thick, smooth paste (add 1 tbsp room-temperature water to loosen it slightly so it disperses evenly later).
-
-### 2. Par-boil pasta first, reserve water, drain (6 to 8 min)
-
-- Cook **8 oz small shaped pasta** until **2 minutes short of al dente**. Pull it a full minute earlier than usual because it will carry over in the colander while the mushrooms sear, then finish in the hot mushroom deglaze.
-- Scoop out **1 generous cup of starchy pasta water** into a mug before draining.
-- Drain the pasta into a colander (or bowl), toss with **1/2 tbsp olive oil** (just enough to keep shapes from sticking together), and set aside.
-
-### 3. Dry-start cremini, sear in beef tallow, bloom aromatics (7 to 9 min)
-
-- Set the empty Dutch oven back over medium-high heat for 20 seconds until dry.
-- Add the quartered cremini **dry** (no fat, no salt yet) in as even a layer as the pot base allows. Let them sit undisturbed 2 minutes, then stir occasionally until they release their water and the bottom goes completely dry again (about 4 minutes).
-- Drop heat to medium. Add **1.5 tbsp beef tallow** and let it melt across the mushrooms.
-- Sear without constant stirring until the mushrooms are deeply browned at the edges and nutty (3 to 4 minutes). Season with a light pinch of kosher salt.
-- Add **1 tsp coarsely cracked black pepper** and stir 15 seconds until aromatic.
-- **Pull the Dutch oven off the burner** onto a trivet or cold burner. Add **2 sliced garlic cloves** and stir 20 to 30 seconds in the residual tallow heat until fragrant (do not let the garlic brown dark).
-
-### 4. Deglaze, thermal-sink with pasta, and glaze off-heat (2 to 3 min)
-
-- Immediately splash **1/4 cup reserved starchy pasta water** (plus optional **1/2 tsp lemon juice or white wine**) into the off-burner Dutch oven, scraping up every bit of browned mushroom fond. Let the initial vigorous sizzle die down completely.
-- Add the drained pasta back into the Dutch oven and toss 20 to 30 seconds to coat in tallow-mushroom fond and bring the pot down to a safe warm temperature.
-- **Thermal check**: Confirm zero sizzle on the pot floor. Whisk **2 to 3 tbsp warm pasta water** into the yolk-Parmigiano paste to temper it into a pourable cream.
-- Pour the tempered crema over the pasta while tossing nonstop. Add reserved pasta water a splash at a time (typically another 1/4 to 1/3 cup total) until the glaze turns **glossy, translucent-satin, and light**, clinging to every piece with no pool at the bottom.
-- Taste and adjust with extra cracked pepper, salt (if needed), or another grating of Parmigiano.
-
-### 5. Plate (optional pesto contrast)
-
-- Spoon into warm bowls, making sure to scoop up the browned cremini and garlic bits from the bottom of the Dutch oven.
-- Optional: loosen **2 tsp Costco pesto** with a splash of olive oil or warm pasta water and dot lightly across the top right before eating.
+Start a small-to-medium Dutch oven on an active hot burner with just enough salted water to comfortably cover the pasta so the cooking water ends up dense with starch. While it comes up to a boil, quarter the cremini into chunky bites rather than thin slices, thinly slice the garlic, coarsely crack plenty of black pepper, and beat egg yolks in a small bowl with finely grated real Parmigiano-Reggiano, black pepper, and a tiny splash of room-temperature water until you have a thick, smooth crema paste. Drop the small shaped pasta into the boiling water and cook it until 2 minutes before al dente so it has room to carry over while it rests and finish cleanly in the pot later. Scoop out a generous mug of that starchy pasta water before draining, drain the pasta into a colander or bowl, toss it with a light slick of olive oil so the shapes stay separate, and set it aside. Put the empty Dutch oven straight back on the active burner over medium-high heat until the iron flashes dry, then drop the quartered cremini onto the bare hot surface with no fat and no salt yet; let cast iron's thermal mass work in your favor by leaving the mushrooms undisturbed at first, then stirring occasionally until they have wept out their water and the floor of the pot is dry again. Dial the burner down to medium, add a small amount of beef tallow, and sear the mushrooms in unhurried stretches until their edges turn deeply mahogany and nutty, hitting them with just a light pinch of salt since the aged Parmigiano carries real salinity. Scatter in the coarsely cracked black pepper and stir briefly in the hot tallow until aromatic, then juggle the Dutch oven physically off the hot burner onto a cool stovetop surface or trivet so residual cast-iron heat works gently instead of scorching. Drop the sliced garlic into that off-burner tallow and stir until sweet and fragrant, then immediately quench the iron with a splash of the reserved starchy pasta water (plus an optional whisper of lemon or dry white wine), scraping every bit of browned mushroom fond loose as the steam pulls excess heat out of the metal. Once the loud sizzle settles down, tumble the resting pasta back into the off-burner Dutch oven and toss thoroughly through the mushroom-tallow fond; the slightly cooled pasta finishes its last stretch and acts as a thermal sink, pulling the pot and pasta together into a warm, silent equilibrium where neither yolks nor Parmigiano can scramble or clump. Make sure the iron is completely quiet with zero sizzle left, whisk a splash of warm pasta water into the yolk-Parmigiano bowl to temper the paste until pourable, and pour it over the pasta while tossing nonstop on the cool surface, working in more starchy pasta water a splash at a time until the crema turns into a thin, glossy, translucent glaze that clings tightly with nothing pooling underneath (only touch the pot briefly back to gentle heat if the glaze feels too cool to melt smoothly, never letting it sizzle). Taste and adjust with fresh black pepper, salt, or another grating of Parmigiano, then plate straight from the Dutch oven, optionally dotting small loosened ribbons of Costco pesto over the top for bright herbal contrast.
 
 ## Variations
 
-### Dried-Morel 'No-Bacon' Umami Upgrade (`morel-umami-upgrade`)
+For a deeper "no-bacon" umami punch (`morel-umami-upgrade`), steep a few dried morels in boiling water while prepping, squeeze and mince them fine to crisp right alongside the cremini in the beef tallow, and strain their soaking liquid through a paper towel to use as the off-burner deglaze. For angel hair (`angel-hair-reverse-order`), do not let thin strands sit in a colander while mushrooms sear; flip the sequence by searing the mushrooms, tallow, pepper, and garlic first, scooping them onto a warm plate, boiling the angel hair in the same Dutch oven until well shy of done, and recombining on the cool surface with extra starchy pasta water. For a cohesive herbal sheen (`integrated-sage-glaze`), fold a small dab of Costco pesto directly into the yolk-Parmigiano paste before tempering instead of dotting it on top.
 
-1. Steep **4 to 5 small dried morels** in **1/2 cup boiling water** for 15 minutes while prepping.
-2. Lift out (leaving grit behind), squeeze dry, and **mince finely** into lardon-sized bits. Strain the soaking liquid through a paper towel.
-3. Add minced morels to the Dutch oven right when the beef tallow goes in so they crisp into earthy "mushroom bacon."
-4. Use **1/4 cup strained morel liquid** instead of the first splash of pasta water to deglaze in Step 4.
+## Reference quantities
 
-### One-Pot Angel Hair (Reverse-Order) Variant (`angel-hair-reverse-order`)
+Baseline amounts for 2 servings (for recreation or scaling via `just show cremini-yolk-glaze-pasta`):
 
-- Angel hair clumps and turns mushy if it sits 8 minutes in a colander waiting for mushrooms. Flip the order instead: dry-start and sear the cremini in beef tallow with pepper and garlic first, scoop the mushrooms and garlic onto a warm plate, deglaze and boil **8 oz angel hair** right in that same Dutch oven (pull 90 seconds early, save 1.5 cups pasta water), drain, return to the off-heat pot with mushrooms + extra pasta water (~1/2 to 3/4 cup total), and toss with the yolk-Parmigiano crema.
-
-### Integrated Pesto-Parmigiano Crema Variant (`integrated-sage-glaze`)
-
-- Stir **2 tsp to 1 tbsp Costco pesto** directly into the yolk-Parmigiano paste in Step 1 for a faint, cohesive herb-garlic-cheese glaze.
+- Small shaped pasta: 8 oz (half a 1 lb box, about 2 generous cups dry)
+- Cremini mushrooms: 8 oz (1 standard pack, about 3 cups quartered)
+- Beef tallow: 1.5 tbsp
+- Egg yolks: 2 large yolks
+- Real Parmigiano-Reggiano: 1/2 cup freshly, finely grated from the block (plus extra to finish)
+- Freshly cracked black pepper: 1 tsp coarsely cracked
+- Garlic: 2 cloves thinly sliced
+- Olive oil: 1/2 tbsp (for slicking resting pasta and optional pesto drizzle)
+- Kosher salt: ~1.5 tsp total (mostly for the 5 to 6 cups compact pasta water, plus a light pinch on browned mushrooms)
+- Costco basil pesto (optional): 2 tsp loosened with olive oil or pasta water
+- Acid brightener (optional): 1/2 tsp lemon juice or dry white wine
 
 ## Tasting log
 
-_Status is `proposed`. Append dated kitchen observations here after cooking, noting Dutch oven size, exact pasta shape, hold time in the colander, pasta-water amount used, and whether the yolk-Parmigiano glaze stayed silky on residual iron heat._
+_Status is `proposed`. Append dated kitchen observations here after cooking, noting Dutch oven size, pasta shape, hold time, pasta-water feel, and how the off-burner cast-iron juggle handled the Parmigiano-yolk glaze._

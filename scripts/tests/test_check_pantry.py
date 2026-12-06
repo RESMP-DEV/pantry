@@ -48,7 +48,15 @@ def _sample_pantry() -> dict:
 
 
 def _write_recipe(
-    path: Path, frontmatter: str, body: str = "## Method\nCook.\n"
+    path: Path,
+    frontmatter: str,
+    body: str = (
+        "## Cook\n\n"
+        "Cook the pasta until 2 minutes before al dente, sear the mushrooms dry, "
+        "and finish off-burner.\n\n"
+        "## Reference quantities\n\n"
+        "- Small pasta: 8 oz\n"
+    ),
 ) -> None:
     path.write_text(f"+++\n{frontmatter.strip()}\n+++\n\n{body}", encoding="utf-8")
 
@@ -143,6 +151,40 @@ def test_scale_ingredients_by_servings_anchor_and_variant() -> None:
     assert "angel_hair_pasta" in by_id2
     assert by_id2["angel_hair_pasta"]["scaled_amount"] == pytest.approx(4.0)
     assert by_id2["eggs"]["scaled_amount"] == pytest.approx(1.0)
+
+
+def test_flow_notation_rejects_inline_quantities_and_fragmented_cook(
+    tmp_path: Path,
+) -> None:
+    _, items_by_id = check_pantry.validate_pantry_data(_sample_pantry())
+    rpath = tmp_path / "noisy-cook.md"
+    _write_recipe(
+        rpath,
+        """
+slug = "noisy-cook"
+title = "Noisy Cook"
+status = "proposed"
+servings = 2
+anchor_ingredient = "small_pasta"
+sauce_weight = "light"
+
+[[ingredients]]
+id = "small_pasta"
+amount = 8
+unit = "oz"
+""",
+        body=(
+            "## Cook\n\n"
+            "### Step 1\n"
+            "- Boil 8 oz pasta and add 2 cloves garlic.\n\n"
+            "## Reference quantities\n\n"
+            "- Small pasta: 8 oz\n"
+        ),
+    )
+    r_errors, summary = check_pantry.validate_recipe(rpath, items_by_id)
+    assert summary["passed"] is False
+    assert any("cohesive prose block" in e for e in r_errors)
+    assert any("omit inline ingredient quantities" in e for e in r_errors)
 
 
 def test_startup_failure_still_writes_failure_receipt(tmp_path: Path) -> None:

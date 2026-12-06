@@ -8,7 +8,7 @@ This document owns repository procedures: code standards, work-record format, an
 - Keep `justfile` thin: every `just` target dispatches into `scripts/pantry.py`.
 - Each verification domain lives in one importable `scripts/check_<domain>.py` module with colocated tests in `scripts/tests/test_<domain>.py`.
 - Format and lint Python with `ruff` using `ruff.toml`. Do not bypass lint errors with blanket ignores.
-- Recipe files live under `recipes/<slug>.md` with a `+++` TOML frontmatter block at the top and human-readable cooking steps, ratios, technique notes, and a dated tasting log below.
+- Recipe files live under `recipes/<slug>.md` with a `+++` TOML frontmatter block at the top followed by Pantry Flow Notation: one continuous, measurement-free `## Cook` prose block (no sub-headings, no fragmented bullet shortcuts, no inline ingredient amounts), optional `## Variations`, `## Reference quantities` at the bottom for anyone recreating the dish, and a dated `## Tasting log`.
 - Do not add `.github/workflows/`; all verification is local.
 
 ## Work-record format

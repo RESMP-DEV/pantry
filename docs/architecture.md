@@ -16,7 +16,7 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 | Concern | Canonical owner | Boundary |
 | --- | --- | --- |
 | Pantry state and ingredient metadata | `data/pantry.json` | Owns canonical ingredient IDs, categories, stock status (`confirmed_on_hand`, `reserve`, `assumed_staple`, `explicitly_absent`), and notes |
-| Recipe specifications and technique | `recipes/<slug>.md` | One file per recipe; `+++` TOML frontmatter owns structured metadata, ingredients, ratios, exclusions, and status; Markdown body owns method, variations, and tasting log |
+| Recipe specifications and technique | `recipes/<slug>.md` | One file per recipe; `+++` TOML frontmatter owns structured metadata, ingredients, exclusions, and status; Markdown body uses Pantry Flow Notation (one uninterrupted measurement-free `## Cook` block first, `## Reference quantities` at the bottom for recreation, and `## Tasting log`) |
 | Command dispatch and kitchen rendering | `scripts/pantry.py` | Thin CLI invoked by `justfile`; handles `quality`, `check`, `test-fast`, `test-complete`, `format`, `inventory`, `recipes`, and `show` |
 | Repository hygiene verification | `scripts/check_quality.py` | Verifies `CLAUDE.md` symlink, canonical docs, `.gitignore` invariants, absence of `.github/workflows`, Ruff lint/format, and fast unit tests |
 | Pantry and recipe domain verification | `scripts/check_pantry.py` | Verifies JSON/TOML schemas, ingredient ID resolution, exclusion conflicts, scaling math sanity, and stock-coverage diagnostics |
@@ -27,7 +27,8 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 | Topic | Current position | Decision gate |
 | --- | --- | --- |
 | Pantry stock updates | Hand-edited JSON in `data/pantry.json` | Add an `inventory set` CLI subcommand only after at least three real stock-update edits feel tedious |
-| Recipe scaling units | Everyday US kitchen units (`oz`, `cup`, `tbsp`, `tsp`, `clove`, `yolk`) plus visual cues (half a 1 lb box, 1 pack mushrooms); no grams for savory cooking | Introduce gram weights only for baking/pastry recipes if a baking category is added later |
+| Recipe notation | Pantry Flow Notation: one continuous measurement-free `## Cook` prose block first (sensory cues, timing, and heat juggling), with `## Reference quantities` cited at the bottom for recreation | Keep this notation for all savory recipes; only allow inline weights in a future baking/pastry category if one is added |
+| Recipe scaling units | Everyday US kitchen units (`oz`, `cup`, `tbsp`, `tsp`, `clove`, `yolk`) in frontmatter and bottom reference quantities; zero inline measurements inside `## Cook` | Introduce gram weights only for baking/pastry recipes if a baking category is added later |
 | Variant representation | Variants documented inside the flagship recipe file and declared as structured `variants` entries in frontmatter | Split a variant into its own `recipes/<slug>.md` only once it diverges in base technique or pantry set enough to deserve independent scaling |
 | Nutritional or macro tracking | Out of scope | Do not add nutrition tables unless explicitly requested for a meal-planning milestone |
 
@@ -45,10 +46,16 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 - Replaced gram measurements across `data/pantry.json` and `recipes/cremini-yolk-glaze-pasta.md` with everyday kitchen units (`oz`, `cup`, `tbsp`, `tsp`, `clove`, `yolk`) and visual cues, and made the CLI anchor flag unit-agnostic (`--anchor`).
 - Reworked `recipes/cremini-yolk-glaze-pasta.md` around a one-pot small-to-medium Dutch oven workflow (par-boil pasta 2 minutes early, dry-start cremini in the emptied pot, sear in beef tallow, bloom pepper and off-burner garlic, deglaze-quench, and use the drained pasta as a thermal sink to protect the Parmigiano-yolk crema from cast-iron residual heat), keeping Costco pesto as an optional finishing accent and flipping angel hair to a reverse-order variant.
 
+### 2026-12-05: Pantry Flow Notation standard
+
+- Established Pantry Flow Notation as the canonical recipe format across `AGENTS.md`, `CONTRIBUTING.md`, `docs/architecture.md`, `scripts/check_pantry.py`, and `scripts/pantry.py`: one cohesive, uninterrupted, measurement-free `## Cook` block at the top capturing full step flow, timing (such as pulling pasta 2 minutes before al dente), sensory cues, and hot-vs-cool stovetop surface juggling, with `## Reference quantities` placed at the bottom for anyone recreating the dish later.
+- Updated `scripts/check_pantry.py` to enforce the `## Cook` single-block measurement-free rule and bottom `## Reference quantities` placement mechanically, and updated `scripts/pantry.py show` to print the cook narrative before scaled reference quantities.
+
 ## Contracts to preserve
 
 - `AGENTS.md` is the sole instruction file; `CLAUDE.md` stays a relative symlink to `AGENTS.md`.
 - `scripts/pantry.py` and `scripts/check_*.py` run on stdlib Python 3.11+ without virtualenvs or third-party packages.
 - Every `check_*.py` run unlinks `build/reports/<mode>/receipt.json` before executing and writes a structured receipt on both pass and failure, including an explicit `scope` field stating what the check does not prove.
 - Every recipe references only canonical ingredient IDs defined in `data/pantry.json`, and `check_pantry.py` fails if an excluded ingredient appears in a recipe's required ingredients.
+- Every recipe follows Pantry Flow Notation (`## Cook` single uninterrupted measurement-free prose block before `## Reference quantities` at the bottom), enforced by `scripts/check_pantry.py`.
 - No `.github/workflows/` files are added; verification runs locally.

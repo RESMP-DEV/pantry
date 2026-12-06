@@ -103,6 +103,7 @@ def test_cli_inventory_recipes_and_scaled_show() -> None:
     assert "12 oz Angel hair pasta" in show.stdout
     assert "12 oz Cremini mushrooms" in show.stdout
     assert "0.75 cup Parmigiano-Reggiano" in show.stdout
+    assert show.stdout.index("## Cook") < show.stdout.index("## Reference quantities")
 
 
 @pytest.mark.complete

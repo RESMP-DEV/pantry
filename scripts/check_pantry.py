@@ -23,11 +23,18 @@ VALID_ITEM_STATUSES = frozenset(
 VALID_RECIPE_STATUSES = frozenset({"proposed", "cooked", "tuned"})
 VALID_SAUCE_WEIGHTS = frozenset({"light", "medium", "heavy"})
 FRONTMATTER_RE = re.compile(r"\A\+\+\+\r?\n(.*?)\r?\n\+\+\+\r?\n(.*)\Z", re.DOTALL)
+SECTION_HEADING_RE = re.compile(r"^##\s+(.+?)\s*$", re.MULTILINE)
+INLINE_MEASUREMENT_RE = re.compile(
+    r"\b\d+(?:[./]\d+)?\s*(?:oz|lb|lbs|cups?|tbsp|tsp|g|kg|ml|l|cloves?|yolks?|eggs?)\b",
+    re.IGNORECASE,
+)
+FRAGMENTED_LINE_RE = re.compile(r"^\s*(?:###\s+|[-*]\s+|\d+\.\s+)", re.MULTILINE)
 
 PANTRY_CHECK_SCOPE = {
     "proves": [
         "data/pantry.json conforms to schema v1 with unique IDs and valid stock statuses",
         "Every recipes/*.md file has valid +++ TOML frontmatter and matching slug",
+        "Every recipe follows Pantry Flow Notation (single measurement-free ## Cook prose block before ## Reference quantities)",
         "Every recipe ingredient, exclusion, and variant reference resolves to data/pantry.json",
         "No required recipe ingredient conflicts with the recipe's exclusions or explicitly_absent pantry items",
         "Recipe anchor ingredient and scaling quantities are positive numbers",
@@ -37,6 +44,55 @@ PANTRY_CHECK_SCOPE = {
         "Taste balance, seasoning, or stovetop emulsion execution (record kitchen runs in recipe tasting logs)",
     ],
 }
+
+
+def parse_markdown_sections(body: str) -> list[tuple[str, str]]:
+    """Return ordered list of (heading, content) pairs for level-2 ## sections."""
+    matches = list(SECTION_HEADING_RE.finditer(body))
+    sections: list[tuple[str, str]] = []
+    for idx, match in enumerate(matches):
+        heading = match.group(1).strip()
+        start = match.end()
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(body)
+        sections.append((heading, body[start:end].strip()))
+    return sections
+
+
+def validate_flow_notation(filename: str, body: str) -> list[str]:
+    """Enforce Pantry Flow Notation on a recipe's Markdown body."""
+    errors: list[str] = []
+    if not body:
+        return [f"{filename}: Markdown recipe body must not be empty"]
+
+    sections = parse_markdown_sections(body)
+    names = [name.lower() for name, _ in sections]
+    if "cook" not in names:
+        errors.append(f"{filename}: missing required '## Cook' section")
+    if "reference quantities" not in names:
+        errors.append(f"{filename}: missing required '## Reference quantities' section")
+    if "cook" in names and "reference quantities" in names:
+        if names.index("cook") >= names.index("reference quantities"):
+            errors.append(
+                f"{filename}: '## Cook' must appear before '## Reference quantities'"
+            )
+
+    for name, content in sections:
+        if name.lower() == "cook":
+            if not content:
+                errors.append(f"{filename}: '## Cook' section must not be empty")
+                continue
+            if FRAGMENTED_LINE_RE.search(content):
+                errors.append(
+                    f"{filename}: '## Cook' must be one cohesive prose block without "
+                    "sub-headings or bullet/numbered step shortcuts"
+                )
+            meas_hits = INLINE_MEASUREMENT_RE.findall(content)
+            if meas_hits:
+                errors.append(
+                    f"{filename}: '## Cook' must omit inline ingredient quantities "
+                    f"(found: {', '.join(meas_hits)}; keep amounts in '## Reference quantities')"
+                )
+    return errors
 
 
 def load_pantry(root: Path = ROOT) -> dict[str, Any]:
@@ -224,8 +280,7 @@ def validate_recipe(
                     f"{path.name}: variant {v_slug!r} swaps to excluded item {dst_id!r}"
                 )
 
-    if not body:
-        errors.append(f"{path.name}: Markdown recipe body must not be empty")
+    errors.extend(validate_flow_notation(path.name, body))
 
     summary = {
         "slug": slug,

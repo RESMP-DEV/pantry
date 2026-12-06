@@ -160,7 +160,22 @@ def cmd_show(
         v_obj = next(v for v in meta.get("variants", []) if v["slug"] == variant)
         print(f"Active variant: {v_obj['title']} ({variant})")
         print(f"  {v_obj['summary']}")
-    print("\nScaled ingredients:")
+
+    sections = check_pantry.parse_markdown_sections(body)
+    trailing_sections: list[tuple[str, str]] = []
+    for heading, content in sections:
+        if heading.lower() == "reference quantities":
+            continue
+        if heading.lower() == "tasting log":
+            trailing_sections.append((heading, content))
+            continue
+        print(f"\n## {heading}\n")
+        print(content)
+
+    print(
+        f"\n## Reference quantities "
+        f"({_format_qty(eff_servings)} servings, scale x{_format_qty(factor)})\n"
+    )
     for ing in scaled:
         item = items_by_id.get(ing["id"], {})
         opt = " [optional]" if ing.get("optional") else ""
@@ -172,7 +187,10 @@ def cmd_show(
         )
         if ing.get("note"):
             print(f"      {ing['note']}")
-    print("\n" + body)
+
+    for heading, content in trailing_sections:
+        print(f"\n## {heading}\n")
+        print(content)
     return 0
 
 
