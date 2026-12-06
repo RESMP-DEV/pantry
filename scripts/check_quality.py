@@ -45,18 +45,45 @@ FORBIDDEN_ROOT_DIRS = (
     "agent_workspace",
 )
 
-QUALITY_SCOPE = {
-    "proves": [
+
+def build_quality_scope(
+    *, skip_ruff: bool, skip_tests: bool, aborted: bool = False
+) -> dict[str, list[str]]:
+    """Build the receipt scope from the checks that actually ran.
+
+    A skipped check is never claimed as proved, and an aborted run claims
+    nothing at all.
+    """
+    if aborted:
+        return {
+            "proves": [],
+            "does_not_prove": [
+                "Quality checks did not complete; see the startup-error check for the cause",
+                "Culinary taste, emulsion stability on a live stove, or real kitchen stock accuracy",
+            ],
+        }
+
+    proves = [
         "Canonical Lapis repository layout, relative CLAUDE.md symlink, and .gitignore invariants",
         "Absence of GitHub Actions workflows and speculative fossil root directories",
-        "Ruff lint and format compliance across scripts/",
-        "Fast offline unit test execution when --skip-tests is not set",
-    ],
-    "does_not_prove": [
+    ]
+    does_not_prove = [
         "Culinary taste, emulsion stability on a live stove, or real kitchen stock accuracy",
         "Complete subprocess/end-to-end tests (run `just test-complete` separately)",
-    ],
-}
+    ]
+    if skip_ruff:
+        does_not_prove.append(
+            "Ruff lint and format compliance (ruff checks skipped for this run)"
+        )
+    else:
+        proves.append("Ruff lint and format compliance across scripts/")
+    if skip_tests:
+        does_not_prove.append(
+            "Fast offline unit test execution (tests skipped for this run)"
+        )
+    else:
+        proves.append("Fast offline unit test execution")
+    return {"proves": proves, "does_not_prove": does_not_prove}
 
 
 def check_claude_symlink(root: Path) -> dict[str, Any]:
@@ -184,11 +211,12 @@ def run_quality(
     write_report: bool = True,
 ) -> tuple[bool, list[dict[str, Any]], Path | None]:
     """Execute quality checks and write build/reports/quality/receipt.json."""
-    if write_report:
-        receipts.unlink_stale_receipt(root, "quality")
-
     checks: list[dict[str, Any]] = []
+    aborted = False
+    passed = False
     try:
+        if write_report:
+            receipts.unlink_stale_receipt(root, "quality")
         checks.append(check_claude_symlink(root))
         checks.append(check_required_files(root))
         checks.append(check_gitignore(root))
@@ -238,28 +266,52 @@ def run_quality(
                     }
                 )
             else:
-                checks.append(
-                    _run_tool(
-                        "pytest-fast",
-                        [pytest_bin, "-q", "-m", "not complete"],
-                        root,
-                    )
+                pytest_check = _run_tool(
+                    "pytest-fast",
+                    [pytest_bin, "-q", "-m", "not complete"],
+                    root,
                 )
+                interpreter, interpreter_version = receipts.resolve_python_interpreter(
+                    pytest_bin
+                )
+                if interpreter_version:
+                    pytest_check["python"] = interpreter_version
+                    pytest_check["python_executable"] = interpreter
+                checks.append(pytest_check)
 
         passed = all(item["passed"] for item in checks)
     except Exception as exc:
-        checks.append({"name": "startup-error", "passed": False, "detail": str(exc)})
+        aborted = True
+        checks.append(
+            {
+                "name": "startup-error",
+                "passed": False,
+                "detail": f"{type(exc).__name__}: {exc}",
+            }
+        )
         passed = False
 
     report_path: Path | None = None
     if write_report:
-        report_path = receipts.write_receipt(
-            root,
-            "quality",
-            scope=QUALITY_SCOPE,
-            checks=checks,
-            passed=passed,
-        )
+        try:
+            report_path = receipts.write_receipt(
+                root,
+                "quality",
+                scope=build_quality_scope(
+                    skip_ruff=skip_ruff, skip_tests=skip_tests, aborted=aborted
+                ),
+                checks=checks,
+                passed=passed,
+            )
+        except Exception as exc:
+            checks.append(
+                {
+                    "name": "receipt-write-error",
+                    "passed": False,
+                    "detail": f"{type(exc).__name__}: {exc}",
+                }
+            )
+            passed = False
     return passed, checks, report_path
 
 

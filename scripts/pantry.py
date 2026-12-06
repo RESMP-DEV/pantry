@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import functools
+import json
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 if __package__:
     from . import check_pantry, check_quality, receipts
@@ -29,8 +32,81 @@ COMMANDS_HELP = """pantry dispatcher commands:
 """
 
 
+class PantryUserError(Exception):
+    """An ordinary user-facing error, reported as one line with a non-zero exit."""
+
+
+def _report_user_error(message: str) -> int:
+    """Print one error line on stderr and return the CLI exit code."""
+    print(f"Error: {message}", file=sys.stderr)
+    return 1
+
+
+def _user_errors(func):
+    """Turn ordinary errors into one stderr line and a non-zero exit code.
+
+    Kitchen verbs are driven by hand at the stove, so a bad flag, an unknown
+    variant, or an unreadable pantry file must read as a sentence rather than
+    a traceback.
+    """
+
+    @functools.wraps(func)
+    def wrapper(*args: Any, **kwargs: Any) -> int:
+        try:
+            return func(*args, **kwargs)
+        except PantryUserError as exc:
+            return _report_user_error(str(exc))
+        except (ValueError, KeyError, OSError) as exc:
+            return _report_user_error(f"{type(exc).__name__}: {exc}")
+
+    return wrapper
+
+
+def _load_pantry(root: Path) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+    """Load and validate data/pantry.json, reporting problems as user errors."""
+    path = root / "data" / "pantry.json"
+    try:
+        data = check_pantry.load_pantry(root)
+    except FileNotFoundError:
+        raise PantryUserError(f"data/pantry.json not found at {path}") from None
+    except json.JSONDecodeError as exc:
+        raise PantryUserError(f"data/pantry.json is not valid JSON: {exc}") from None
+    except OSError as exc:
+        raise PantryUserError(f"cannot read data/pantry.json: {exc}") from None
+    try:
+        errors, items_by_id = check_pantry.validate_pantry_data(data)
+    except Exception as exc:
+        raise PantryUserError(
+            f"data/pantry.json could not be validated: {type(exc).__name__}: {exc}"
+        ) from None
+    if errors:
+        raise PantryUserError(f"data/pantry.json is invalid: {'; '.join(errors)}")
+    return data, items_by_id
+
+
 def _run_pytest_tier(root: Path, mode: str, marker_expr: str) -> int:
-    receipts.unlink_stale_receipt(root, mode)
+    try:
+        receipts.unlink_stale_receipt(root, mode)
+    except OSError as exc:
+        receipts.write_receipt(
+            root,
+            mode,
+            scope={
+                "proves": [],
+                "does_not_prove": [f"Stale {mode} receipt could not be cleared: {exc}"],
+            },
+            checks=[
+                {
+                    "name": mode,
+                    "passed": False,
+                    "detail": f"could not clear stale receipt: {exc}",
+                }
+            ],
+            passed=False,
+        )
+        print(f"[FAIL] could not clear stale receipt: {exc}", file=sys.stderr)
+        return 1
+
     pytest_bin = shutil.which("pytest")
     if not pytest_bin:
         receipts.write_receipt(
@@ -48,6 +124,7 @@ def _run_pytest_tier(root: Path, mode: str, marker_expr: str) -> int:
         print("[FAIL] pytest not found on PATH", file=sys.stderr)
         return 1
 
+    interpreter, interpreter_version = receipts.resolve_python_interpreter(pytest_bin)
     cmd = [pytest_bin, "-v", "-m", marker_expr]
     proc = subprocess.run(cmd, cwd=root, check=False)
     passed = proc.returncode == 0
@@ -73,16 +150,21 @@ def _run_pytest_tier(root: Path, mode: str, marker_expr: str) -> int:
                 "returncode": proc.returncode,
                 "passed": passed,
                 "detail": f"exit {proc.returncode}",
+                "python": interpreter_version,
+                "python_executable": interpreter,
             }
         ],
         passed=passed,
+        python_version=interpreter_version,
+        python_executable=interpreter,
     )
     print(f"Receipt: {report_path}")
     return 0 if passed else 1
 
 
+@_user_errors
 def cmd_inventory(root: Path, status_filter: str | None) -> int:
-    data = check_pantry.load_pantry(root)
+    data, _items_by_id = _load_pantry(root)
     order = ("confirmed_on_hand", "reserve", "assumed_staple", "explicitly_absent")
     grouped: dict[str, list[dict]] = {key: [] for key in order}
     for item in data["items"]:
@@ -101,24 +183,48 @@ def cmd_inventory(root: Path, status_filter: str | None) -> int:
     return 0
 
 
+@_user_errors
 def cmd_recipes(root: Path) -> int:
-    pantry_data = check_pantry.load_pantry(root)
-    _, items_by_id = check_pantry.validate_pantry_data(pantry_data)
+    _pantry_data, items_by_id = _load_pantry(root)
     recipes_dir = root / "recipes"
+    invalid: list[str] = []
     for rpath in sorted(recipes_dir.glob("*.md")):
-        errors, summary = check_pantry.validate_recipe(rpath, items_by_id)
-        meta, _ = check_pantry.parse_recipe_file(rpath)
+        errors, _summary = check_pantry.validate_recipe(rpath, items_by_id)
         fit = "VALID" if not errors else f"INVALID ({len(errors)} error(s))"
+        try:
+            meta, _body = check_pantry.parse_recipe_file(rpath)
+        except Exception as exc:
+            print(f"- {rpath.stem} [unreadable] -> INVALID (1 error(s))")
+            print(f"    {exc}")
+            invalid.append(rpath.stem)
+            continue
+        slug = meta.get("slug", rpath.stem)
+        status = meta.get("status", "unknown")
+        sauce_weight = meta.get("sauce_weight", "unknown")
+        servings = meta.get("servings", "?")
+        title = meta.get("title", "(missing title)")
         print(
-            f"- {meta['slug']} [{meta['status']}] ({meta['sauce_weight']} sauce, "
-            f"{meta['servings']} servings) -> {fit}"
+            f"- {slug} [{status}] ({sauce_weight} sauce, {servings} servings) -> {fit}"
         )
-        print(f"    {meta['title']}")
-        if meta.get("exclusions"):
-            print(f"    Exclusions: {', '.join(meta['exclusions'])}")
-        if meta.get("variants"):
-            v_slugs = [v["slug"] for v in meta["variants"]]
+        print(f"    {title}")
+        exclusions = meta.get("exclusions")
+        if isinstance(exclusions, list) and exclusions:
+            print(f"    Exclusions: {', '.join(str(x) for x in exclusions)}")
+        variants = meta.get("variants")
+        if isinstance(variants, list) and variants:
+            v_slugs = [
+                str(v.get("slug", "?")) if isinstance(v, dict) else str(v)
+                for v in variants
+            ]
             print(f"    Variants: {', '.join(v_slugs)}")
+        if errors:
+            invalid.append(str(slug))
+    if invalid:
+        print(
+            f"Error: {len(invalid)} recipe(s) failed validation: {', '.join(invalid)}",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 
@@ -128,6 +234,7 @@ def _format_qty(val: float) -> str:
     return f"{val:.2f}".rstrip("0").rstrip(".")
 
 
+@_user_errors
 def cmd_show(
     root: Path,
     slug: str,
@@ -136,13 +243,34 @@ def cmd_show(
     anchor: float | None,
     variant: str | None,
 ) -> int:
+    if servings is not None and anchor is not None:
+        raise PantryUserError("specify at most one of --servings or --anchor")
+    if servings is not None and servings <= 0:
+        raise PantryUserError(f"--servings must be a positive number, got {servings}")
+    if anchor is not None and anchor <= 0:
+        raise PantryUserError(f"--anchor must be a positive amount, got {anchor}")
+
     rpath = root / "recipes" / f"{slug}.md"
     if not rpath.is_file():
         print(f"Recipe not found: {rpath}", file=sys.stderr)
         return 1
-    pantry_data = check_pantry.load_pantry(root)
-    _, items_by_id = check_pantry.validate_pantry_data(pantry_data)
-    meta, body = check_pantry.parse_recipe_file(rpath)
+    _pantry_data, items_by_id = _load_pantry(root)
+    try:
+        meta, body = check_pantry.parse_recipe_file(rpath)
+    except FileNotFoundError:
+        raise PantryUserError(f"recipe file not found: {rpath}") from None
+    except ValueError as exc:
+        raise PantryUserError(f"cannot read recipe {rpath.name}: {exc}") from None
+    if variant is not None:
+        available = [
+            str(v.get("slug"))
+            for v in meta.get("variants", [])
+            if isinstance(v, dict) and v.get("slug")
+        ]
+        if variant not in available:
+            raise PantryUserError(
+                f"unknown variant {variant!r}; available: {', '.join(available) or 'none'}"
+            )
     factor, scaled = check_pantry.scale_ingredients(
         meta,
         servings=servings,
@@ -157,9 +285,13 @@ def cmd_show(
         f"Sauce: {meta['sauce_weight']}"
     )
     if variant:
-        v_obj = next(v for v in meta.get("variants", []) if v["slug"] == variant)
-        print(f"Active variant: {v_obj['title']} ({variant})")
-        print(f"  {v_obj['summary']}")
+        v_obj = next(
+            (v for v in meta.get("variants", []) if v.get("slug") == variant), None
+        )
+        if v_obj is None:
+            raise PantryUserError(f"unknown variant {variant!r}")
+        print(f"Active variant: {v_obj.get('title', variant)} ({variant})")
+        print(f"  {v_obj.get('summary', '')}")
 
     sections = check_pantry.parse_markdown_sections(body)
     trailing_sections: list[tuple[str, str]] = []
