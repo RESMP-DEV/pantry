@@ -101,6 +101,14 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 - Seven new fast tests cover both verbs, including the acceptance path that matters: `init` followed by `new-recipe` produces a repository that passes `pantry-check` without any further edits.
 - Reworked the README start-here path so `just init` is the first command a new user runs, and documented `new-recipe` ahead of the hand-written recipe example.
 
+### 2026-12-06: Trimming the slop and adding release plumbing
+
+- Cut the duplication an outside reader hits first. README lost the hand-written recipe example that duplicated `data/recipe_template.md` and a repeated `init` clause, 37 lines overall, and gained a release step that bumps `__version__` so the tag and the code cannot drift apart.
+- Condensed `CODE_OF_CONDUCT.md` from 134 lines of Contributor Covenant boilerplate to a 25-line statement adapted from it, because the boilerplate carried no information for a project this size.
+- Added `__version__` and a `--version` flag with a test pinning the printed string, because a release needs a version the code can report.
+- Fixed a documentation bug that the fresh-clone test exposed: the quick start listed `just init`, which errors on a fresh clone because `data/pantry.json` already exists. The quick start is now the works-out-of-the-box path and the fork path is pointed at "Make it yours".
+- Verified against a genuine `git clone` rather than the working tree. All 11 documented commands exit 0, including `--version`, `just quality`, `just pantry-check`, `just test-fast`, and `just test-complete`, with `--version` printing `pantry 0.1.0`.
+
 ## Contracts to preserve
 
 - `AGENTS.md` is the sole instruction file; `CLAUDE.md` stays a relative symlink to `AGENTS.md`.
