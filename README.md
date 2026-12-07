@@ -113,6 +113,20 @@ just test-complete  # subprocess and end-to-end tier
 
 Each run writes a machine-readable receipt to `build/reports/<mode>/receipt.json` and unlinks any stale receipt first, so an interrupted run cannot leave a stale PASS on disk. Verification runs locally; there are no GitHub Actions workflows in this repository.
 
+## Releases
+
+There is no tagged release yet. `CHANGELOG.md` tracks `Unreleased`, and the first tagged release will be `v0.1.0`.
+
+This repository has no GitHub Actions by policy, so a release is a local procedure:
+
+1. Run `just quality`, `just pantry-check`, `just test-fast`, and `just test-complete`, and confirm all four exit 0.
+2. Confirm `CHANGELOG.md` describes the release and that `docs/status.md` still matches what the tests actually prove.
+3. Tag `vX.Y.Z` on the verified commit and push the tag.
+
+The repository is private. Publishing it is a separate decision, not a step in this checklist, and the release documentation here is written so that decision needs no further change to the repository content.
+
+Two GitHub-side items sit outside the repository content: repository topics are set, and private vulnerability reporting is not enabled, because the active `gh` token lacks the `security_events` scope that endpoint requires. `SECURITY.md` documents the second honestly rather than pointing at a channel that does not exist.
+
 ## Repository layout
 
 | Path | Owns |

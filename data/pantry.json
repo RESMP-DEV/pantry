@@ -9,7 +9,7 @@
       "category": "produce",
       "status": "confirmed_on_hand",
       "default_unit": "oz",
-      "notes": "Baseline everyday mushroom category; 1 standard 8 oz pack yields ~3 cups quartered. Dry-started and hard-seared they turn deeply browned and genuinely nutty, which is the best thing in the bowl. That roast is only half of the nutty aspect; the toasted pine nuts supply the kernel half."
+      "notes": "Baseline everyday mushroom category; 1 standard 8 oz pack yields ~3 cups quartered. Dry-started and hard-seared they turn deeply browned and genuinely nutty, which is the best thing in the bowl. That roast is only half of the nutty aspect; the toasted walnuts supply the kernel half."
     },
     {
       "id": "dried_morels",
@@ -140,12 +140,12 @@
       "notes": "Fresh lemon for the plating squeeze. The fresh acid at the end is a required axis of the dish, not a garnish."
     },
     {
-      "id": "pine_nuts",
-      "name": "Pine nuts (or walnuts)",
+      "id": "walnuts",
+      "name": "Walnuts (or pine nuts)",
       "category": "dried_goods",
       "status": "assumed_staple",
       "default_unit": "tbsp",
-      "notes": "Toasted in the dry Dutch oven before the water goes in. They are the kernel half of the nutty aspect that the seared cremini starts."
+      "notes": "Toasted in the dry Dutch oven before the water goes in. Walnuts are the usual buy here because they are around more often; pine nuts work too. They are the kernel half of the nutty aspect that the seared cremini starts."
     },
     {
       "id": "heavy_cream",
