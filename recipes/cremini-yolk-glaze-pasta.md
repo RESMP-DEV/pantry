@@ -1,15 +1,15 @@
 +++
 slug = "cremini-yolk-glaze-pasta"
-title = "One-Pot Dutch Oven Beef-Tallow Cremini Pasta with Pecorino-Yolk Glaze"
-status = "cooked"
+title = "One-Pot Dutch Oven Cremini Carbonara with Crisp Guanciale and Pecorino-Yolk Glaze"
+status = "proposed"
 servings = 2
 anchor_ingredient = "small_pasta"
-prep_minutes = 10
-cook_minutes = 25
+prep_minutes = 15
+cook_minutes = 30
 effort = "active"
-sauce_weight = "light"
-exclusions = ["heavy_cream", "tomatoes", "bacon", "costco_pesto"]
-tags = ["pasta", "mushroom", "dutch-oven", "one-pot", "emulsion", "no-cream", "no-tomato", "no-pesto", "active-cook", "pantry-baseline"]
+sauce_weight = "medium"
+exclusions = ["heavy_cream", "tomatoes", "costco_pesto"]
+tags = ["pasta", "mushroom", "carbonara-style", "dutch-oven", "one-pot", "emulsion", "guanciale", "white-wine", "lemon", "no-cream", "no-tomato", "no-pesto", "active-cook", "pantry-baseline"]
 
 [[ingredients]]
 id = "small_pasta"
@@ -23,14 +23,21 @@ id = "cremini_mushrooms"
 amount = 8
 unit = "oz"
 role = "lead"
-note = "1 standard pack (~3 cups quartered into chunky bites); develops deep, unexpected nuttiness when dry-started and hard-seared in tallow"
+note = "1 standard pack (~3 cups quartered into chunky bites); dry-started and hard-seared for deep browned savoriness. They read savory, not nutty, so the dish's nuttiness is supplied by the toasted pine nuts."
+
+[[ingredients]]
+id = "bacon"
+amount = 3
+unit = "oz"
+role = "protein"
+note = "Guanciale first, pancetta or bacon otherwise; cut into short fat batons. Crisped for the topping and rendered for the mushroom-sear fat. This is the meat, the salt-smoke anchor, and the pork fat the mushroom-only bowl was missing."
 
 [[ingredients]]
 id = "beef_tallow"
-amount = 1.5
+amount = 1
 unit = "tbsp"
 role = "fat"
-note = "Essential savory backbone (beef tallow or another real animal fat); without it the dish loses much of its punch"
+note = "High smoke point partner for the rendered guanciale fat during the hard mushroom sear."
 
 [[ingredients]]
 id = "pecorino_romano"
@@ -51,14 +58,14 @@ id = "black_pepper"
 amount = 1
 unit = "tsp"
 role = "aromatic"
-note = "Coarsely cracked; bloomed briefly in the hot beef tallow"
+note = "Coarsely cracked; bloomed briefly in the hot rendered fat"
 
 [[ingredients]]
 id = "garlic"
 amount = 2
 unit = "clove"
 role = "aromatic"
-note = "Thinly sliced or lightly smashed; bloomed off-burner in residual tallow heat"
+note = "Thinly sliced or lightly smashed; bloomed off-burner in residual fat heat"
 
 [[ingredients]]
 id = "olive_oil"
@@ -72,40 +79,59 @@ id = "kosher_salt"
 amount = 2
 unit = "tsp"
 role = "seasoning"
-note = "Load-bearing across the dish: salted pasta water (plus an optional pinch dissolved into the reserved pasta-water bowl), browned mushrooms, and careful small-increment post-cooking adjustment"
+note = "Load-bearing across the dish: salted pasta water (plus an optional pinch dissolved into the reserved pasta-water bowl), browned mushrooms, and careful small-increment post-cooking adjustment. The guanciale and Pecorino both bring salt, so taste before the final increments."
 
 [[ingredients]]
-id = "acid_brightener"
-amount = 1
-unit = "tsp"
-role = "optional"
-optional = true
-note = "Optional lemon juice or dry white wine: a whisper in the deglaze and a fresh squeeze over each bowl at plating"
+id = "dry_white_wine"
+amount = 0.25
+unit = "cup"
+role = "brightener"
+note = "Dry, not sweet. The deglaze that lifts the mushroom and pork fond; let it reduce before the starchy water goes in."
+
+[[ingredients]]
+id = "lemon"
+amount = 0.5
+unit = "piece"
+role = "brightener"
+note = "Fresh lemon, squeezed over the finished pot. The fresh acid at the end is a required axis of the dish, not a garnish."
+
+[[ingredients]]
+id = "pine_nuts"
+amount = 2
+unit = "tbsp"
+role = "finish"
+note = "Toasted in the dry Dutch oven before the water goes in, then scattered over the plated bowls for the nutty note and the crunch."
 
 [[variants]]
-slug = "morel-umami-upgrade"
-title = "Dried-Morel 'No-Bacon' Umami Upgrade"
+slug = "morel-depth-boost"
+title = "Dried-Morel Depth Boost"
 adds = ["dried_morels"]
-summary = "Steep a small handful of dried morels in boiling water while prepping, mince them finely to crisp in the beef tallow alongside the cremini, and use the strained soaking liquid for the off-burner deglaze."
+summary = "Steep a small handful of dried morels in boiling water while prepping, mince them finely to crisp alongside the cremini, and add the strained soaking liquid alongside the wine deglaze. This adds depth; it does not replace the guanciale, which is the axis the dish was actually missing."
 
 [[variants]]
 slug = "angel-hair-reverse-order"
 title = "One-Pot Angel Hair (Reverse-Order) Variant"
 swaps = { small_pasta = "angel_hair_pasta" }
-summary = "Flip the order for thin strands: dry-start and sear the cremini with tallow, pepper, and garlic first, scoop them onto a warm plate, boil the angel hair right in the Dutch oven until well shy of done, and recombine off-burner with generous pasta water."
+summary = "Flip the order for thin strands: crisp the guanciale, toast the pine nuts, sear the cremini with the rendered fat, pepper, and garlic, scoop them onto a warm plate, boil the angel hair right in the Dutch oven until well shy of done, and recombine off-burner with generous pasta water."
+
+[[variants]]
+slug = "spaghetti-carbonara-style"
+title = "Spaghetti Carbonara-Style Shape"
+swaps = { small_pasta = "spaghetti_pasta" }
+summary = "The same reverse-order technique as the angel hair variant, on the canonical carbonara shape: build the sauce first, boil the spaghetti last, and recombine off-burner so the strands never wait in a colander."
 +++
 
 ## Cook
 
-Start a small-to-medium Dutch oven on an active hot burner with just enough well-salted water to comfortably cover the pasta so the cooking water turns dense with starch and carries real salinity early; treat this as an active, hands-on cook comparable in effort to carbonara rather than a quick toss-together weeknight pot. While the water comes up to a boil, quarter the cremini into chunky bites rather than thin slices, thinly slice the garlic, coarsely crack plenty of black pepper, finely grate Pecorino Romano onto a plate or small bowl so it is ready to go in early on its own (Pecorino beats Parmigiano here on both taste and cost, much like carbonara), and separate the egg yolks into a small bowl for the final stage. Drop the small shaped pasta into the boiling water and cook it until 2 minutes before al dente so it has room to carry over while resting and finish cleanly in the pot later. Before you drain, scoop out a generous serving bowl full of that starchy pasta water without burning yourself (catching a few stray pieces of pasta in the scoop does not matter at all), dissolve a small extra pinch of salt directly into that water bowl if the boiling water was mild so the salinity builds early through the sauce, and park the bowl right next to the stove; drain the remaining pasta into a colander, toss it with a light slick of olive oil so it stays loose, and set it aside.
+Set a small-to-medium Dutch oven on an active hot burner, dry and empty, and toast the pine nuts in it until they smell toasty and take on color at the edges, then scoop them onto a plate so they stop cooking; this is the only toasting step, so do not skip it for the sake of the sequence, because the browned cremini never actually taste nutty and the bowl needs that note from somewhere. While the nuts toast, cut the guanciale into short fat batons, quarter the cremini into chunky bites rather than thin slices, thinly slice the garlic, coarsely crack plenty of black pepper, finely grate the Pecorino Romano onto a plate or small bowl so it is ready to go in early on its own, separate the egg yolks into a small bowl for the final stage, and halve the lemon. Then pour in just enough well-salted water to comfortably cover the pasta, so the cooking water turns dense with starch and carries real salinity early, and treat the whole cook as active, hands-on work comparable to carbonara rather than a quick toss-together weeknight pot. Drop the small shaped pasta into the boiling water and cook it until 2 minutes before al dente so it has room to carry over while resting and finish cleanly in the pot later. Before you drain, scoop out a generous serving bowl full of that starchy pasta water without burning yourself, dissolve a small extra pinch of salt directly into that water bowl if the boiling water was mild so the salinity builds early through the sauce, and park the bowl next to the stove; drain the pasta into a colander, toss it with a light slick of olive oil so it stays loose, and set it aside.
 
-Put the empty Dutch oven straight back on the active burner over medium-high heat until the iron flashes dry, keeping that generous bowl of salted starchy pasta water close at hand. Drop the quartered cremini onto the bare hot cast iron with no fat and no salt yet; let the thermal mass work for you by leaving the mushrooms undisturbed at first, then stirring occasionally until they have wept out their water and the floor of the pot is dry again. Dial the burner down to medium, add beef tallow (an animal fat is essential here for real punch), and sear the mushrooms in unhurried stretches until their edges turn deeply mahogany and strikingly nutty, seasoning them directly with salt once browned since this dish truly needs enough salt for the mushroom, tallow, and pepper flavors to land. Scatter in the coarsely cracked black pepper and stir briefly in the hot tallow until aromatic, then juggle the Dutch oven physically off the hot burner onto a cool stovetop surface or trivet so residual cast-iron heat works gently instead of scorching. Drop the sliced garlic into that off-burner tallow until sweet and fragrant, then immediately deglaze thoroughly with a generous splash of the reserved starchy pasta water (plus an optional whisper of lemon or dry white wine), scraping every bit of browned mushroom fond loose; this deglazing step does top-tier flavor work while steam pulls excess heat out of the iron.
+Put the empty Dutch oven back over medium heat until the iron flashes dry, keeping the bowl of starchy water close at hand, then lay the guanciale batons in a single layer and render them slowly, turning now and then, until they are deeply golden and crisp and the pot holds a shallow pool of rendered fat; scoop the crisp pork onto a warm plate and pour most of the rendered fat into a small heatproof bowl, leaving only a thin film behind. Raise the heat to medium-high, drop the quartered cremini onto the nearly bare hot iron with no extra fat and no salt yet, and let the thermal mass work for you by leaving the mushrooms undisturbed at first, then stirring occasionally until they have wept out their water and the floor of the pot is dry again, because the dry start is what lets them brown instead of steam. Add the beef tallow and pour the reserved pork fat back in, then sear the mushrooms in unhurried stretches until their edges turn deeply mahogany and savory, seasoning them directly with salt once browned; they will taste browned and meaty rather than nutty, which is exactly why the pine nuts are already toasted and waiting. Scatter in the coarsely cracked black pepper and stir briefly in the hot fat until aromatic, then juggle the Dutch oven off the hot burner onto a cool stovetop surface or trivet so residual cast-iron heat works gently instead of scorching, drop in the sliced garlic until sweet and fragrant, and deglaze with the dry white wine, scraping every bit of browned mushroom and pork fond loose and letting the wine reduce until the raw alcohol smell is gone; only then add a generous splash of the reserved starchy pasta water, because the wine should do the lifting while the water does the emulsifying.
 
-Once the sizzle dies completely on the cool surface (low/no heat and zero sizzle, well before the ultra-gentle egg-yolk moment), tumble the resting par-cooked pasta back into the Dutch oven and toss it thoroughly through the mushroom-tallow fond so the pasta finishes its last stretch and acts as a thermal sink. As long as you kept plenty of that starchy water on the side, work the freshly grated Pecorino Romano in surprisingly early right here along with splashes of pasta water, tossing steadily so the cheese, starch, and deglazed fond start forming the real body of the sauce before the yolks ever touch the pot. Once the iron is calmly warm and silent with that cohesive Pecorino-fond base already coating the pasta, whisk a splash of warm starchy water into the egg yolks to temper them, pour them in while tossing nonstop off-heat, and loosen with additional splashes of starchy water until the glaze turns glossy, tight, and translucent with nothing pooling underneath (only touch the pot briefly back to gentle warmth if the glaze feels too cool, never letting it sizzle). Taste carefully and finish with post-cooking salt in small increments until every flavor suddenly snaps into focus, keeping each addition tiny since you cannot pull salt back out once it is in, then add fresh black pepper or another grating of Pecorino and plate straight from the Dutch oven, optionally finishing each bowl with a fresh squeeze of lemon and a last turn of the pepper mill so the acidity cuts through the tallow and aged cheese while the deeply browned mushrooms and fond carry the aroma.
+Once the sizzle dies completely on the cool surface, well before the egg-yolk moment, tumble the resting par-cooked pasta back into the Dutch oven and toss it thoroughly through the mushroom, pork, and wine fond so the pasta finishes its last stretch and acts as a thermal sink. Work the freshly grated Pecorino Romano in early with splashes of pasta water, tossing steadily so the cheese, starch, and fond start forming the real body of the sauce before the yolks ever touch the pot, then whisk a splash of warm starchy water into the egg yolks to temper them, pour them in while tossing nonstop off-heat, and loosen with additional splashes of starchy water until the glaze turns glossy, tight, and translucent with nothing pooling underneath, touching the pot briefly back to gentle warmth only if the glaze feels too cool and never letting it sizzle. Taste carefully and finish with post-cooking salt in small increments, keeping each addition tiny since the guanciale and the Pecorino both bring salt and you cannot pull salt back out, then squeeze the fresh lemon over the pot and toss once, and plate straight from the Dutch oven with the crisp guanciale and the toasted pine nuts scattered over each bowl, a last turn of the pepper mill, and an extra grating of Pecorino, so the acid cuts through the pork fat and aged cheese while the toasted nuts carry the nutty note the mushrooms never delivered.
 
 ## Variations
 
-For a deeper "no-bacon" umami punch (`morel-umami-upgrade`), steep a few dried morels in boiling water while prepping, squeeze and mince them fine to crisp right alongside the cremini in the beef tallow, and strain their soaking liquid through a paper towel to use as the off-burner deglaze. For angel hair (`angel-hair-reverse-order`), do not let thin strands sit in a colander while mushrooms sear; flip the sequence by searing the mushrooms, tallow, pepper, and garlic first, scooping them onto a warm plate, boiling the angel hair in the same Dutch oven until well shy of done, and recombining on the cool surface with generous starchy pasta water.
+For a deeper, earthier bowl (`morel-depth-boost`), steep a few dried morels in boiling water while prepping, squeeze and mince them fine to crisp right alongside the cremini, and strain their soaking liquid through a paper towel to add alongside the wine deglaze; this adds depth and does not stand in for the guanciale. For thin strands (`angel-hair-reverse-order`, `spaghetti-carbonara-style`), do not let pasta sit in a colander while mushrooms sear; flip the sequence by crisping the guanciale, toasting the pine nuts, searing the cremini in the rendered fat with pepper and garlic, scooping them onto a warm plate, boiling the angel hair or spaghetti in the same Dutch oven until well shy of done, and recombining on the cool surface with generous starchy pasta water.
 
 ## Reference quantities
 
@@ -113,23 +139,26 @@ Baseline amounts for 2 servings (for recreation or scaling via `just show cremin
 
 - Small shaped pasta: 8 oz (half a 1 lb box, about 2 generous cups dry)
 - Cremini mushrooms: 8 oz (1 standard pack, about 3 cups quartered)
-- Beef tallow: 1.5 tbsp (animal fat is essential for the dish's punch)
+- Guanciale, pancetta, or bacon: 3 oz, cut into short fat batons
+- Beef tallow: 1 tbsp (sear partner for the rendered pork fat)
 - Pecorino Romano: 1/2 cup freshly, finely grated from the block (preferred over Parmigiano-Reggiano for taste and cost; plus extra to finish)
 - Egg yolks: 2 large yolks
 - Freshly cracked black pepper: 1 tsp coarsely cracked
 - Garlic: 2 cloves thinly sliced
 - Olive oil: 1/2 tbsp (for slicking the resting pasta)
-- Kosher salt: ~2 tsp total across the pasta water (and reserved water bowl if needed), browned mushrooms, and careful small-increment post-cooking finishing
-- Acid brightener (optional): 1 tsp total of lemon juice or dry white wine (a whisper in the deglaze, plus a fresh squeeze at plating)
+- Kosher salt: ~2 tsp total across the pasta water (and reserved water bowl if needed), browned mushrooms, and careful small-increment post-cooking finishing; the guanciale and Pecorino already bring salt
+- Dry white wine: 1/4 cup for the deglaze
+- Fresh lemon: 1/2 lemon, squeezed over the finished pot
+- Pine nuts: 2 tbsp, toasted
 
 ## Tasting log
 
 ### 2026-12-05 (Live cook #1 — pre-taste stove and visual log)
 
-- **Scope / non-claim**: Observed directly through completion of the stovetop cook right before eating; final palate/salt/texture tasting notes recorded separately below.
+- **Scope / non-claim**: Observed directly through completion of the stovetop cook right before eating; final palate/salt/texture tasting notes recorded separately below. This cook used the pre-revision build, which had no meat and only an optional brightener.
 - **Pesto cut (confirmed miss)**: Costco basil pesto conflicts directly with the dish's savory building blocks and is permanently removed and added to `exclusions`.
-- **Cremini nuttiness**: Dry-starting on cast iron and searing in beef tallow produced far deeper nuttiness from ordinary cremini than expected; a standout component of the dish.
-- **Animal fat importance**: Beef tallow (or another real animal fat) is load-bearing for the dish's punch.
+- **Cremini browning**: Dry-starting on cast iron and searing in beef tallow produced far deeper browning from ordinary cremini than expected; the browning is real, but see the 2026-12-06 entry for the corrected claim about nuttiness.
+- **Animal fat importance**: Beef tallow (or another real animal fat) is load-bearing for the dish's punch in the meatless build.
 - **Starchy water & deglazing**: Scooping a generous serving bowl of pasta water (stray pasta pieces included, taking care not to burn yourself) worked cleanly; deglazing the mushroom fond did top-tier flavor work.
 - **Early cheese timing**: Real aged cheese can go in surprisingly early (on low/off heat with zero sizzle, before the egg-yolk step) as long as plenty of starchy pasta water was reserved; it starts building the true sauce base smoothly before the egg yolks finish it.
 - **Effort calibration**: Comparable in active effort to carbonara; not a casual "quick one-pot weeknight dinner," and worth the active attention.
@@ -138,4 +167,13 @@ Baseline amounts for 2 servings (for recreation or scaling via `just show cremin
 
 - **Verdict**: Exceptionally good (cooked with real Parmigiano-Reggiano on hand).
 - **Salt is make-or-break**: Without enough salt, the other flavors barely hit the palate; once properly salted, the whole bowl shines. Introduce salt earlier (including optionally salting the reserved serving bowl of starchy pasta water) and finish with careful post-cooking salting in tiny increments since over-salting cannot be undone.
-- **Cheese upgrade for cook #2**: Switch from Parmigiano-Reggiano to **Pecorino Romano** for both sharper carbonara-like flavor and lower cost (updated as the recipe's baseline cheese; cook #2 with Pecorino and earlier salting will promote status from `cooked` to `tuned`).
+- **Cheese upgrade for cook #2**: Switch from Parmigiano-Reggiano to **Pecorino Romano** for both sharper carbonara-like flavor and lower cost (updated as the recipe's baseline cheese).
+
+### 2026-12-06 (Post-action review of cook #1, and the revision it forced)
+
+- **Scope / non-claim**: A flavor-profile post-mortem written after eating cook #1. It is a diagnosis, not a new kitchen run. The revised build above is un-cooked, so the recipe returns to `proposed` until it is made and tasted.
+- **The diagnosis**: The bowl was half a flavor profile. Tallow and Pecorino supplied fat and salt, and the cremini supplied earth, but nothing supplied a meat, nothing supplied real acidity, and the nuttiness the recipe claimed from the dry-started mushrooms never arrived on the palate.
+- **Why not soy sauce**: Soy sauce is umami plus salt. Umami was not the missing axis, so more of it would deepen the same half-built bowl while leaving it just as flat. The missing axes were pork and acid.
+- **What the revision adds**: Crisp guanciale as the meat, the salt-smoke anchor, and the sear fat; a real dry white wine deglaze plus fresh lemon at plating as the required brightener; and toasted pine nuts as the actual nutty note, replacing the overstated mushroom-nuttiness claim.
+- **Claim correction**: The cook #1 line "dry-started tallow-seared cremini get deeply nutty" is wrong about the finished bowl. The sear produces deep browned savoriness, not nuttiness, and the recipe and pantry notes now say so.
+- **Status**: Un-cooked. Cook #2 is required to promote this back to `cooked`, and the guanciale must be confirmed on the shelf first.

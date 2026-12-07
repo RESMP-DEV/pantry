@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "notes": "Pantry baseline using everyday kitchen units (no grams for savory cooking). Items marked assumed_staple are common kitchen staples not explicitly confirmed yet; update status as you verify your shelves.",
   "items": [
     {
@@ -9,7 +9,7 @@
       "category": "produce",
       "status": "confirmed_on_hand",
       "default_unit": "oz",
-      "notes": "Baseline everyday mushroom category; 1 standard 8 oz pack yields ~3 cups quartered."
+      "notes": "Baseline everyday mushroom category; 1 standard 8 oz pack yields ~3 cups quartered. Dry-started and hard-seared they turn deeply browned and savory, but they do not actually read as nutty in the finished bowl; the dish's nuttiness comes from the toasted pine nuts instead."
     },
     {
       "id": "dried_morels",
@@ -36,12 +36,20 @@
       "notes": "Delicate thin strands; sear mushrooms first rather than holding cooked angel hair in a colander, and use extra pasta water."
     },
     {
+      "id": "spaghetti_pasta",
+      "name": "Spaghetti",
+      "category": "pasta",
+      "status": "assumed_staple",
+      "default_unit": "oz",
+      "notes": "The canonical carbonara shape. Use it with the reverse-order technique (sear and build the sauce first, boil the strands last) because thin strands cannot wait in a colander while the mushrooms sear."
+    },
+    {
       "id": "eggs",
       "name": "Large eggs",
       "category": "dairy_eggs",
       "status": "confirmed_on_hand",
       "default_unit": "yolk",
-      "notes": "Yolks combine with real Parmigiano-Reggiano and starchy pasta water into a glossy crema with zero heavy cream."
+      "notes": "Yolks combine with Pecorino Romano and starchy pasta water into a glossy crema with zero heavy cream."
     },
     {
       "id": "pecorino_romano",
@@ -65,7 +73,7 @@
       "category": "fats",
       "status": "confirmed_on_hand",
       "default_unit": "tbsp",
-      "notes": "High smoke point and deep savory richness; replaces bacon fat cleanly when searing mushrooms and blooming black pepper."
+      "notes": "High smoke point sear fat with deep savory richness. It now works alongside the guanciale rendered in the pot, so the pork carries part of the savory load that tallow used to carry alone."
     },
     {
       "id": "animal_fat",
@@ -81,7 +89,7 @@
       "category": "fats",
       "status": "confirmed_on_hand",
       "default_unit": "tbsp",
-      "notes": "Small slick for resting drained pasta in a one-pot workflow and loosening optional pesto accent."
+      "notes": "Small slick for resting drained pasta in a one-pot workflow, and for loosening the glaze if it tightens."
     },
     {
       "id": "costco_pesto",
@@ -89,7 +97,7 @@
       "category": "condiments",
       "status": "confirmed_on_hand",
       "default_unit": "tsp",
-      "notes": "Optional restrained finishing accent (1 to 2 tsp loosened with oil or pasta water), not the primary sauce."
+      "notes": "Tracked as inventory because the jar is still on hand, but excluded from the cremini pasta: the basil conflicts directly with the savory build."
     },
     {
       "id": "black_pepper",
@@ -116,12 +124,28 @@
       "notes": "For compact pasta boiling water plus a light pinch on mushrooms after browning."
     },
     {
-      "id": "acid_brightener",
-      "name": "Lemon juice or dry white wine / vinegar splash (optional)",
+      "id": "dry_white_wine",
+      "name": "Dry white wine",
       "category": "staples",
       "status": "assumed_staple",
-      "default_unit": "tsp",
-      "notes": "Optional tiny splash during deglazing to cut through beef tallow and aged cheese."
+      "default_unit": "cup",
+      "notes": "Dry, not sweet. The deglaze that lifts the mushroom fond and carries the acidity the dish needs; add the starchy pasta water only after the wine has reduced, so the wine does the lifting and the water does the emulsifying."
+    },
+    {
+      "id": "lemon",
+      "name": "Fresh lemons",
+      "category": "produce",
+      "status": "assumed_staple",
+      "default_unit": "piece",
+      "notes": "Fresh lemon for the plating squeeze. The fresh acid at the end is a required axis of the dish, not a garnish."
+    },
+    {
+      "id": "pine_nuts",
+      "name": "Pine nuts (or walnuts)",
+      "category": "dried_goods",
+      "status": "assumed_staple",
+      "default_unit": "tbsp",
+      "notes": "Toasted in the dry Dutch oven before the water goes in. They are the dish's actual nutty note, because the browned cremini read savory rather than nutty."
     },
     {
       "id": "heavy_cream",
@@ -141,11 +165,11 @@
     },
     {
       "id": "bacon",
-      "name": "Bacon, pancetta, or guanciale",
+      "name": "Guanciale, pancetta, or bacon",
       "category": "proteins",
-      "status": "explicitly_absent",
+      "status": "assumed_staple",
       "default_unit": "oz",
-      "notes": "Not on hand; beef tallow plus hard-seared cremini (or optional dried morels) covers the savory depth instead."
+      "notes": "Required cured pork for the carbonara-style build: crisped for the topping, rendered for the mushroom-sear fat, and the salt-smoke anchor the mushroom-only bowl was missing. Marked assumed_staple until a pack is confirmed on the shelf."
     }
   ]
 }

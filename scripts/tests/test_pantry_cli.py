@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts import pantry, receipts
+from scripts import check_pantry, pantry, receipts
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -173,7 +173,12 @@ def test_cli_inventory_recipes_and_scaled_show() -> None:
         check=False,
     )
     assert rec.returncode == 0
-    assert "cremini-yolk-glaze-pasta [cooked]" in rec.stdout
+    # The status is read from the recipe rather than hard-coded, so this test
+    # keeps holding when a revision legitimately moves a recipe back to proposed.
+    live_meta, _ = check_pantry.parse_recipe_file(
+        ROOT / "recipes" / "cremini-yolk-glaze-pasta.md"
+    )
+    assert f"cremini-yolk-glaze-pasta [{live_meta['status']}]" in rec.stdout
     assert "costco_pesto" in rec.stdout
     assert "-> VALID" in rec.stdout
 

@@ -214,6 +214,26 @@ def test_cooked_recipe_satisfies_flow_notation() -> None:
     assert len(check_pantry.split_paragraphs(cook)) == 3
 
 
+def test_live_recipe_requires_the_meat_and_the_brightener() -> None:
+    """The bowl was half a flavor profile; pork and acid are required, not optional.
+
+    Cook #1 proved that mushroom plus tallow plus cheese is flat on its own, and
+    that umami alone (soy sauce, morels) does not fill the gap. This pins the
+    two axes the revision added so a later edit cannot quietly demote them back
+    to optional garnishes.
+    """
+    rpath = check_pantry.ROOT / "recipes" / "cremini-yolk-glaze-pasta.md"
+    meta, _ = check_pantry.parse_recipe_file(rpath)
+    required = {
+        ing["id"]: ing for ing in meta["ingredients"] if not ing.get("optional")
+    }
+    assert "bacon" in required, "the recipe needs a real cured-pork anchor"
+    assert "dry_white_wine" in required, "the wine deglaze is a required axis"
+    assert "lemon" in required, "fresh acid at plating is a required axis"
+    assert "bacon" not in meta.get("exclusions", [])
+    assert "costco_pesto" in meta.get("exclusions", [])
+
+
 def test_exclusion_and_absent_ingredient_rejected(tmp_path: Path) -> None:
     errors, items_by_id = check_pantry.validate_pantry_data(_sample_pantry())
     assert errors == []
