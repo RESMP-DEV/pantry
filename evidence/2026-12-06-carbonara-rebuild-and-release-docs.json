@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "recorded_at": "2026-12-07T01:24:38+00:00",
-  "claim": "The repository is trimmed of duplicated documentation and carries release plumbing: a condensed conduct policy, a single source for the recipe shape, a version constant and --version flag, and a quick start that works on a fresh clone. Every documented command was verified against a genuine git clone rather than the working tree. The repository remains private and nothing was pushed.",
+  "claim": "The repository is trimmed of duplicated documentation and carries release plumbing: a condensed conduct policy, a single source for the recipe shape, a version constant and --version flag, and a quick start that works on a fresh clone. Every documented command was verified against a genuine git clone rather than the working tree. The 17 commits are pushed to the private remote and GitHub now detects the MIT license, and two follow-up pull requests are open against main. The repository remains private and untagged.",
   "source_revision": "ea5a57939edd86ade0d6bc2f44dfdf17b83cbc5c",
   "dirty": false,
   "commands": [
@@ -54,6 +54,36 @@
       "command": "git log --all -S'/Users/kearm' --oneline",
       "exit_code": 0,
       "result": "empty, so no machine-local path was ever committed"
+    },
+    {
+      "command": "git push origin main",
+      "exit_code": 0,
+      "result": "ed55f8d..8d5a0c5, a clean fast-forward; origin/main then matched HEAD at 0 ahead and 0 behind"
+    },
+    {
+      "command": "gh repo view RESMP-DEV/pantry --json licenseInfo,visibility",
+      "exit_code": 0,
+      "result": "licenseInfo changed from null to mit after the push; visibility still PRIVATE"
+    },
+    {
+      "command": "gh pr create --base main --head fix/variant-swap-note",
+      "exit_code": 0,
+      "result": "pull request 1 opened; body follows the repository PR template with all four verification boxes ticked"
+    },
+    {
+      "command": "gh pr create --base main --head fix/pasta-water-false-positive",
+      "exit_code": 0,
+      "result": "pull request 2 opened; body follows the repository PR template with all four verification boxes ticked"
+    },
+    {
+      "command": "coderabbit review --committed --agent",
+      "exit_code": 1,
+      "result": "skipped: authentication required (reauthentication_required), so the service could not run"
+    },
+    {
+      "command": "ocr review --from main",
+      "exit_code": 124,
+      "result": "pending: timed out at the 240s bound during agentic exploration, before producing a report"
     }
   ],
   "receipts": [
@@ -67,12 +97,13 @@
     "The revised recipe is un-cooked. No check evaluates technique, balance, or taste; whether walnuts are the right kernel half and whether Chinese sausage's sweetness changes the balance is a hypothesis that only cook #2 can confirm.",
     "The cured_pork item is marked assumed_staple, not confirmed_on_hand, so whichever cut is used still has to be verified on the shelf before the cook.",
     "After just init --force the bundled recipes no longer validate, because they were written against the pantry they shipped with. That is documented and printed by init, and it is not fixed by this work; a fork must delete or adapt the recipes it does not want.",
-    "The release audit describes GitHub state at audit time. origin/main was at ed55f8d with 15 commits unpushed, so GitHub reported licenseInfo null; that is a publishing gap, not a content gap, and it changes the moment the commits are pushed.",
     "The tracked content is publishable as it stands, with no machine-local path and no secret-shaped string ever committed, but that is a statement about this checkout, not a guarantee that a future commit will stay clean.",
     "The README, LICENSE, CONTRIBUTING, CHANGELOG, SECURITY, and CODE_OF_CONDUCT files prove the files exist and that the checker requires four of them; they do not prove an outside contributor can follow them, and no external reader has tried.",
     "Private vulnerability reporting could not be enabled. The endpoint returns 404 because the active gh token lacks the security_events scope, so SECURITY.md documents that honestly instead of claiming a channel that does not exist.",
-    "The repository was not made public, nothing was pushed, no tag was created, and the remote is still the private RESMP-DEV/pantry.",
     "The variant renderer keeps the base ingredient note when it swaps an id, so the angel hair and spaghetti swaps still print the small-shaped-pasta note under the swapped row. That is a pre-existing display limitation, not something this change introduced or fixed.",
-    "The ingredient-scoped measurement rule depends on the ingredient names in data/pantry.json; the walnuts, lemon, and dry_white_wine items add single-word keywords such as walnut, walnuts, pine, nuts, lemon, dry, white, and wine, so a future Cook sentence that puts a quantity near one of those words could trip the checker."
+    "The ingredient-scoped measurement rule depends on the ingredient names in data/pantry.json; the walnuts, lemon, and dry_white_wine items add single-word keywords such as walnut, walnuts, pine, nuts, lemon, dry, white, and wine, so a future Cook sentence that puts a quantity near one of those words could trip the checker.",
+    "The push landed the 17 commits on the private remote, so GitHub now detects the MIT license. The repository is still private and still has no tag, so this is not a release.",
+    "The two pull requests are open and unreviewed. CodeRabbit could not run because it requires reauthentication, and ocr timed out at a 240 second bound during agentic exploration without producing a report; neither constitutes a review, and no human has reviewed either PR.",
+    "The pull request bodies follow the repository's own template and were checked for all four required headings and four ticked verification boxes, but that proves the format, not that an outside contributor will use it well."
   ]
 }
