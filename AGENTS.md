@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-`pantry` is a personal pantry inventory and recipe-development repository structured on the Lapis repository pattern. Its canonical GitHub home is `RESMP-DEV/pantry` (private, GitHub Actions disabled).
+`pantry` is a personal pantry inventory and recipe-development repository structured on the Lapis repository pattern. Its canonical GitHub home is `RESMP-DEV/pantry` (public, MIT licensed, GitHub Actions disabled).
 
 `AGENTS.md` is the sole canonical instruction file. `CLAUDE.md` must remain a relative symlink to `AGENTS.md`; `scripts/check_quality.py` enforces this mechanically. Do not add parallel instruction, roadmap, component-summary, or speculative root directories (`reports/`, `tasks/`, `archives/`, `logs/`, `agent_workspace/`).
 

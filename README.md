@@ -105,9 +105,7 @@ This repository has no GitHub Actions by policy, so a release is a local procedu
 2. Confirm `CHANGELOG.md` describes the release and that `docs/status.md` still matches what the tests actually prove.
 3. Bump `__version__` in `scripts/pantry.py` to match, confirm `python3 scripts/pantry.py --version` prints it, then tag `vX.Y.Z` on the verified commit and push the tag.
 
-The repository is private. Publishing it is a separate decision, not a step in this checklist, and the release documentation here is written so that decision needs no further change to the repository content.
-
-Two GitHub-side items sit outside the repository content: repository topics are set, and private vulnerability reporting is not enabled, because the active `gh` token lacks the `security_events` scope that endpoint requires. `SECURITY.md` documents the second honestly rather than pointing at a channel that does not exist.
+The repository is public and MIT licensed. Repository topics are set, and private vulnerability reporting is enabled, though `SECURITY.md` explains why this project has almost no security surface and what is actually worth reporting.
 
 ## Repository layout
 

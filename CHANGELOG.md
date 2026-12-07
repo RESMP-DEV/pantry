@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The repository is public, MIT licensed, with a published `v0.1.0` release.
+- `SECURITY.md` is right-sized to the actual surface: no network, no auth, no
+  dependencies, so the realistic defects are correctness and honesty bugs rather
+  than vulnerabilities. Private vulnerability reporting is enabled.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added

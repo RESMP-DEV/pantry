@@ -109,6 +109,14 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 - Fixed a documentation bug that the fresh-clone test exposed: the quick start listed `just init`, which errors on a fresh clone because `data/pantry.json` already exists. The quick start is now the works-out-of-the-box path and the fork path is pointed at "Make it yours".
 - Verified against a genuine `git clone` rather than the working tree. All 11 documented commands exit 0, including `--version`, `just quality`, `just pantry-check`, `just test-fast`, and `just test-complete`, with `--version` printing `pantry 0.1.0`.
 
+### 2026-12-06: Public flip
+
+- Flipped `RESMP-DEV/pantry` from private to public with `gh repo edit --visibility public --accept-visibility-change-consequences`, then confirmed the change against the live API: `visibility: PUBLIC`, `isPrivate: false`, `licenseInfo.key: mit`, issues enabled.
+- Confirmed unauthenticated reachability without `curl`, using `aria2c --dry-run=true` against both the raw `README.md` and the `v0.1.0` source tarball.
+- Enabled private vulnerability reporting. The earlier 404 was the public-repository requirement, not only the missing `security_events` scope, because the same token succeeded immediately after the flip: the endpoint now returns `{"enabled": true}`.
+- Right-sized `SECURITY.md` to the actual surface. There is no network listener, no authentication, and no third-party runtime dependency, so the realistic defects are correctness and honesty bugs (a checker that passes what it should reject, a receipt that claims a check that did not run, a fork that loses its license) rather than vulnerabilities. The private advisory channel is documented as available but is not the expected path.
+- Updated every place that asserted the repository was private: `AGENTS.md`, the README release section, and the `docs/status.md` release-documentation row.
+
 ## Contracts to preserve
 
 - `AGENTS.md` is the sole instruction file; `CLAUDE.md` stays a relative symlink to `AGENTS.md`.

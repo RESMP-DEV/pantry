@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "recorded_at": "2026-12-07T01:24:38+00:00",
-  "claim": "The repository is trimmed of duplicated documentation and carries release plumbing: a condensed conduct policy, a single source for the recipe shape, a version constant and --version flag, and a quick start that works on a fresh clone. Every documented command was verified against a genuine git clone rather than the working tree. The 17 commits are pushed to the private remote and GitHub now detects the MIT license, and two follow-up pull requests are open against main. The repository remains private and untagged.",
+  "claim": "The repository is trimmed of duplicated documentation and carries release plumbing: a condensed conduct policy, a single source for the recipe shape, a version constant and --version flag, and a quick start that works on a fresh clone. It is public, MIT licensed, released at v0.1.0, with both follow-up pull requests merged and private vulnerability reporting enabled.",
   "source_revision": "ea5a57939edd86ade0d6bc2f44dfdf17b83cbc5c",
   "dirty": false,
   "commands": [
@@ -114,6 +114,26 @@
       "command": "timeout 30 gh auth refresh -h github.com -s security_events",
       "exit_code": 124,
       "result": "requires an interactive browser device flow; scopes unchanged"
+    },
+    {
+      "command": "gh repo edit RESMP-DEV/pantry --visibility public --accept-visibility-change-consequences",
+      "exit_code": 0,
+      "result": "flipped to public"
+    },
+    {
+      "command": "gh repo view RESMP-DEV/pantry --json visibility,isPrivate,licenseInfo",
+      "exit_code": 0,
+      "result": "visibility PUBLIC, isPrivate false, license mit"
+    },
+    {
+      "command": "aria2c --dry-run=true <raw README> && aria2c --dry-run=true <v0.1.0 tarball>",
+      "exit_code": 0,
+      "result": "both reachable without authentication"
+    },
+    {
+      "command": "gh api -X PUT repos/RESMP-DEV/pantry/private-vulnerability-reporting",
+      "exit_code": 0,
+      "result": "succeeded after the flip; a follow-up GET returned enabled true"
     }
   ],
   "receipts": [
@@ -129,12 +149,12 @@
     "After just init --force the bundled recipes no longer validate, because they were written against the pantry they shipped with. That is documented and printed by init, and it is not fixed by this work; a fork must delete or adapt the recipes it does not want.",
     "The tracked content is publishable as it stands: no machine-local path is used as a path and no secret-shaped string appears, because the only matches for those patterns are the quoted search patterns these audit notes record. That is a statement about this checkout, not a guarantee about future commits.",
     "The README, LICENSE, CONTRIBUTING, CHANGELOG, SECURITY, and CODE_OF_CONDUCT files prove the files exist and that the checker requires four of them; they do not prove an outside contributor can follow them, and no external reader has tried.",
-    "Private vulnerability reporting could not be enabled. The endpoint returns 404 because the active gh token lacks the security_events scope, so SECURITY.md documents that honestly instead of claiming a channel that does not exist.",
+    "Private vulnerability reporting is enabled. The earlier 404 was the public-repository requirement, not only the missing security_events scope: the same token succeeded immediately after the flip. SECURITY.md now says so, and explains why this project has almost no security surface.",
     "The variant renderer kept the base ingredient note when it swapped an id. That was fixed in pull request 1, now merged, so cmd_show prints the destination pantry item's own notes; scale_ingredients still returns the base note in its data for any caller that does not go through cmd_show.",
     "The ingredient-scoped measurement rule depends on the ingredient names in data/pantry.json. Pull request 2, now merged, stopped it treating pasta water as a pasta quantity by requiring the matched keyword to close the noun phrase; a quantity followed by an ingredient name plus a trailing modifier would still be missed.",
-    "The push landed the 17 commits on the private remote, so GitHub now detects the MIT license. The repository is still private and still has no tag, so this is not a release.",
-    "The two pull requests are open and unreviewed. CodeRabbit could not run because it requires reauthentication, and ocr timed out at a 240 second bound during agentic exploration without producing a report; neither constitutes a review, and no human has reviewed either PR.",
+    "The repository is public and MIT licensed, with a published v0.1.0 release. Visibility was flipped with gh repo edit and confirmed against the live API as PUBLIC with isPrivate false.",
+    "Both pull requests were merged with merge commits before the flip. CodeRabbit could not run because it requires reauthentication, and ocr timed out at a 240 second bound; neither produced a review, and no human reviewed either PR before merge.",
     "The pull request bodies follow the repository's own template and were checked for all four required headings and four ticked verification boxes, but that proves the format, not that an outside contributor will use it well.",
-    "Commit metadata carries jlu@resmp.dev as the author email on 30 of 32 commits, which becomes public when the repository is flipped. Rewriting it would require a force-push that invalidates the v0.1.0 tag and the merged pull request references, so it was left unchanged for an explicit decision."
+    "Commit metadata carries jlu@resmp.dev as the author email on 30 of 32 commits, and that is now public along with the repository. This was accepted as fine before the flip rather than rewriting history, which would have invalidated the v0.1.0 tag and the merged pull request references."
   ]
 }
