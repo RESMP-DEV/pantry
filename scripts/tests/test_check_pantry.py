@@ -510,3 +510,17 @@ def test_cli_probe_cooked_recipe_passes() -> None:
     proc = _run_check(check_pantry.ROOT)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert "[PASS] recipe:cremini-yolk-glaze-pasta" in proc.stdout
+
+
+def test_pasta_water_is_not_an_ingredient_quantity() -> None:
+    """ "2 cups pasta water" measures water, not pasta, so the Cook block must allow it."""
+    items_by_id = _live_items()
+    for phrase in (
+        "Add 2 cups pasta water and toss.",
+        "Stir in 1 cup pasta water.",
+        "Add 3 cups of pasta water.",
+        "Loosen with 1/2 cup pasta water.",
+    ):
+        assert (
+            check_pantry.find_inline_ingredient_quantities(phrase, items_by_id) == []
+        ), phrase

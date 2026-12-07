@@ -293,6 +293,12 @@ def find_inline_ingredient_quantities(
         if matched is None:
             continue
         _, index, width = matched
+        # The ingredient noun has to close the noun phrase. Without this, a
+        # phrase like "2 cups pasta water" matches the single-word keyword
+        # "pasta" and reports a quantity for an ingredient the sentence is not
+        # measuring, which rejects a legitimate Cook narrative.
+        if index + width != len(tokens):
+            continue
         end = tokens[index + width - 1][2]
         hits.append(" ".join(content[match.start() : end].split()))
     return hits
