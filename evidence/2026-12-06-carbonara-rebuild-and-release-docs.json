@@ -63,7 +63,7 @@
     {
       "command": "gh repo view RESMP-DEV/pantry --json licenseInfo,visibility",
       "exit_code": 0,
-      "result": "licenseInfo changed from null to mit after the push; visibility still PRIVATE"
+      "result": "at that point in the run: licenseInfo changed from null to mit after the push, and visibility was still PRIVATE. It was flipped to PUBLIC later in this same session."
     },
     {
       "command": "gh pr create --base main --head fix/variant-swap-note",
