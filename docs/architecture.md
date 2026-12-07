@@ -18,7 +18,7 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 | Pantry state and ingredient metadata | `data/pantry.json` | Owns canonical ingredient IDs, categories, stock status (`confirmed_on_hand`, `reserve`, `assumed_staple`, `explicitly_absent`), and notes |
 | Recipe specifications and technique | `recipes/<slug>.md` | One file per recipe; `+++` TOML frontmatter owns structured metadata, ingredients, exclusions, and status; Markdown body uses Pantry Flow Notation (one uninterrupted measurement-free `## Cook` block first, `## Reference quantities` at the bottom for recreation, and `## Tasting log`) |
 | Command dispatch and kitchen rendering | `scripts/pantry.py` | Thin CLI invoked by `justfile`; handles `quality`, `check`, `test-fast`, `test-complete`, `format`, `inventory`, `recipes`, and `show` |
-| Repository hygiene verification | `scripts/check_quality.py` | Verifies `CLAUDE.md` symlink, canonical docs, `.gitignore` invariants, absence of `.github/workflows`, Ruff lint/format, and fast unit tests |
+| Repository hygiene verification | `scripts/check_quality.py` | Verifies `CLAUDE.md` symlink, canonical docs and the `LICENSE` file, `.gitignore` invariants, absence of `.github/workflows`, Ruff lint/format, and fast unit tests |
 | Pantry and recipe domain verification | `scripts/check_pantry.py` | Verifies JSON/TOML schemas, ingredient ID resolution, exclusion conflicts, scaling math sanity, and stock-coverage diagnostics |
 | Current implementation and recipe status | `docs/status.md` | Sole status table linking code, tests, and evidence receipts |
 
@@ -71,6 +71,16 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 - Replaced the abbreviation-only inline-measurement ban in `scripts/check_pantry.py` with an ingredient-scoped quantity check: abbreviated and spelled-out units are both caught when they govern a pantry ingredient, while water volume, pan size, temperature, and time are permitted because no ingredient governs them. The documented two-to-three Cook paragraph rule is now enforced, and exclusion parity applies to optional ingredients, closing the loophole where an optional ingredient could also appear in exclusions.
 - Stopped the complete-tier subprocess test from overwriting this repository's own receipts by running it against a throwaway copy of the tree; two other complete-tier tests still refresh accurate receipts in place, which is acceptable because the receipts they write describe the run that actually happened.
 - Verification: 54 tests (42 fast, 12 complete); `just quality`, `just test-fast`, `just test-complete`, and `just pantry-check` all exit 0. Evidence: `evidence/2026-12-06-tooling-defect-repairs.json`.
+
+### 2026-12-06: Cook #1 post-action review, carbonara-style rebuild, and open-source release documentation
+
+- The post-action review of cook #1 found the bowl was half a flavor profile: nothing supplied a meat, nothing supplied real acidity, and the nuttiness the recipe claimed from the dry-started cremini never reached the palate. Soy sauce was rejected as the fix because umami was not the missing axis; the missing axes were pork and acid.
+- Rebuilt `recipes/cremini-yolk-glaze-pasta.md` as a carbonara-style dish: crisp guanciale as the meat, salt-smoke anchor, and sear fat; a required dry white wine deglaze plus fresh lemon at plating; and toasted pine nuts as the actual nutty note. Beef tallow dropped from 1.5 tbsp to 1 tbsp now that the rendered pork carries part of the fat load, and `sauce_weight` moved from `light` to `medium`.
+- `bacon` left the recipe's `exclusions` and moved in `data/pantry.json` from `explicitly_absent` to `assumed_staple`, because the checker forbids a required ingredient that is marked absent.
+- Split the generic `acid_brightener` item into concrete `dry_white_wine` and `lemon` items, added `pine_nuts` and `spaghetti_pasta`, and added a `spaghetti-carbonara-style` variant beside the existing reverse-order angel hair variant. The dried-morel variant was renamed from "No-Bacon Umami Upgrade" to "Dried-Morel Depth Boost" and now states that it adds depth without standing in for the guanciale.
+- Corrected the overstated nuttiness claim in both the recipe and `data/pantry.json`: the dry-started sear produces deep browned savoriness, and the nutty note comes from the toasted pine nuts.
+- Returned the recipe to `proposed`, because the revised ingredient set and technique are un-cooked; the cook #1 log stays as history. The CLI test that hard-coded `[cooked]` now derives the status from the recipe frontmatter, and a new fast test pins the meat and brightener as required ingredients so a later edit cannot quietly demote them.
+- Open-source release documentation: added `LICENSE` (MIT), rewrote `README.md` as an external entry point covering requirements, stock-state semantics, a minimal recipe example, and the local verification commands, and extended `CONTRIBUTING.md` with contribution paths and a recipe-honesty section. `scripts/check_quality.py` now requires `LICENSE` so a fork cannot silently lose its license.
 
 ## Contracts to preserve
 

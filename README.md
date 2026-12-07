@@ -1,28 +1,140 @@
 # pantry
 
-Personal pantry inventory, constraint-checked recipe library, and kitchen scaling CLI.
+A single-file pantry inventory and a constraint-checked recipe library, in plain text, with a small kitchen CLI.
 
-`pantry` tracks what ingredients are typically stocked, explicitly absent, or held in reserve, and pairs that inventory with single-file Markdown recipes whose structured TOML frontmatter is checked mechanically against pantry stock, exclusions, and scaling ratios.
+`pantry` keeps what your kitchen actually stocks in one JSON file and checks every recipe against it: ingredient IDs must resolve, an ingredient you have excluded from a dish can never sneak back in, and every recipe carries its own scaling and tasting history. There is no database, no server, no web app, and no runtime dependency beyond the Python standard library.
 
-## Where things live
+## Who it is for
 
-- [docs/status.md](docs/status.md): sole status owner for implemented components, recipe test status, and linked evidence receipts.
-- [docs/architecture.md](docs/architecture.md): single plan, priority ordering, ownership boundaries, open choices, chronological work log, and contracts to preserve.
-- [CONTRIBUTING.md](CONTRIBUTING.md): code standards, work-record format, and required-check matrix.
-- [AGENTS.md](AGENTS.md): canonical agent instructions (`CLAUDE.md` is a relative symlink to it).
-- [data/pantry.json](data/pantry.json): structured pantry inventory with explicit stock states (`confirmed_on_hand`, `reserve`, `assumed_staple`, `explicitly_absent`).
-- [recipes/](recipes/): one Markdown file per recipe with TOML frontmatter (`+++ ... +++`) verified by `scripts/check_pantry.py`.
-- [evidence/](evidence/): durable sanitized verification receipts.
+People who cook from what is on hand and want the record to stay honest: what is stocked, what is deliberately excluded, and which recipes have actually been cooked rather than merely written down.
+
+## What it does
+
+- Tracks pantry stock in four explicit states: `confirmed_on_hand`, `reserve`, `assumed_staple`, and `explicitly_absent`.
+- Validates every recipe's TOML frontmatter against that inventory, and rejects a recipe that requires an ingredient it has excluded or one marked `explicitly_absent`.
+- Scales any recipe by servings or by anchor-ingredient amount from the command line.
+- Enforces Pantry Flow Notation: a measurement-free `## Cook` narrative at the top, and `## Reference quantities` at the bottom for recreation.
+- Separates `proposed`, `cooked`, and `tuned`, so a written recipe is never mistaken for a tested one.
+
+## Requirements
+
+- Python 3.11 or newer, standard library only, for the CLI and the checkers.
+- [`just`](https://github.com/casey/just) is optional. Every target is a one-line wrapper around `python3 scripts/pantry.py <verb>`, so the dispatcher works without it.
+- `ruff` and `pytest` only if you want to run this repository's own checks.
+
+No virtualenv is required for the kitchen verbs.
 
 ## Quick start
 
 ```bash
-just                  # list dispatcher commands
-just quality          # repo invariants, ruff lint/format, and fast unit checks
-just pantry-check     # validate pantry inventory, recipe schemas, and stock coverage
-just test-fast        # fast offline pytest tier (<5s)
-just test-complete    # subprocess and end-to-end CLI verification tier
-just inventory        # print current pantry stock grouped by status
-just recipes          # list recipes and pantry fit
-just show cremini-yolk-glaze-pasta --servings 2
+just                       # list dispatcher commands
+just inventory             # what is on hand, grouped by stock status
+just recipes               # every recipe, its status, and whether it validates
+just show cremini-yolk-glaze-pasta
+just show cremini-yolk-glaze-pasta --servings 4
+just show cremini-yolk-glaze-pasta --anchor 12 --variant spaghetti-carbonara-style
 ```
+
+Without `just`:
+
+```bash
+python3 scripts/pantry.py inventory
+python3 scripts/pantry.py show cremini-yolk-glaze-pasta --servings 4
+```
+
+## How the data fits together
+
+`data/pantry.json` is the single source of ingredient identity. Every item has a stable snake_case `id`, a display `name`, a `category`, a `default_unit`, and a `status`:
+
+| Status | Meaning |
+| --- | --- |
+| `confirmed_on_hand` | You have checked, and it is there. |
+| `reserve` | Held back for a specific use, not for everyday cooking. |
+| `assumed_staple` | Plausibly on hand, not yet confirmed; usable in a recipe. |
+| `explicitly_absent` | Not stocked, or deliberately kept out. A recipe may not require it. |
+
+`recipes/<slug>.md` holds one recipe per file. The `+++` TOML frontmatter is machine-checked; the Markdown body is for the cook. A recipe may list an ingredient in `exclusions`, and the checker then rejects that ingredient anywhere in the recipe, required or optional. That is how a dish decision such as "no pesto in this one" becomes permanent instead of a note someone forgets.
+
+Statuses mean what they say: a recipe is `proposed` until a real kitchen run and a tasting log exist, `cooked` once it has been made, and `tuned` only after a revision has been cooked again and confirmed.
+
+## Make it yours
+
+`data/pantry.json` in this repository is the maintainer's real inventory, not a sample. To use `pantry` for your own kitchen, edit that file directly: change `status` values as you verify your shelves, delete what you will never stock, and add what you buy. Keep each `id` stable and snake_case, because recipes refer to it.
+
+## Add a recipe
+
+Create `recipes/<slug>.md`. The `slug` field must match the filename.
+
+```markdown
++++
+slug = "tuesday-eggs"
+title = "Tuesday Eggs"
+status = "proposed"
+servings = 2
+anchor_ingredient = "eggs"
+sauce_weight = "light"
+exclusions = []
+
+[[ingredients]]
+id = "eggs"
+amount = 3
+unit = "piece"
+role = "base"
+
+[[ingredients]]
+id = "kosher_salt"
+amount = 0.25
+unit = "tsp"
+role = "seasoning"
++++
+
+## Cook
+
+Melt a little fat in a pan over medium heat while you crack the eggs into a bowl and season them.
+
+Cook the eggs gently, pulling the pan off the heat before they set fully, and plate them.
+
+## Reference quantities
+
+- Eggs: 3
+- Kosher salt: 1/4 tsp
+```
+
+The `## Cook` section carries no ingredient amounts. Put every measurement in `## Reference quantities`; the checker rejects inline ingredient quantities in the cook narrative, which keeps the stove-readable prose free of numbers while still letting someone recreate the dish later.
+
+## Verify
+
+```bash
+just quality        # layout, CLAUDE.md symlink, .gitignore invariants, Ruff, fast tests
+just pantry-check   # pantry schema, recipe frontmatter, ingredient resolution, exclusions
+just test-fast      # fast offline unit tier (<5s)
+just test-complete  # subprocess and end-to-end tier
+```
+
+Each run writes a machine-readable receipt to `build/reports/<mode>/receipt.json` and unlinks any stale receipt first, so an interrupted run cannot leave a stale PASS on disk. Verification runs locally; there are no GitHub Actions workflows in this repository.
+
+## Repository layout
+
+| Path | Owns |
+| --- | --- |
+| `data/pantry.json` | Ingredient identity and stock status. |
+| `recipes/*.md` | One file per recipe: frontmatter, cook narrative, reference quantities, tasting log. |
+| `scripts/pantry.py` | The dispatcher and kitchen renderer. |
+| `scripts/check_pantry.py` | Pantry and recipe contract checks. |
+| `scripts/check_quality.py` | Repository hygiene checks. |
+| `scripts/tests/` | Fast and complete test tiers. |
+| `docs/architecture.md` | The single plan: priorities, ownership, open choices, work log. |
+| `docs/status.md` | The single status owner: what is implemented, exercised, cooked, or tuned. |
+| `evidence/` | Durable, sanitized verification receipts. |
+
+## Status and evidence
+
+[docs/status.md](docs/status.md) is the only place that claims a component is implemented or a recipe is cooked, and every claim there links its evidence. If a status and a receipt disagree, the receipt wins.
+
+## For agents
+
+`AGENTS.md` is the canonical instruction file for coding agents working in this repository, and `CLAUDE.md` is a relative symlink to it. `.agent-exemptions.json` records which machine-local workflow gates this repository deliberately opts out of. Neither is needed to cook from the recipes or to run the checks; they exist for the maintainer's agent tooling.
+
+## License
+
+[MIT](LICENSE).

@@ -21,6 +21,7 @@ REQUIRED_FILES = (
     "AGENTS.md",
     "README.md",
     "CONTRIBUTING.md",
+    "LICENSE",
     "docs/architecture.md",
     "docs/status.md",
     "justfile",
