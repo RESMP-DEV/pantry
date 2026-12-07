@@ -535,3 +535,25 @@ def test_version_flag_prints_the_release_version() -> None:
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert proc.stdout.strip() == f"pantry {pantry.__version__}"
+
+
+def test_show_uses_the_swapped_ingredient_note(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A variant swap must not print the base ingredient's note under the new name."""
+    _copy_repo_fixture(tmp_path)
+    assert (
+        pantry.cmd_show(
+            tmp_path,
+            "cremini-yolk-glaze-pasta",
+            servings=None,
+            anchor=None,
+            variant="angel-hair-reverse-order",
+        )
+        == 0
+    )
+    out = capsys.readouterr().out
+    assert "Angel hair pasta" in out
+    note_line = out.split("Angel hair pasta", 1)[1].splitlines()[1]
+    assert "orecchiette" not in note_line, note_line
+    assert "Delicate thin strands" in note_line, note_line
