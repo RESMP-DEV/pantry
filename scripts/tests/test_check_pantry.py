@@ -215,22 +215,24 @@ def test_cooked_recipe_satisfies_flow_notation() -> None:
 
 
 def test_live_recipe_requires_the_meat_and_the_brightener() -> None:
-    """The bowl was half a flavor profile; pork and acid are required, not optional.
+    """Pork and acid are required, not optional; the meat is a family, not a cut.
 
     Cook #1 proved that mushroom plus tallow plus cheese is flat on its own, and
     that umami alone (soy sauce, morels) does not fill the gap. This pins the
-    two axes the revision added so a later edit cannot quietly demote them back
-    to optional garnishes.
+    meat and the two brighteners so a later edit cannot quietly demote them back
+    to optional garnishes, and it pins the meat as the flexible cured_pork
+    family rather than a bacon-specific id, because Chinese sausage is a
+    first-class option and bacon is not a usual buy here.
     """
     rpath = check_pantry.ROOT / "recipes" / "cremini-yolk-glaze-pasta.md"
     meta, _ = check_pantry.parse_recipe_file(rpath)
     required = {
         ing["id"]: ing for ing in meta["ingredients"] if not ing.get("optional")
     }
-    assert "bacon" in required, "the recipe needs a real cured-pork anchor"
+    assert "cured_pork" in required, "the recipe needs a real cured-pork anchor"
     assert "dry_white_wine" in required, "the wine deglaze is a required axis"
     assert "lemon" in required, "fresh acid at plating is a required axis"
-    assert "bacon" not in meta.get("exclusions", [])
+    assert "cured_pork" not in meta.get("exclusions", [])
     assert "costco_pesto" in meta.get("exclusions", [])
 
 

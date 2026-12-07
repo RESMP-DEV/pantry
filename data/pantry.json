@@ -9,7 +9,7 @@
       "category": "produce",
       "status": "confirmed_on_hand",
       "default_unit": "oz",
-      "notes": "Baseline everyday mushroom category; 1 standard 8 oz pack yields ~3 cups quartered. Dry-started and hard-seared they turn deeply browned and savory, but they do not actually read as nutty in the finished bowl; the dish's nuttiness comes from the toasted pine nuts instead."
+      "notes": "Baseline everyday mushroom category; 1 standard 8 oz pack yields ~3 cups quartered. Dry-started and hard-seared they turn deeply browned and genuinely nutty, which is the best thing in the bowl. That roast is only half of the nutty aspect; the toasted pine nuts supply the kernel half."
     },
     {
       "id": "dried_morels",
@@ -145,7 +145,7 @@
       "category": "dried_goods",
       "status": "assumed_staple",
       "default_unit": "tbsp",
-      "notes": "Toasted in the dry Dutch oven before the water goes in. They are the dish's actual nutty note, because the browned cremini read savory rather than nutty."
+      "notes": "Toasted in the dry Dutch oven before the water goes in. They are the kernel half of the nutty aspect that the seared cremini starts."
     },
     {
       "id": "heavy_cream",
@@ -164,12 +164,12 @@
       "notes": "Not on hand; avoid tomato-based sauces."
     },
     {
-      "id": "bacon",
-      "name": "Guanciale, pancetta, or bacon",
+      "id": "cured_pork",
+      "name": "Cured pork or Chinese sausage (lap cheong, guanciale, pancetta, or bacon)",
       "category": "proteins",
       "status": "assumed_staple",
       "default_unit": "oz",
-      "notes": "Required cured pork for the carbonara-style build: crisped for the topping, rendered for the mushroom-sear fat, and the salt-smoke anchor the mushroom-only bowl was missing. Marked assumed_staple until a pack is confirmed on the shelf."
+      "notes": "The dish's meat slot is deliberately a family, not one cut. Chinese sausage (lap cheong) is a first-class option and the usual buy here: it is already cured, fatty, and sweet-savory, and it crisps and renders like guanciale, though its sugar browns faster so it needs gentler heat. Guanciale or pancetta is the carbonara-canonical choice. Bacon works but is not something this kitchen usually buys, so the recipe must not assume it."
     }
   ]
 }
