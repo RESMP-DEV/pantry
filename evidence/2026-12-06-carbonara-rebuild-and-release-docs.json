@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-07T00:36:57+00:00",
+  "claim": "The cremini pasta is rebuilt as a carbonara-style dish with a required cured-pork anchor and a required brightener, the overstated mushroom-nuttiness claim is corrected in both the recipe and the pantry, and the repository carries an MIT license plus an external README and contribution guide. Repository visibility was not changed.",
+  "source_revision": "cdae171d9acbd09b2e86264ba65f0ccb460946cb",
+  "dirty": false,
+  "commands": [
+    {
+      "command": "just quality",
+      "exit_code": 0,
+      "result": "11 canonical files present, including LICENSE; ruff check and format clean; pytest-fast at 43 passed"
+    },
+    {
+      "command": "just pantry-check",
+      "exit_code": 0,
+      "result": "21 pantry items validated; recipe status=proposed, variants=3"
+    },
+    {
+      "command": "just test-fast",
+      "exit_code": 0,
+      "result": "43 passed, 12 deselected"
+    },
+    {
+      "command": "just test-complete",
+      "exit_code": 0,
+      "result": "12 passed, 43 deselected"
+    },
+    {
+      "command": "just recipes",
+      "exit_code": 0,
+      "result": "cremini-yolk-glaze-pasta [proposed] (medium sauce, 2 servings) -> VALID; exclusions heavy_cream, tomatoes, costco_pesto; variants morel-depth-boost, angel-hair-reverse-order, spaghetti-carbonara-style"
+    },
+    {
+      "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta --anchor 12 --variant angel-hair-reverse-order",
+      "exit_code": 0,
+      "result": "scale x1.5; 12 oz angel hair, 12 oz cremini, 0.75 cup Pecorino Romano"
+    },
+    {
+      "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta",
+      "exit_code": 0,
+      "result": "scale x1; 13 required ingredients rendered with reference quantities and the full tasting log"
+    },
+    {
+      "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta --servings 4 --anchor 12",
+      "exit_code": 1,
+      "result": "one-line error, no traceback"
+    },
+    {
+      "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta --variant nope",
+      "exit_code": 1,
+      "result": "one-line error naming the available variants"
+    }
+  ],
+  "receipts": [
+    "build/reports/quality/receipt.json",
+    "build/reports/pantry-check/receipt.json",
+    "build/reports/test-fast/receipt.json",
+    "build/reports/test-complete/receipt.json"
+  ],
+  "non_claims": [
+    "The revised recipe is un-cooked. No check here evaluates technique, balance, or taste; the guanciale, wine, lemon, and pine nut amounts are reasoned proposals that only cook #2 can confirm, and the recipe is correctly marked proposed.",
+    "Whether crisp guanciale, a white wine deglaze, fresh lemon, and toasted pine nuts actually close the flavor gap the cook #1 review described is a hypothesis, not a result.",
+    "The guanciale is marked assumed_staple, not confirmed_on_hand, so a pack still has to be verified on the shelf before the cook.",
+    "The README, LICENSE, and CONTRIBUTING changes prove the files exist and that the checker requires LICENSE; they do not prove an outside contributor can follow them, and no external reader has tried.",
+    "The repository was not made public and nothing was published; the remote is still the private RESMP-DEV/pantry.",
+    "The variant renderer keeps the base ingredient note when it swaps an id, so the angel hair and spaghetti swaps still print the small-shaped-pasta note under the swapped row. That is a pre-existing display limitation, not something this change introduced or fixed.",
+    "The ingredient-scoped measurement rule depends on the ingredient names in data/pantry.json; the new pine_nuts, lemon, and dry_white_wine items add single-word keywords such as pine, nuts, lemon, dry, white, and wine, so a future Cook sentence that puts a quantity near one of those words could trip the checker."
+  ]
+}
