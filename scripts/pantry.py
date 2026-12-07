@@ -326,8 +326,13 @@ def cmd_show(
             f"  - {_format_qty(ing['scaled_amount'])} {ing['unit']} {name} "
             f"[{status}]{opt}"
         )
-        if ing.get("note"):
-            print(f"      {ing['note']}")
+        # A variant swap changes the id but leaves the base ingredient's note in
+        # place, which would describe the wrong ingredient under the new name.
+        note = ing.get("note")
+        if ing.get("swapped_by_variant"):
+            note = item.get("notes") or note
+        if note:
+            print(f"      {note}")
 
     for heading, content in trailing_sections:
         print(f"\n## {heading}\n")
