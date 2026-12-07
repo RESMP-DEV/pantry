@@ -97,7 +97,7 @@ Each run writes a machine-readable receipt to `build/reports/<mode>/receipt.json
 
 ## Releases
 
-There is no tagged release yet. `CHANGELOG.md` tracks `Unreleased`, and the first tagged release will be `v0.1.0`.
+`v0.1.0` is the current release. `CHANGELOG.md` records it, and `Unreleased` tracks anything after it.
 
 This repository has no GitHub Actions by policy, so a release is a local procedure:
 

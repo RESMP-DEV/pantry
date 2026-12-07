@@ -5,11 +5,9 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-This project has no tagged release yet. The first tagged release will be
-`v0.1.0`, created at the same time as the decision to publish the repository.
-Until then `Unreleased` is the only section.
-
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-06
 
 ### Added
 
@@ -62,3 +60,11 @@ Until then `Unreleased` is the only section.
   real exit codes, and one-line user errors instead of tracebacks.
 - The complete-tier subprocess test no longer overwrites the repository's own
   receipts.
+- `scripts/pantry.py` prints the destination pantry item's own notes when a
+  variant swaps an ingredient, instead of leaving the base ingredient's note
+  under the new name.
+- `scripts/check_pantry.py` no longer treats "2 cups pasta water" as a pasta
+  quantity; the matched ingredient now has to close the noun phrase.
+
+[Unreleased]: https://github.com/RESMP-DEV/pantry/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/RESMP-DEV/pantry/releases/tag/v0.1.0
