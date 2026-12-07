@@ -31,6 +31,8 @@ Until then `Unreleased` is the only section.
 - A `spaghetti-carbonara-style` recipe variant.
 - A fast regression test that pins the meat and brightener as required recipe
   ingredients, so a later edit cannot quietly demote them to optional garnishes.
+- `__version__` and a `--version` flag, so a release tag and the code cannot
+  drift apart silently.
 - `LICENSE` is now required by `scripts/check_quality.py`, so a fork cannot
   silently lose its license.
 
@@ -47,6 +49,9 @@ Until then `Unreleased` is the only section.
 - The dried-morel variant is renamed from "No-Bacon Umami Upgrade" to
   "Dried-Morel Depth Boost" and states that it does not stand in for the cured
   pork.
+- `CODE_OF_CONDUCT.md` is condensed to a short statement adapted from the
+  Contributor Covenant, because 134 lines of boilerplate carried no information
+  for a project this size.
 
 ### Fixed
 

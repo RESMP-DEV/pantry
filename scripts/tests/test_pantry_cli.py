@@ -522,3 +522,16 @@ def test_just_new_recipe_forwards_a_multi_word_title(tmp_path: Path) -> None:
     assert proc.returncode == 0, proc.stdout + proc.stderr
     text = (repo / "recipes" / "test-dish.md").read_text(encoding="utf-8")
     assert 'title = "Test Dish"' in text
+
+
+def test_version_flag_prints_the_release_version() -> None:
+    """A release tag and the code must not drift apart silently."""
+    proc = subprocess.run(
+        [sys.executable, "scripts/pantry.py", "--version"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert proc.stdout.strip() == f"pantry {pantry.__version__}"

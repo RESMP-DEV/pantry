@@ -28,14 +28,14 @@ No virtualenv is required for the kitchen verbs.
 
 ```bash
 just                       # list dispatcher commands
-just init                  # start your own kitchen: writes a generic starter pantry
 just inventory             # what is on hand, grouped by stock status
 just recipes               # every recipe, its status, and whether it validates
-just new-recipe my-dish "My Dish"  # write a valid starter recipe you can fill in
 just show cremini-yolk-glaze-pasta
 just show cremini-yolk-glaze-pasta --servings 4
 just show cremini-yolk-glaze-pasta --anchor 12 --variant spaghetti-carbonara-style
 ```
+
+Those work on a fresh clone exactly as they are. To cook from your own pantry instead, start with `just init --force`; see [Make it yours](#make-it-yours).
 
 Without `just`:
 
@@ -68,7 +68,7 @@ just init          # writes a generic 10-item starter pantry, refuses to overwri
 just init --force  # replace the maintainer's inventory with the starter
 ```
 
-`init` copies `data/pantry.starter.json` over `data/pantry.json` and refuses to overwrite without `--force`, so you cannot destroy your own inventory by accident. Then edit the result: set each `status` to what your shelves actually hold, delete what you will never stock, and add what you buy. Keep each `id` stable and snake_case, because recipes refer to it.
+`init` copies `data/pantry.starter.json` over `data/pantry.json`, so you cannot destroy your own inventory by accident. Then set each `status` to what your shelves actually hold, delete what you will never stock, and add what you buy. Keep each `id` stable and snake_case, because recipes refer to it.
 
 One consequence to expect: the recipes under `recipes/` are real cooking written against the pantry they shipped with, so after `init --force` they will not validate against a generic starter pantry. That is not a bug, and `init` says so when it replaces an existing inventory. Delete or adapt the recipes you do not want, then run `just pantry-check` again.
 
@@ -82,44 +82,7 @@ That writes `recipes/tuesday-eggs.md` with valid frontmatter, two Cook paragraph
 
 `just` binds the title as one parameter, so a multi-word title survives; if you call the dispatcher directly instead, quote it: `python3 scripts/pantry.py new-recipe tuesday-eggs --title "Tuesday Eggs"`.
 
-If you would rather write the file by hand, this is the shape:
-
-```markdown
-+++
-slug = "tuesday-eggs"
-title = "Tuesday Eggs"
-status = "proposed"
-servings = 2
-anchor_ingredient = "eggs"
-sauce_weight = "light"
-exclusions = []
-
-[[ingredients]]
-id = "eggs"
-amount = 3
-unit = "piece"
-role = "base"
-
-[[ingredients]]
-id = "kosher_salt"
-amount = 0.25
-unit = "tsp"
-role = "seasoning"
-+++
-
-## Cook
-
-Melt a little fat in a pan over medium heat while you crack the eggs into a bowl and season them.
-
-Cook the eggs gently, pulling the pan off the heat before they set fully, and plate them.
-
-## Reference quantities
-
-- Eggs: 3
-- Kosher salt: 1/4 tsp
-```
-
-The `## Cook` section carries no ingredient amounts. Put every measurement in `## Reference quantities`; the checker rejects inline ingredient quantities in the cook narrative, which keeps the stove-readable prose free of numbers while still letting someone recreate the dish later.
+The shape itself lives in exactly one place, [`data/recipe_template.md`](data/recipe_template.md), and `just new-recipe` writes a copy of it. The `## Cook` section carries no ingredient amounts; put every measurement in `## Reference quantities`, because the checker rejects inline ingredient quantities in the cook narrative, and that is what keeps the stove-readable prose free of numbers.
 
 ## Verify
 
@@ -140,7 +103,7 @@ This repository has no GitHub Actions by policy, so a release is a local procedu
 
 1. Run `just quality`, `just pantry-check`, `just test-fast`, and `just test-complete`, and confirm all four exit 0.
 2. Confirm `CHANGELOG.md` describes the release and that `docs/status.md` still matches what the tests actually prove.
-3. Tag `vX.Y.Z` on the verified commit and push the tag.
+3. Bump `__version__` in `scripts/pantry.py` to match, confirm `python3 scripts/pantry.py --version` prints it, then tag `vX.Y.Z` on the verified commit and push the tag.
 
 The repository is private. Publishing it is a separate decision, not a step in this checklist, and the release documentation here is written so that decision needs no further change to the repository content.
 

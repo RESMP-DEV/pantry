@@ -21,6 +21,8 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 
+__version__ = "0.1.0"
+
 STARTER_PANTRY = "data/pantry.starter.json"
 RECIPE_TEMPLATE = "data/recipe_template.md"
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -411,6 +413,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     parser = argparse.ArgumentParser(prog="pantry.py")
+    parser.add_argument("--version", action="version", version=f"pantry {__version__}")
     parser.add_argument("--root", type=Path, default=ROOT)
     sub = parser.add_subparsers(dest="command")
 
