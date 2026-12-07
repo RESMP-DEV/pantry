@@ -215,23 +215,25 @@ def test_cooked_recipe_satisfies_flow_notation() -> None:
 
 
 def test_live_recipe_requires_the_meat_and_the_brightener() -> None:
-    """Pork and acid are required, not optional; the meat is a family, not a cut.
+    """Pork and fresh citrus acid are required, while white wine stays optional.
 
     Cook #1 proved that mushroom plus tallow plus cheese is flat on its own, and
     that umami alone (soy sauce, morels) does not fill the gap. This pins the
-    meat and the two brighteners so a later edit cannot quietly demote them back
-    to optional garnishes, and it pins the meat as the flexible cured_pork
-    family rather than a bacon-specific id, because Chinese sausage is a
-    first-class option and bacon is not a usual buy here.
+    meat and the fresh citrus brightener (lemon/lime) so a later edit cannot
+    quietly demote them back to optional garnishes, pins the meat as the flexible
+    cured_pork family rather than a bacon-specific id, and confirms dry_white_wine
+    remains optional because it is explicitly_absent from the kitchen baseline.
     """
     rpath = check_pantry.ROOT / "recipes" / "cremini-yolk-glaze-pasta.md"
     meta, _ = check_pantry.parse_recipe_file(rpath)
     required = {
         ing["id"]: ing for ing in meta["ingredients"] if not ing.get("optional")
     }
+    all_ingredients = {ing["id"]: ing for ing in meta["ingredients"]}
     assert "cured_pork" in required, "the recipe needs a real cured-pork anchor"
-    assert "dry_white_wine" in required, "the wine deglaze is a required axis"
-    assert "lemon" in required, "fresh acid at plating is a required axis"
+    assert "lemon" in required, "fresh citrus acid at plating is a required axis"
+    assert "dry_white_wine" in all_ingredients
+    assert all_ingredients["dry_white_wine"].get("optional") is True
     assert "cured_pork" not in meta.get("exclusions", [])
     assert "costco_pesto" in meta.get("exclusions", [])
 
@@ -524,3 +526,21 @@ def test_pasta_water_is_not_an_ingredient_quantity() -> None:
         assert (
             check_pantry.find_inline_ingredient_quantities(phrase, items_by_id) == []
         ), phrase
+
+
+def test_optional_freshness_metadata_validation() -> None:
+    payload = _sample_pantry()
+    payload["items"][0]["purchased_at"] = "2026-12-07"
+    payload["items"][0]["perishability"] = "quick"
+    payload["items"][0]["quantity_note"] = "24 oz pack"
+    errors, _ = check_pantry.validate_pantry_data(payload)
+    assert errors == []
+
+    bad = _sample_pantry()
+    bad["items"][0]["purchased_at"] = "2026-02-30"
+    bad["items"][0]["perishability"] = "rotten"
+    bad["items"][0]["quantity_note"] = "   "
+    bad_errors, _ = check_pantry.validate_pantry_data(bad)
+    assert any("invalid purchased_at calendar date" in e for e in bad_errors)
+    assert any("invalid perishability" in e for e in bad_errors)
+    assert any("quantity_note" in e for e in bad_errors)

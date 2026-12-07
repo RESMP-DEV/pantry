@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import functools
 import json
 import re
@@ -36,6 +37,7 @@ COMMANDS_HELP = """pantry dispatcher commands:
   init           Write a starter data/pantry.json for a new kitchen
   new-recipe <slug>  Write a starter recipe with valid frontmatter
   inventory      Show pantry stock grouped by status
+  use-soon       Pull-based view of perishable stock and matching ready recipes
   recipes        List recipes and pantry readiness
   show <slug>    Render and optionally scale a recipe for kitchen use
 """
@@ -189,6 +191,159 @@ def cmd_inventory(root: Path, status_filter: str | None) -> int:
             print(f"  - {item['id']}: {item['name']} ({item['default_unit']})")
             if item.get("notes"):
                 print(f"      {item['notes']}")
+    return 0
+
+
+def _infer_perishability(item: dict[str, Any]) -> str:
+    """Return explicit perishability or a conservative fallback from category."""
+    explicit = item.get("perishability")
+    if isinstance(explicit, str) and explicit in check_pantry.VALID_PERISHABILITIES:
+        return explicit
+    category = str(item.get("category", ""))
+    if category == "produce":
+        return "quick"
+    if category in {"proteins", "dairy_eggs"}:
+        return "moderate"
+    return "shelf_stable"
+
+
+def _parse_as_of_date(as_of: str | None) -> dt.date:
+    """Parse an optional YYYY-MM-DD reference date."""
+    if as_of is None:
+        return dt.date.today()
+    if not check_pantry.ISO_DATE_RE.fullmatch(as_of):
+        raise PantryUserError(f"--as-of must be YYYY-MM-DD, got {as_of!r}")
+    try:
+        return dt.date.fromisoformat(as_of)
+    except ValueError as exc:
+        raise PantryUserError(f"invalid --as-of date {as_of!r}: {exc}") from None
+
+
+def _age_days(purchased_at: str | None, reference_date: dt.date) -> int | None:
+    """Return non-negative days since purchase when purchased_at is set."""
+    if not isinstance(purchased_at, str):
+        return None
+    return (reference_date - dt.date.fromisoformat(purchased_at)).days
+
+
+@_user_errors
+def cmd_use_soon(root: Path, *, as_of: str | None = None, as_json: bool = False) -> int:
+    """Show confirmed perishables oldest-first alongside matching ready recipes."""
+    data, items_by_id = _load_pantry(root)
+    ref_date = _parse_as_of_date(as_of)
+
+    buckets: dict[str, list[dict[str, Any]]] = {
+        "quick": [],
+        "moderate": [],
+        "freezer": [],
+    }
+    for item in data["items"]:
+        if item["status"] != "confirmed_on_hand":
+            continue
+        tier = _infer_perishability(item)
+        if tier not in buckets:
+            continue
+        entry = {
+            "id": item["id"],
+            "name": item["name"],
+            "category": item["category"],
+            "perishability": tier,
+            "perishability_inferred": "perishability" not in item,
+            "purchased_at": item.get("purchased_at"),
+            "age_days": _age_days(item.get("purchased_at"), ref_date),
+            "quantity_note": item.get("quantity_note"),
+            "notes": item.get("notes"),
+        }
+        buckets[tier].append(entry)
+
+    for items in buckets.values():
+        items.sort(
+            key=lambda row: (
+                row["purchased_at"] is None,
+                row["purchased_at"] or "9999-99-99",
+                row["id"],
+            )
+        )
+
+    use_soon_ids = {row["id"] for row in buckets["quick"] + buckets["moderate"]}
+    ready_recipes: list[dict[str, Any]] = []
+    recipes_dir = root / "recipes"
+    if recipes_dir.is_dir():
+        for rpath in sorted(recipes_dir.glob("*.md")):
+            errors, _summary = check_pantry.validate_recipe(rpath, items_by_id)
+            if errors:
+                continue
+            meta, _body = check_pantry.parse_recipe_file(rpath)
+            ing_ids = [
+                ing["id"]
+                for ing in meta.get("ingredients", [])
+                if isinstance(ing, dict) and ing.get("id") in use_soon_ids
+            ]
+            ready_recipes.append(
+                {
+                    "slug": meta.get("slug", rpath.stem),
+                    "title": meta.get("title", rpath.stem),
+                    "status": meta.get("status", "unknown"),
+                    "matching_use_soon": ing_ids,
+                }
+            )
+    ready_recipes.sort(
+        key=lambda rec: (-len(rec["matching_use_soon"]), str(rec["slug"]))
+    )
+
+    payload = {
+        "as_of": ref_date.isoformat(),
+        "quick": buckets["quick"],
+        "moderate": buckets["moderate"],
+        "freezer": buckets["freezer"],
+        "ready_recipes": ready_recipes,
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2))
+        return 0
+
+    print(f"Use-soon check (as of {payload['as_of']}; pull-based):")
+    labels = (
+        ("quick", "Use first — quick perishables"),
+        ("moderate", "Cook soon — moderate shelf life"),
+        ("freezer", "Freezer stash"),
+    )
+    for key, label in labels:
+        rows = buckets[key]
+        if not rows:
+            continue
+        print(f"\n[{label}] ({len(rows)})")
+        for row in rows:
+            tags: list[str] = []
+            if row["purchased_at"]:
+                age = row["age_days"]
+                age_text = f"{age}d ago" if age is not None and age >= 0 else "future"
+                tags.append(f"bought {row['purchased_at']}, {age_text}")
+            if row["quantity_note"]:
+                tags.append(str(row["quantity_note"]))
+            suffix = f" [{' | '.join(tags)}]" if tags else ""
+            print(f"  - {row['id']}: {row['name']}{suffix}")
+
+    if not any(buckets.values()):
+        print("\nNo confirmed perishable or freezer items logged yet.")
+
+    if ready_recipes:
+        print("\n[Ready recipes]")
+        for rec in ready_recipes:
+            matches = rec["matching_use_soon"]
+            hit_text = (
+                f"uses {len(matches)} use-soon item(s): {', '.join(matches)}"
+                if matches
+                else "uses 0 logged use-soon items"
+            )
+            print(f"  - {rec['slug']} [{rec['status']}] ({hit_text})")
+            print(f"      {rec['title']}")
+
+    if buckets["quick"]:
+        print(
+            "\nNote: High-heat roasted or seared vegetables (with fat, salt, aged "
+            "cheese, or lime) stand on their own without needing a meat centerpiece."
+        )
     return 0
 
 
@@ -445,6 +600,10 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
     )
 
+    p_use = sub.add_parser("use-soon")
+    p_use.add_argument("--as-of", default=None)
+    p_use.add_argument("--json", action="store_true")
+
     sub.add_parser("recipes")
 
     p_show = sub.add_parser("show")
@@ -495,6 +654,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if ns.command == "inventory":
         return cmd_inventory(root, ns.status)
+
+    if ns.command == "use-soon":
+        return cmd_use_soon(root, as_of=ns.as_of, as_json=ns.json)
 
     if ns.command == "recipes":
         return cmd_recipes(root)

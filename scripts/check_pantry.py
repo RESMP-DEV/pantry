@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import sys
@@ -20,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VALID_ITEM_STATUSES = frozenset(
     {"confirmed_on_hand", "reserve", "assumed_staple", "explicitly_absent"}
 )
+VALID_PERISHABILITIES = frozenset({"quick", "moderate", "freezer", "shelf_stable"})
+ISO_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 VALID_RECIPE_STATUSES = frozenset({"proposed", "cooked", "tuned"})
 VALID_SAUCE_WEIGHTS = frozenset({"light", "medium", "heavy"})
 FRONTMATTER_RE = re.compile(r"\A\+\+\+\r?\n(.*?)\r?\n\+\+\+\r?\n(.*)\Z", re.DOTALL)
@@ -401,6 +404,29 @@ def validate_pantry_data(
             val = item.get(field)
             if not isinstance(val, str) or not val.strip():
                 errors.append(f"item {item_id!r}: missing non-empty {field}")
+        purchased_at = item.get("purchased_at")
+        if purchased_at is not None:
+            if not isinstance(purchased_at, str) or not ISO_DATE_RE.fullmatch(
+                purchased_at
+            ):
+                errors.append(
+                    f"item {item_id!r}: purchased_at must be YYYY-MM-DD, got {purchased_at!r}"
+                )
+            else:
+                try:
+                    dt.date.fromisoformat(purchased_at)
+                except ValueError:
+                    errors.append(
+                        f"item {item_id!r}: invalid purchased_at calendar date {purchased_at!r}"
+                    )
+        perishability = item.get("perishability")
+        if perishability is not None and perishability not in VALID_PERISHABILITIES:
+            errors.append(f"item {item_id!r}: invalid perishability {perishability!r}")
+        quantity_note = item.get("quantity_note")
+        if quantity_note is not None and (
+            not isinstance(quantity_note, str) or not quantity_note.strip()
+        ):
+            errors.append(f"item {item_id!r}: quantity_note must be a non-empty string")
         items_by_id[item_id] = item
 
     return errors, items_by_id

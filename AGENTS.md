@@ -34,6 +34,15 @@ Relaxed here, with the reason:
 - Do not document a standard ingredient before using it. Baseline notes on salt, oil, eggs, pasta, and the like are not a prerequisite for work; `data/pantry.json` records what is on hand, not a literature review.
 - When suggesting combinations, assume there is plausibly some of an ingredient on hand. Suggesting a use for a pantry item is not a claim that it is in stock, and a suggestion must not be refused on a stock-status technicality. Only an `exclusions` entry is a hard rule, because that is a dish decision rather than a shelf fact.
 - Never spend a scarce or handmade ingredient as a minor filler. Use it where it is the point of the dish. The cremini recipe is the worked example: pesto was an optional accent, it wasted the jar, and it is now an exclusion rather than an ingredient.
+- When perishable fresh vegetables are logged as `confirmed_on_hand` in `data/pantry.json`, proactively nudge to use them early in upcoming cooks before they sit past peak. Do not wait for or assume a meat centerpiece is needed to start building flavor — high-heat vegetable browning (like roasted broccoli with Parmigiano or dry-seared cremini) already carries savory depth on its own.
+
+## Receipt intake (pull-based)
+
+When the user pastes a Costco Same-Day (or other grocery) delivery receipt:
+
+1. Map purchased food items into `data/pantry.json` using existing stable `id` values where they match (or new snake_case `id` values), setting `status = "confirmed_on_hand"` plus optional freshness fields: `purchased_at` (`YYYY-MM-DD`), `perishability` (`quick`, `moderate`, `freezer`, or `shelf_stable`), and `quantity_note` (pack size/weight/freezer split). Note: plain-text copy-paste from Costco Same-Day / Instacart `Found (N)` order pages omits product titles; never guess which price line matches which item — ask for item names, a screenshot, or the email receipt when titles are missing.
+2. Respect permanent exclusions (`carrots`, `tomatoes`, `dry_white_wine`, `heavy_cream`) unless the user explicitly bought one, and warn immediately on multi-pound fresh-vegetable buys that risk crisper decay.
+3. Run `just pantry-check` and `just use-soon` so the pull-based view immediately shows what needs cooking first and which recipes match.
 
 ## Hook exemptions
 

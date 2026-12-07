@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-07T08:30:00Z",
+  "claim": "Added optional per-item freshness metadata (purchased_at, perishability, quantity_note) to data/pantry.json validation, implemented the pull-based `use-soon` CLI verb and just target, documented Costco Same-Day receipt intake in AGENTS.md, and added fast and complete tests.",
+  "source_revision": "31d80735504ee7c04dfe543b9b6f9d883c635121",
+  "dirty": true,
+  "commands": [
+    {
+      "command": "just format",
+      "exit_code": 0,
+      "result": "2 files reformatted, 8 files unchanged; ruff check passed"
+    },
+    {
+      "command": "just quality",
+      "exit_code": 0,
+      "result": "7 checks pass, including ruff-check, ruff-format-check, and pytest-fast at 56 passed, 14 deselected"
+    },
+    {
+      "command": "just pantry-check",
+      "exit_code": 0,
+      "result": "23 pantry items validated; cremini-yolk-glaze-pasta valid (status=proposed, variants=3)"
+    },
+    {
+      "command": "just test-fast",
+      "exit_code": 0,
+      "result": "56 passed, 14 deselected"
+    },
+    {
+      "command": "just test-complete",
+      "exit_code": 0,
+      "result": "14 passed, 56 deselected"
+    }
+  ],
+  "receipts": [
+    "build/reports/quality/receipt.json",
+    "build/reports/pantry-check/receipt.json",
+    "build/reports/test-fast/receipt.json",
+    "build/reports/test-complete/receipt.json"
+  ],
+  "non_claims": [
+    "Static schema validation and CLI tests do not verify physical fridge stock, actual purchase dates, or culinary balance.",
+    "No raw Costco Same-Day receipt parser was written in Python ahead of seeing real pasted receipt text; receipt intake currently maps items into data/pantry.json at the agent/JSON layer per AGENTS.md."
+  ]
+}

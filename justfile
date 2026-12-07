@@ -33,6 +33,10 @@ new-recipe slug title="":
 inventory *args:
     python3 scripts/pantry.py inventory {{args}}
 
+# Pull-based view of perishable items to use soon and matching ready recipes.
+use-soon *args:
+    python3 scripts/pantry.py use-soon {{args}}
+
 # List recipes and show which match current pantry stock and exclusions.
 recipes *args:
     python3 scripts/pantry.py recipes {{args}}

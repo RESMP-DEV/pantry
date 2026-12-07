@@ -15,9 +15,9 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 
 | Concern | Canonical owner | Boundary |
 | --- | --- | --- |
-| Pantry state and ingredient metadata | `data/pantry.json` | Owns canonical ingredient IDs, categories, stock status (`confirmed_on_hand`, `reserve`, `assumed_staple`, `explicitly_absent`), and notes |
+| Pantry state and ingredient metadata | `data/pantry.json` | Owns canonical ingredient IDs, categories, stock status (`confirmed_on_hand`, `reserve`, `assumed_staple`, `explicitly_absent`), optional freshness metadata (`purchased_at`, `perishability`, `quantity_note`), and notes |
 | Recipe specifications and technique | `recipes/<slug>.md` | One file per recipe; `+++` TOML frontmatter owns structured metadata, ingredients, exclusions, and status; Markdown body uses Pantry Flow Notation (one uninterrupted measurement-free `## Cook` block first, `## Reference quantities` at the bottom for recreation, and `## Tasting log`) |
-| Command dispatch and kitchen rendering | `scripts/pantry.py` | Thin CLI invoked by `justfile`; handles `quality`, `check`, `test-fast`, `test-complete`, `format`, `inventory`, `recipes`, and `show` |
+| Command dispatch and kitchen rendering | `scripts/pantry.py` | Thin CLI invoked by `justfile`; handles `quality`, `check`, `test-fast`, `test-complete`, `format`, `inventory`, `use-soon`, `recipes`, and `show` |
 | Repository hygiene verification | `scripts/check_quality.py` | Verifies `CLAUDE.md` symlink, canonical docs and the `LICENSE` file, `.gitignore` invariants, absence of `.github/workflows`, Ruff lint/format, and fast unit tests |
 | Pantry and recipe domain verification | `scripts/check_pantry.py` | Verifies JSON/TOML schemas, ingredient ID resolution, exclusion conflicts, scaling math sanity, and stock-coverage diagnostics |
 | Current implementation and recipe status | `docs/status.md` | Sole status table linking code, tests, and evidence receipts |
@@ -116,6 +116,14 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 - Enabled private vulnerability reporting. The earlier 404 was the public-repository requirement, not only the missing `security_events` scope, because the same token succeeded immediately after the flip: the endpoint now returns `{"enabled": true}`.
 - Right-sized `SECURITY.md` to the actual surface. There is no network listener, no authentication, and no third-party runtime dependency, so the realistic defects are correctness and honesty bugs (a checker that passes what it should reject, a receipt that claims a check that did not run, a fork that loses its license) rather than vulnerabilities. The private advisory channel is documented as available but is not the expected path.
 - Updated every place that asserted the repository was private: `AGENTS.md`, the README release section, and the `docs/status.md` release-documentation row.
+
+### 2026-12-07: Pantry stock realignment (`dry_white_wine` absent, lime/lemon interchangeable) and lamb kitchen notes
+
+- Moved `dry_white_wine` from `assumed_staple` to `explicitly_absent` in `data/pantry.json` and made it optional in `recipes/cremini-yolk-glaze-pasta.md` (relying on starchy pasta water by default, matching the live cook #1 deglaze), updating `scripts/tests/test_check_pantry.py` (`test_live_recipe_requires_the_meat_and_the_brightener`) and `docs/status.md`.
+- Updated `lemon` in `data/pantry.json` to `Fresh citrus (limes or lemons)` (limes usually on hand, largely interchangeable with lemons) and updated `recipes/cremini-yolk-glaze-pasta.md` accordingly.
+- Added `docs/kitchen-notes.md` (sanctioned non-authority notebook) recording Costco Fountain Valley lamb pricing, yield math, active-cook vs. braising trade-offs, and lime/fruity flavor direction.
+- Added `low_sodium_soy_sauce` (`assumed_staple`) and `carrots` (`explicitly_absent`) to `data/pantry.json`, and documented the no-carrots and avoid-bulk-fresh-vegetables rules in `docs/kitchen-notes.md` for spontaneous meat-stew cooking.
+- Added optional per-item freshness metadata (`purchased_at`, `perishability`, `quantity_note`) validated in `scripts/check_pantry.py`, the pull-based `just use-soon` command (`scripts/pantry.py use-soon [--as-of YYYY-MM-DD] [--json]`) ordering perishables oldest-first against ready recipes, and the Costco Same-Day receipt-intake procedure in `AGENTS.md`. Evidence: `evidence/2026-12-07-freshness-and-use-soon.json`.
 
 ## Contracts to preserve
 

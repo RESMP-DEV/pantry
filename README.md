@@ -29,6 +29,7 @@ No virtualenv is required for the kitchen verbs.
 ```bash
 just                       # list dispatcher commands
 just inventory             # what is on hand, grouped by stock status
+just use-soon              # pull-based check: what to cook first and ready recipes
 just recipes               # every recipe, its status, and whether it validates
 just show cremini-yolk-glaze-pasta
 just show cremini-yolk-glaze-pasta --servings 4
@@ -46,7 +47,7 @@ python3 scripts/pantry.py show cremini-yolk-glaze-pasta --servings 4
 
 ## How the data fits together
 
-`data/pantry.json` is the single source of ingredient identity. Every item has a stable snake_case `id`, a display `name`, a `category`, a `default_unit`, and a `status`:
+`data/pantry.json` is the single source of ingredient identity. Every item has a stable snake_case `id`, a display `name`, a `category`, a `default_unit`, and a `status`, plus optional freshness metadata (`purchased_at` as `YYYY-MM-DD`, `perishability` as `quick` / `moderate` / `freezer` / `shelf_stable`, and `quantity_note`) for pull-based `just use-soon` checks:
 
 | Status | Meaning |
 | --- | --- |

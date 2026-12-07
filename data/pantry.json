@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "notes": "Pantry baseline using everyday kitchen units (no grams for savory cooking). Items marked assumed_staple are common kitchen staples not explicitly confirmed yet; update status as you verify your shelves.",
   "items": [
     {
@@ -39,9 +39,10 @@
       "id": "spaghetti_pasta",
       "name": "Spaghetti",
       "category": "pasta",
-      "status": "assumed_staple",
+      "status": "confirmed_on_hand",
       "default_unit": "oz",
-      "notes": "The canonical carbonara shape. Use it with the reverse-order technique (sear and build the sauce first, boil the strands last) because thin strands cannot wait in a colander while the mushrooms sear."
+      "perishability": "shelf_stable",
+      "notes": "Confirmed on hand during 2026-12-07 kitchen walk. Use with the reverse-order technique (sear and build the sauce first, boil the strands last) because thin strands cannot wait in a colander while the mushrooms sear."
     },
     {
       "id": "eggs",
@@ -49,6 +50,8 @@
       "category": "dairy_eggs",
       "status": "confirmed_on_hand",
       "default_unit": "yolk",
+      "purchased_at": "2026-12-07",
+      "perishability": "moderate",
       "notes": "Yolks combine with Pecorino Romano and starchy pasta water into a glossy crema with zero heavy cream."
     },
     {
@@ -127,17 +130,17 @@
       "id": "dry_white_wine",
       "name": "Dry white wine",
       "category": "staples",
-      "status": "assumed_staple",
+      "status": "explicitly_absent",
       "default_unit": "cup",
-      "notes": "Dry, not sweet. The deglaze that lifts the mushroom fond and carries the acidity the dish needs; add the starchy pasta water only after the wine has reduced, so the wine does the lifting and the water does the emulsifying."
+      "notes": "Not normally stocked in this kitchen. Kept in the catalog only as an optional deglaze when a bottle happens to be open; lift pan fond with starchy pasta water or stock and supply acidity via fresh lime/lemon instead."
     },
     {
       "id": "lemon",
-      "name": "Fresh lemons",
+      "name": "Fresh citrus (limes or lemons)",
       "category": "produce",
       "status": "assumed_staple",
       "default_unit": "piece",
-      "notes": "Fresh lemon for the plating squeeze. The fresh acid at the end is a required axis of the dish, not a garnish."
+      "notes": "Limes are usually on hand here, lemons whenever available; treated as largely interchangeable finishing acids across savory builds (pasta, seared lamb, or fruity pan glazes)."
     },
     {
       "id": "walnuts",
@@ -170,6 +173,168 @@
       "status": "assumed_staple",
       "default_unit": "oz",
       "notes": "The dish's meat slot is deliberately a family, not one cut. Chinese sausage (lap cheong) is a first-class option and the usual buy here: it is already cured, fatty, and sweet-savory, and it crisps and renders like guanciale, though its sugar browns faster so it needs gentler heat. Guanciale or pancetta is the carbonara-canonical choice. Bacon works but is not something this kitchen usually buys, so the recipe must not assume it."
+    },
+    {
+      "id": "low_sodium_soy_sauce",
+      "name": "Low-sodium soy sauce",
+      "category": "condiments",
+      "status": "assumed_staple",
+      "default_unit": "tbsp",
+      "notes": "Everyday savory/salt backbone for improvising meat stews, marinades, and pan glazes (e.g., Kikkoman Less Sodium)."
+    },
+    {
+      "id": "carrots",
+      "name": "Carrots",
+      "category": "produce",
+      "status": "explicitly_absent",
+      "default_unit": "piece",
+      "notes": "Excluded overall — not wanted as a staple and not assumed in stews or braises."
+    },
+    {
+      "id": "cocoa_powder",
+      "name": "Navitas Organics Organic Cacao Powder",
+      "category": "dried_goods",
+      "status": "confirmed_on_hand",
+      "default_unit": "tbsp",
+      "purchased_at": "2026-12-07",
+      "perishability": "shelf_stable",
+      "quantity_note": "32 oz bag ($15.39, Costco #1829552)",
+      "notes": "Logged from 2026-12-07 Costco Same-Day delivery."
+    },
+    {
+      "id": "chocolate_chips",
+      "name": "Kirkland Signature Semi-Sweet Chocolate Chips",
+      "category": "dried_goods",
+      "status": "confirmed_on_hand",
+      "default_unit": "cup",
+      "purchased_at": "2026-12-07",
+      "perishability": "shelf_stable",
+      "quantity_note": "4.5 lb bag ($13.19, Costco #1331846)",
+      "notes": "Logged from 2026-12-07 Costco Same-Day delivery."
+    },
+    {
+      "id": "milk",
+      "name": "Kirkland Signature Ultra-Filtered 2% Lactose-Free Milk",
+      "category": "dairy_eggs",
+      "status": "confirmed_on_hand",
+      "default_unit": "cup",
+      "purchased_at": "2026-12-07",
+      "perishability": "moderate",
+      "quantity_note": "3 x 64 fl oz half-gallons ($14.29, Costco #1975527)",
+      "notes": "Ultra-filtered lactose-free milk keeps well unopened; once opened, track as moderate perishability. Logged from 2026-12-07 Costco Same-Day delivery."
+    },
+    {
+      "id": "butter",
+      "name": "Kirkland Signature Salted Sweet Cream Butter",
+      "category": "fats",
+      "status": "confirmed_on_hand",
+      "default_unit": "tbsp",
+      "purchased_at": "2026-12-07",
+      "perishability": "moderate",
+      "quantity_note": "4 x 16 oz blocks ($9.78, Costco #41114)",
+      "notes": "Logged from 2026-12-07 Costco Same-Day delivery."
+    },
+    {
+      "id": "vegetable_oil",
+      "name": "Standard vegetable oil",
+      "category": "fats",
+      "status": "confirmed_on_hand",
+      "default_unit": "tbsp",
+      "perishability": "shelf_stable",
+      "notes": "Neutral high-heat cooking oil confirmed during 2026-12-07 kitchen walk."
+    },
+    {
+      "id": "all_purpose_flour",
+      "name": "All-purpose flour",
+      "category": "dried_goods",
+      "status": "confirmed_on_hand",
+      "default_unit": "cup",
+      "perishability": "shelf_stable",
+      "quantity_note": "~20 lb on hand",
+      "notes": "Large ~20 lb supply confirmed during 2026-12-07 kitchen walk; actively look for good uses (flatbreads, roux/pan gravies, hand-pulled/cut noodles, dumplings, baking)."
+    },
+    {
+      "id": "jasmine_rice",
+      "name": "Jasmine rice",
+      "category": "dried_goods",
+      "status": "confirmed_on_hand",
+      "default_unit": "cup",
+      "perishability": "shelf_stable",
+      "notes": "Confirmed during 2026-12-07 kitchen walk."
+    },
+    {
+      "id": "baking_soda",
+      "name": "Baking soda",
+      "category": "staples",
+      "status": "confirmed_on_hand",
+      "default_unit": "tsp",
+      "perishability": "shelf_stable",
+      "notes": "Confirmed during 2026-12-07 kitchen walk (also handy for browning onions/mushrooms faster or velveting meat)."
+    },
+    {
+      "id": "montreal_steak_seasoning",
+      "name": "Montreal steak seasoning",
+      "category": "staples",
+      "status": "confirmed_on_hand",
+      "default_unit": "tsp",
+      "perishability": "shelf_stable",
+      "notes": "Coarse spice blend (pepper, garlic, salt, coriander, dill/chili); confirmed 2026-12-07 and works well on steaks, chops, burgers, and roasted vegetables."
+    },
+    {
+      "id": "shaoxing_wine",
+      "name": "Shaoxing rice wine",
+      "category": "condiments",
+      "status": "confirmed_on_hand",
+      "default_unit": "tbsp",
+      "perishability": "shelf_stable",
+      "notes": "Confirmed during 2026-12-07 kitchen walk; amber huangjiu rice wine for nutty/malty depth in stews, braises, and pan sauces (check bottle for added ~1.5% salt if labeled 'cooking wine')."
+    },
+    {
+      "id": "michiu",
+      "name": "Cooking michiu (clear Taiwanese/Chinese white rice wine)",
+      "category": "condiments",
+      "status": "confirmed_on_hand",
+      "default_unit": "tbsp",
+      "perishability": "shelf_stable",
+      "notes": "Confirmed 2026-12-07 ('cooking michiu'). Clear white rice wine (usually salted ~1.5% in US 'Cooking Michiu' bottles); cuts gamey meat/poultry/fish aromas and deglazes cleanly without Shaoxing's dark color or malty flavor."
+    },
+    {
+      "id": "brioche_buns",
+      "name": "Brioche hamburger buns",
+      "category": "bakery",
+      "status": "confirmed_on_hand",
+      "default_unit": "piece",
+      "perishability": "quick",
+      "notes": "Confirmed during 2026-12-07 kitchen walk."
+    },
+    {
+      "id": "broccoli",
+      "name": "Fresh broccoli",
+      "category": "produce",
+      "status": "confirmed_on_hand",
+      "default_unit": "oz",
+      "purchased_at": "2026-12-07",
+      "perishability": "quick",
+      "quantity_note": "Slightly old — roast soon",
+      "notes": "Flagged during 2026-12-07 kitchen walk as slightly old; roast hot with olive oil/tallow, salt, garlic, Montreal seasoning, or Parmigiano ASAP without waiting for a meat anchor."
+    },
+    {
+      "id": "frozen_hamburger_patties",
+      "name": "Frozen hamburger patties",
+      "category": "proteins",
+      "status": "confirmed_on_hand",
+      "default_unit": "piece",
+      "perishability": "freezer",
+      "notes": "Confirmed during 2026-12-07 kitchen walk as the only recipe meat currently in the freezer."
+    },
+    {
+      "id": "american_cheese",
+      "name": "American cheese (name-brand yellow slices)",
+      "category": "dairy_eggs",
+      "status": "confirmed_on_hand",
+      "default_unit": "slice",
+      "perishability": "moderate",
+      "notes": "Confirmed during 2026-12-07 kitchen walk; melts cleanly onto burgers or into quick cheese/emulsion sauces."
     }
   ]
 }

@@ -557,3 +557,76 @@ def test_show_uses_the_swapped_ingredient_note(
     note_line = out.split("Angel hair pasta", 1)[1].splitlines()[1]
     assert "orecchiette" not in note_line, note_line
     assert "Delicate thin strands" in note_line, note_line
+
+
+def test_use_soon_orders_perishables_oldest_first_and_matches_recipes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_repo_fixture(tmp_path)
+    pantry_path = tmp_path / "data" / "pantry.json"
+    payload = json.loads(pantry_path.read_text(encoding="utf-8"))
+    for item in payload["items"]:
+        if item["id"] == "cremini_mushrooms":
+            item["purchased_at"] = "2026-12-05"
+            item["perishability"] = "quick"
+            item["quantity_note"] = "24 oz pack"
+        elif item["id"] == "garlic":
+            item["purchased_at"] = "2026-12-01"
+            item["perishability"] = "moderate"
+    payload["items"].append(
+        {
+            "id": "boneless_lamb_leg",
+            "name": "Boneless lamb leg roast (portioned)",
+            "category": "proteins",
+            "status": "confirmed_on_hand",
+            "default_unit": "lb",
+            "purchased_at": "2026-12-06",
+            "perishability": "freezer",
+            "quantity_note": "3 x 2 lb bags",
+        }
+    )
+    pantry_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+    assert pantry.cmd_use_soon(tmp_path, as_of="2026-12-07", as_json=True) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["as_of"] == "2026-12-07"
+    assert data["quick"][0]["id"] == "cremini_mushrooms"
+    assert data["quick"][0]["age_days"] == 2
+    assert data["moderate"][0]["id"] == "garlic"
+    assert data["moderate"][0]["age_days"] == 6
+    assert data["freezer"][0]["id"] == "boneless_lamb_leg"
+    assert "cremini_mushrooms" in data["ready_recipes"][0]["matching_use_soon"]
+
+    assert pantry.cmd_use_soon(tmp_path, as_of="2026-12-07", as_json=False) == 0
+    text = capsys.readouterr().out
+    assert "Use first — quick perishables" in text
+    assert "bought 2026-12-05, 2d ago | 24 oz pack" in text
+    assert "Freezer stash" in text
+    assert "without needing a meat centerpiece" in text
+
+
+def test_use_soon_rejects_invalid_as_of_as_single_line(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_repo_fixture(tmp_path)
+    rc = pantry.cmd_use_soon(tmp_path, as_of="2026-13-40", as_json=False)
+    assert rc == 1
+    err = capsys.readouterr().err
+    _assert_single_error_line(err)
+    assert "--as-of" in err
+
+
+@pytest.mark.complete
+def test_just_use_soon_runs_cleanly() -> None:
+    just_bin = shutil.which("just")
+    assert just_bin is not None, "just must be installed in the baseline toolchain"
+    proc = subprocess.run(
+        [just_bin, "use-soon", "--as-of", "2026-12-07"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "Use-soon check (as of 2026-12-07; pull-based):" in proc.stdout
+    assert "cremini_mushrooms" in proc.stdout
