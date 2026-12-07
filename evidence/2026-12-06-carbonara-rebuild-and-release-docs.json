@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-12-07T00:36:57+00:00",
-  "claim": "The cremini pasta is rebuilt as a carbonara-style dish with a required cured-pork anchor and a required brightener, the overstated mushroom-nuttiness claim is corrected in both the recipe and the pantry, and the repository carries an MIT license plus an external README and contribution guide. Repository visibility was not changed.",
-  "source_revision": "cdae171d9acbd09b2e86264ba65f0ccb460946cb",
+  "recorded_at": "2026-12-07T00:55:41+00:00",
+  "claim": "The cremini pasta is rebuilt as a carbonara-style dish whose nutty axis is completed rather than replaced, with a required cured-pork family and a required brightener. The dry-started tallow-seared cremini already give a deep roasted nuttiness, and toasted pine nuts supply the kernel half. The repository carries an MIT license plus an external README and contribution guide. Repository visibility was not changed.",
+  "source_revision": "ec7c5b083ff92b4b11afbfcdb21d178501f47ec1",
   "dirty": false,
   "commands": [
     {
@@ -38,7 +38,7 @@
     {
       "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta",
       "exit_code": 0,
-      "result": "scale x1; 13 required ingredients rendered with reference quantities and the full tasting log"
+      "result": "scale x1; 13 required ingredients rendered, including cured_pork and pine_nuts"
     },
     {
       "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta --servings 4 --anchor 12",
@@ -58,12 +58,13 @@
     "build/reports/test-complete/receipt.json"
   ],
   "non_claims": [
-    "The revised recipe is un-cooked. No check here evaluates technique, balance, or taste; the guanciale, wine, lemon, and pine nut amounts are reasoned proposals that only cook #2 can confirm, and the recipe is correctly marked proposed.",
-    "Whether crisp guanciale, a white wine deglaze, fresh lemon, and toasted pine nuts actually close the flavor gap the cook #1 review described is a hypothesis, not a result.",
-    "The guanciale is marked assumed_staple, not confirmed_on_hand, so a pack still has to be verified on the shelf before the cook.",
+    "The revised recipe is un-cooked. No check here evaluates technique, balance, or taste; the cured pork, wine, lemon, and pine nut amounts are reasoned proposals that only cook #2 can confirm, and the recipe is correctly marked proposed.",
+    "Whether toasted pine nuts are the right kernel half for this bowl, and whether the sweet-savory note of Chinese sausage changes the balance, is a hypothesis, not a result.",
+    "An earlier version of this record claimed the dry-started cremini did not read as nutty and that the nuttiness came only from the pine nuts. That claim was wrong and is withdrawn; the roasted nuttiness is real and strong, and the pine nuts complete it rather than replace it.",
+    "The cured_pork item is marked assumed_staple, not confirmed_on_hand, so whichever cut is used still has to be verified on the shelf before the cook.",
     "The README, LICENSE, and CONTRIBUTING changes prove the files exist and that the checker requires LICENSE; they do not prove an outside contributor can follow them, and no external reader has tried.",
-    "The repository was not made public and nothing was published; the remote is still the private RESMP-DEV/pantry.",
+    "The repository was not made public, nothing was pushed, and the remote is still the private RESMP-DEV/pantry.",
     "The variant renderer keeps the base ingredient note when it swaps an id, so the angel hair and spaghetti swaps still print the small-shaped-pasta note under the swapped row. That is a pre-existing display limitation, not something this change introduced or fixed.",
-    "The ingredient-scoped measurement rule depends on the ingredient names in data/pantry.json; the new pine_nuts, lemon, and dry_white_wine items add single-word keywords such as pine, nuts, lemon, dry, white, and wine, so a future Cook sentence that puts a quantity near one of those words could trip the checker."
+    "The ingredient-scoped measurement rule depends on the ingredient names in data/pantry.json; the pine_nuts, lemon, and dry_white_wine items add single-word keywords such as pine, nuts, lemon, dry, white, and wine, so a future Cook sentence that puts a quantity near one of those words could trip the checker."
   ]
 }
