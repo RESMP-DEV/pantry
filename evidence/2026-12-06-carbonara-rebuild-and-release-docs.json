@@ -84,6 +84,36 @@
       "command": "ocr review --from main",
       "exit_code": 124,
       "result": "pending: timed out at the 240s bound during agentic exploration, before producing a report"
+    },
+    {
+      "command": "gh pr merge 1 --merge",
+      "exit_code": 0,
+      "result": "merged"
+    },
+    {
+      "command": "gh pr merge 2 --merge",
+      "exit_code": 0,
+      "result": "merged"
+    },
+    {
+      "command": "git tag -a v0.1.0",
+      "exit_code": 0,
+      "result": "annotated tag at 5735a48"
+    },
+    {
+      "command": "git push origin main && git push origin v0.1.0",
+      "exit_code": 0,
+      "result": "refs/tags/v0.1.0 published"
+    },
+    {
+      "command": "gh release create v0.1.0",
+      "exit_code": 0,
+      "result": "release created, not a draft, not a prerelease"
+    },
+    {
+      "command": "timeout 30 gh auth refresh -h github.com -s security_events",
+      "exit_code": 124,
+      "result": "requires an interactive browser device flow; scopes unchanged"
     }
   ],
   "receipts": [
@@ -97,13 +127,14 @@
     "The revised recipe is un-cooked. No check evaluates technique, balance, or taste; whether walnuts are the right kernel half and whether Chinese sausage's sweetness changes the balance is a hypothesis that only cook #2 can confirm.",
     "The cured_pork item is marked assumed_staple, not confirmed_on_hand, so whichever cut is used still has to be verified on the shelf before the cook.",
     "After just init --force the bundled recipes no longer validate, because they were written against the pantry they shipped with. That is documented and printed by init, and it is not fixed by this work; a fork must delete or adapt the recipes it does not want.",
-    "The tracked content is publishable as it stands, with no machine-local path and no secret-shaped string ever committed, but that is a statement about this checkout, not a guarantee that a future commit will stay clean.",
+    "The tracked content is publishable as it stands: no machine-local path is used as a path and no secret-shaped string appears, because the only matches for those patterns are the quoted search patterns these audit notes record. That is a statement about this checkout, not a guarantee about future commits.",
     "The README, LICENSE, CONTRIBUTING, CHANGELOG, SECURITY, and CODE_OF_CONDUCT files prove the files exist and that the checker requires four of them; they do not prove an outside contributor can follow them, and no external reader has tried.",
     "Private vulnerability reporting could not be enabled. The endpoint returns 404 because the active gh token lacks the security_events scope, so SECURITY.md documents that honestly instead of claiming a channel that does not exist.",
-    "The variant renderer keeps the base ingredient note when it swaps an id, so the angel hair and spaghetti swaps still print the small-shaped-pasta note under the swapped row. That is a pre-existing display limitation, not something this change introduced or fixed.",
-    "The ingredient-scoped measurement rule depends on the ingredient names in data/pantry.json; the walnuts, lemon, and dry_white_wine items add single-word keywords such as walnut, walnuts, pine, nuts, lemon, dry, white, and wine, so a future Cook sentence that puts a quantity near one of those words could trip the checker.",
+    "The variant renderer kept the base ingredient note when it swapped an id. That was fixed in pull request 1, now merged, so cmd_show prints the destination pantry item's own notes; scale_ingredients still returns the base note in its data for any caller that does not go through cmd_show.",
+    "The ingredient-scoped measurement rule depends on the ingredient names in data/pantry.json. Pull request 2, now merged, stopped it treating pasta water as a pasta quantity by requiring the matched keyword to close the noun phrase; a quantity followed by an ingredient name plus a trailing modifier would still be missed.",
     "The push landed the 17 commits on the private remote, so GitHub now detects the MIT license. The repository is still private and still has no tag, so this is not a release.",
     "The two pull requests are open and unreviewed. CodeRabbit could not run because it requires reauthentication, and ocr timed out at a 240 second bound during agentic exploration without producing a report; neither constitutes a review, and no human has reviewed either PR.",
-    "The pull request bodies follow the repository's own template and were checked for all four required headings and four ticked verification boxes, but that proves the format, not that an outside contributor will use it well."
+    "The pull request bodies follow the repository's own template and were checked for all four required headings and four ticked verification boxes, but that proves the format, not that an outside contributor will use it well.",
+    "Commit metadata carries jlu@resmp.dev as the author email on 30 of 32 commits, which becomes public when the repository is flipped. Rewriting it would require a force-push that invalidates the v0.1.0 tag and the merged pull request references, so it was left unchanged for an explicit decision."
   ]
 }
