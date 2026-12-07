@@ -92,6 +92,15 @@ This is the single canonical plan for `pantry`. [docs/status.md](status.md) owns
 - Set repository topics (`pantry`, `recipes`, `recipe-manager`, `inventory`, `cli`, `python`) on GitHub.
 - Private vulnerability reporting could not be enabled: the endpoint returns 404 because the active `gh` token lacks the `security_events` scope. `SECURITY.md` states this instead of claiming a channel that does not exist.
 
+### 2026-12-06: Making the repository usable by someone other than the maintainer
+
+- Corrected the framing of the release audit. History hygiene was never the real gap for this repository; the tracked content is publishable and needs no rewrite. The actual gap is usability: a fork inherited the maintainer's 21-item inventory and had no way to start a kitchen of its own or to write a recipe without memorizing the frontmatter schema.
+- Added `data/pantry.starter.json`, a generic 10-item pantry whose only statuses are `assumed_staple`, so a new user has something that validates before they have edited anything.
+- Added `data/recipe_template.md`, a complete recipe with valid `+++` frontmatter, two Cook paragraphs, reference quantities, and an empty tasting log, parameterised only by `{slug}` and `{title}`.
+- Added `init` and `new-recipe` verbs to `scripts/pantry.py` with `just` targets. `init` copies the starter over `data/pantry.json` and refuses to overwrite without `--force`, so a user cannot destroy their own inventory by accident. `new-recipe` validates the slug as lowercase kebab-case, refuses to overwrite, and formats the template.
+- Seven new fast tests cover both verbs, including the acceptance path that matters: `init` followed by `new-recipe` produces a repository that passes `pantry-check` without any further edits.
+- Reworked the README start-here path so `just init` is the first command a new user runs, and documented `new-recipe` ahead of the hand-written recipe example.
+
 ## Contracts to preserve
 
 - `AGENTS.md` is the sole instruction file; `CLAUDE.md` stays a relative symlink to `AGENTS.md`.

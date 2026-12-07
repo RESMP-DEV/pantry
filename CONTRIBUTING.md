@@ -6,6 +6,7 @@ This document owns repository procedure: code standards, work-record format, and
 
 - **Fix a check or a CLI rough edge.** Run the relevant tier and include the command and exit code in your report.
 - **Add a recipe.** One file under `recipes/` with valid frontmatter, and a tasting log only if you actually cooked it.
+- **Make it easier to start.** `just init` and `just new-recipe <slug>` write the two files a new fork needs, with valid frontmatter and overwrite guards. Start there rather than hand-writing JSON or memorizing the schema, and extend the starter assets in `data/` rather than adding a second template.
 - **Improve the documentation.** Keep `docs/architecture.md` as the single plan and `docs/status.md` as the single status owner, and do not add a parallel roadmap or component summary.
 
 `data/pantry.json` is the maintainer's real inventory. Do not rewrite it wholesale in a pull request; change only what your contribution needs, and keep `id` values stable and snake_case because recipes refer to them.

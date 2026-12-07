@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import functools
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -20,12 +21,18 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 
+STARTER_PANTRY = "data/pantry.starter.json"
+RECIPE_TEMPLATE = "data/recipe_template.md"
+SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
 COMMANDS_HELP = """pantry dispatcher commands:
   quality        Run repository hygiene, Ruff lint/format, and fast unit checks
   check          Validate data/pantry.json and all recipes/*.md contracts
   test-fast      Run fast offline pytest tier (<5s) and write receipt
   test-complete  Run complete subprocess/end-to-end pytest tier and write receipt
   format         Format scripts/ with Ruff
+  init           Write a starter data/pantry.json for a new kitchen
+  new-recipe <slug>  Write a starter recipe with valid frontmatter
   inventory      Show pantry stock grouped by status
   recipes        List recipes and pantry readiness
   show <slug>    Render and optionally scale a recipe for kitchen use
@@ -341,6 +348,62 @@ def cmd_format(root: Path) -> int:
     return 0
 
 
+@_user_errors
+def cmd_init(root: Path, *, force: bool) -> int:
+    """Write a starter pantry so a new kitchen is not stuck with the maintainer's."""
+    target = root / "data" / "pantry.json"
+    replaced = target.exists()
+    if replaced and not force:
+        raise PantryUserError(
+            f"{target} already exists; pass --force to replace it with a starter pantry"
+        )
+    starter = root / STARTER_PANTRY
+    if not starter.is_file():
+        raise PantryUserError(f"starter pantry missing: {starter}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(starter, target)
+    print(f"Wrote starter pantry to {target}")
+    print(
+        "Set each status to what your shelves actually hold, then run `just pantry-check`."
+    )
+    if replaced:
+        print(
+            "Note: recipes under recipes/ were written against the pantry you just "
+            "replaced, so they may no longer validate. Delete or adapt the ones you "
+            "do not want before relying on `just pantry-check`."
+        )
+    return 0
+
+
+@_user_errors
+def cmd_new_recipe(root: Path, slug: str, *, title: str | None) -> int:
+    """Write a valid starter recipe so a new author need not memorize the schema."""
+    if not SLUG_RE.fullmatch(slug):
+        raise PantryUserError(
+            "slug must be lowercase kebab-case (letters, digits, single hyphens), "
+            f"got {slug!r}"
+        )
+    target = root / "recipes" / f"{slug}.md"
+    if target.exists():
+        raise PantryUserError(f"{target} already exists")
+    template_path = root / RECIPE_TEMPLATE
+    if not template_path.is_file():
+        raise PantryUserError(f"recipe template missing: {template_path}")
+    resolved_title = title or slug.replace("-", " ").title()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(
+        template_path.read_text(encoding="utf-8").format(
+            slug=slug, title=resolved_title
+        ),
+        encoding="utf-8",
+    )
+    print(f"Wrote starter recipe to {target}")
+    print(
+        "Rewrite the Cook narrative and reference quantities, then run `just pantry-check`."
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args_list = list(sys.argv[1:] if argv is None else argv)
     if not args_list:
@@ -359,6 +422,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("test-fast")
     sub.add_parser("test-complete")
     sub.add_parser("format")
+
+    p_init = sub.add_parser("init")
+    p_init.add_argument("--force", action="store_true")
+
+    p_new = sub.add_parser("new-recipe")
+    p_new.add_argument("slug")
+    p_new.add_argument("--title", default=None)
 
     p_inv = sub.add_parser("inventory")
     p_inv.add_argument(
@@ -408,6 +478,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if ns.command == "format":
         return cmd_format(root)
+
+    if ns.command == "init":
+        return cmd_init(root, force=ns.force)
+
+    if ns.command == "new-recipe":
+        return cmd_new_recipe(root, ns.slug, title=ns.title)
 
     if ns.command == "inventory":
         return cmd_inventory(root, ns.status)

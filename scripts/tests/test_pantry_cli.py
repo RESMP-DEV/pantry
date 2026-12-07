@@ -45,6 +45,13 @@ def _copy_repo_fixture(root: Path) -> Path:
     return root
 
 
+def _copy_starter_assets(root: Path) -> None:
+    """Copy only the starter assets, so a scratch root looks like a fresh fork."""
+    (root / "data").mkdir(parents=True, exist_ok=True)
+    for name in ("pantry.starter.json", "recipe_template.md"):
+        shutil.copyfile(ROOT / "data" / name, root / "data" / name)
+
+
 def _copy_repo_tree(dest: Path) -> Path:
     """Copy the whole repository into dest so a run cannot touch real receipts."""
     shutil.copytree(
@@ -409,3 +416,109 @@ def test_just_recipes_exits_nonzero_when_a_recipe_is_invalid(tmp_path: Path) -> 
     )
     assert proc.returncode != 0
     assert "INVALID" in proc.stdout
+
+
+def test_starter_pantry_is_valid() -> None:
+    """A fork's first `just init` must produce a pantry the checker accepts."""
+    payload = json.loads(
+        (ROOT / "data" / "pantry.starter.json").read_text(encoding="utf-8")
+    )
+    errors, items_by_id = check_pantry.validate_pantry_data(payload)
+    assert errors == []
+    assert len(items_by_id) == 10
+
+
+def test_init_writes_a_valid_starter_pantry(tmp_path: Path) -> None:
+    _copy_starter_assets(tmp_path)
+    assert pantry.cmd_init(tmp_path, force=False) == 0
+    target = tmp_path / "data" / "pantry.json"
+    assert target.is_file()
+    errors, _ = check_pantry.validate_pantry_data(
+        json.loads(target.read_text(encoding="utf-8"))
+    )
+    assert errors == []
+
+
+def test_init_refuses_to_overwrite_without_force(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_starter_assets(tmp_path)
+    target = tmp_path / "data" / "pantry.json"
+    target.write_text('{"schema_version": 1, "items": []}\n', encoding="utf-8")
+    assert pantry.cmd_init(tmp_path, force=False) == 1
+    _assert_single_error_line(capsys.readouterr().err)
+    assert target.read_text(encoding="utf-8") == '{"schema_version": 1, "items": []}\n'
+
+
+def test_init_force_replaces_an_existing_pantry(tmp_path: Path) -> None:
+    _copy_starter_assets(tmp_path)
+    target = tmp_path / "data" / "pantry.json"
+    target.write_text("stale\n", encoding="utf-8")
+    assert pantry.cmd_init(tmp_path, force=True) == 0
+    payload = json.loads(target.read_text(encoding="utf-8"))
+    assert payload["schema_version"] == 1
+    assert len(payload["items"]) == 10
+
+
+def test_new_recipe_scaffold_validates_against_the_starter_pantry(
+    tmp_path: Path,
+) -> None:
+    """The whole point of the scaffold: init plus new-recipe must pass the checker."""
+    _copy_starter_assets(tmp_path)
+    (tmp_path / "recipes").mkdir()
+    assert pantry.cmd_init(tmp_path, force=False) == 0
+    assert pantry.cmd_new_recipe(tmp_path, "tuesday-pasta", title="Tuesday Pasta") == 0
+    passed, checks, _ = check_pantry.run_pantry_check(tmp_path, write_report=False)
+    assert passed is True, checks
+    text = (tmp_path / "recipes" / "tuesday-pasta.md").read_text(encoding="utf-8")
+    assert 'slug = "tuesday-pasta"' in text
+    assert 'title = "Tuesday Pasta"' in text
+
+
+def test_new_recipe_rejects_a_non_kebab_slug(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_starter_assets(tmp_path)
+    assert pantry.cmd_new_recipe(tmp_path, "Bad Slug", title=None) == 1
+    _assert_single_error_line(capsys.readouterr().err)
+    assert not (tmp_path / "recipes" / "Bad Slug.md").exists()
+
+
+def test_new_recipe_refuses_to_overwrite(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _copy_starter_assets(tmp_path)
+    (tmp_path / "recipes").mkdir()
+    (tmp_path / "recipes" / "dupe.md").write_text("existing\n", encoding="utf-8")
+    assert pantry.cmd_new_recipe(tmp_path, "dupe", title=None) == 1
+    _assert_single_error_line(capsys.readouterr().err)
+    assert (tmp_path / "recipes" / "dupe.md").read_text(
+        encoding="utf-8"
+    ) == "existing\n"
+
+
+@pytest.mark.complete
+def test_just_new_recipe_forwards_a_multi_word_title(tmp_path: Path) -> None:
+    """`just` re-splits variadic args, so the title must be bound as one parameter."""
+    just_bin = shutil.which("just")
+    assert just_bin is not None, "just must be installed in the baseline toolchain"
+    repo = tmp_path / "repo"
+    shutil.copytree(
+        ROOT,
+        repo,
+        ignore=shutil.ignore_patterns(
+            ".git", "build", ".worktrees", "__pycache__", ".pytest_cache", ".ruff_cache"
+        ),
+        symlinks=True,
+    )
+    (repo / "recipes").mkdir(exist_ok=True)
+    proc = subprocess.run(
+        [just_bin, "new-recipe", "test-dish", "Test Dish"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    text = (repo / "recipes" / "test-dish.md").read_text(encoding="utf-8")
+    assert 'title = "Test Dish"' in text

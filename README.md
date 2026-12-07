@@ -28,8 +28,10 @@ No virtualenv is required for the kitchen verbs.
 
 ```bash
 just                       # list dispatcher commands
+just init                  # start your own kitchen: writes a generic starter pantry
 just inventory             # what is on hand, grouped by stock status
 just recipes               # every recipe, its status, and whether it validates
+just new-recipe my-dish "My Dish"  # write a valid starter recipe you can fill in
 just show cremini-yolk-glaze-pasta
 just show cremini-yolk-glaze-pasta --servings 4
 just show cremini-yolk-glaze-pasta --anchor 12 --variant spaghetti-carbonara-style
@@ -59,11 +61,28 @@ Statuses mean what they say: a recipe is `proposed` until a real kitchen run and
 
 ## Make it yours
 
-`data/pantry.json` in this repository is the maintainer's real inventory, not a sample. To use `pantry` for your own kitchen, edit that file directly: change `status` values as you verify your shelves, delete what you will never stock, and add what you buy. Keep each `id` stable and snake_case, because recipes refer to it.
+`data/pantry.json` in this repository is the maintainer's real inventory, not a sample. That is deliberate: the recipes are real cooking, and the inventory is part of the record. It is also exactly why a fork needs a starting point of its own, because otherwise you inherit someone else's shelves and every recipe validates against food you do not have.
+
+```bash
+just init          # writes a generic 10-item starter pantry, refuses to overwrite
+just init --force  # replace the maintainer's inventory with the starter
+```
+
+`init` copies `data/pantry.starter.json` over `data/pantry.json` and refuses to overwrite without `--force`, so you cannot destroy your own inventory by accident. Then edit the result: set each `status` to what your shelves actually hold, delete what you will never stock, and add what you buy. Keep each `id` stable and snake_case, because recipes refer to it.
+
+One consequence to expect: the recipes under `recipes/` are real cooking written against the pantry they shipped with, so after `init --force` they will not validate against a generic starter pantry. That is not a bug, and `init` says so when it replaces an existing inventory. Delete or adapt the recipes you do not want, then run `just pantry-check` again.
 
 ## Add a recipe
 
-Create `recipes/<slug>.md`. The `slug` field must match the filename.
+```bash
+just new-recipe tuesday-eggs "Tuesday Eggs"
+```
+
+That writes `recipes/tuesday-eggs.md` with valid frontmatter, two Cook paragraphs, reference quantities, and an empty tasting log, all of which pass `just pantry-check` against the starter pantry. Rewrite the narrative and the amounts, then run the check again. The slug must be lowercase kebab-case and must match the filename.
+
+`just` binds the title as one parameter, so a multi-word title survives; if you call the dispatcher directly instead, quote it: `python3 scripts/pantry.py new-recipe tuesday-eggs --title "Tuesday Eggs"`.
+
+If you would rather write the file by hand, this is the shape:
 
 ```markdown
 +++

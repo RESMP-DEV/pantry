@@ -21,6 +21,11 @@ Until then `Unreleased` is the only section.
   section, and the required-check matrix.
 - `SECURITY.md` and `CODE_OF_CONDUCT.md`.
 - Issue and pull request templates under `.github/`.
+- `init` and `new-recipe` verbs with `just` targets, so a fork can write a starter
+  pantry and a valid recipe scaffold instead of hand-writing JSON or memorizing
+  the frontmatter schema. `init` refuses to overwrite without `--force`.
+- `data/pantry.starter.json` and `data/recipe_template.md`, the two starter assets
+  those verbs copy from.
 - `cured_pork`, `dry_white_wine`, `lemon`, `walnuts`, and `spaghetti_pasta`
   pantry items.
 - A `spaghetti-carbonara-style` recipe variant.

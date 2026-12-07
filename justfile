@@ -21,6 +21,14 @@ test-complete:
 format:
     python3 scripts/pantry.py format
 
+# Write a starter data/pantry.json for a new kitchen; refuses to overwrite without --force.
+init *args:
+    python3 scripts/pantry.py init {{args}}
+
+# Write a starter recipe with valid frontmatter.
+new-recipe slug title="":
+    python3 scripts/pantry.py new-recipe {{slug}} --title "{{title}}"
+
 # List tracked pantry items grouped by stock status.
 inventory *args:
     python3 scripts/pantry.py inventory {{args}}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-06",
+  "notes": "Starter pantry for a new kitchen. Replace these items and statuses with what you actually stock. confirmed_on_hand means you checked and it is there; reserve means held back for a specific use; assumed_staple means plausibly on hand and usable in a recipe; explicitly_absent means a recipe may not require it.",
+  "items": [
+    {
+      "id": "kosher_salt",
+      "name": "Kosher salt",
+      "category": "staples",
+      "status": "assumed_staple",
+      "default_unit": "tsp",
+      "notes": "Seasoning and pasta water."
+    },
+    {
+      "id": "black_pepper",
+      "name": "Freshly cracked black pepper",
+      "category": "staples",
+      "status": "assumed_staple",
+      "default_unit": "tsp",
+      "notes": "Coarsely cracked."
+    },
+    {
+      "id": "olive_oil",
+      "name": "Extra-virgin olive oil",
+      "category": "fats",
+      "status": "assumed_staple",
+      "default_unit": "tbsp",
+      "notes": "Cooking fat and finishing oil."
+    },
+    {
+      "id": "butter",
+      "name": "Butter",
+      "category": "fats",
+      "status": "assumed_staple",
+      "default_unit": "tbsp",
+      "notes": "For pan sauces and finishing."
+    },
+    {
+      "id": "eggs",
+      "name": "Large eggs",
+      "category": "dairy_eggs",
+      "status": "assumed_staple",
+      "default_unit": "yolk",
+      "notes": "Yolks for enrichment, whole eggs for everything else."
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic cloves",
+      "category": "produce",
+      "status": "assumed_staple",
+      "default_unit": "clove",
+      "notes": "Thinly sliced or smashed."
+    },
+    {
+      "id": "onion",
+      "name": "Onions",
+      "category": "produce",
+      "status": "assumed_staple",
+      "default_unit": "piece",
+      "notes": "Yellow unless a recipe says otherwise."
+    },
+    {
+      "id": "small_pasta",
+      "name": "Small shaped pasta",
+      "category": "pasta",
+      "status": "assumed_staple",
+      "default_unit": "oz",
+      "notes": "Orecchiette, casarecce, fusilli, radiatori, gemelli, or farfalle."
+    },
+    {
+      "id": "parmesan",
+      "name": "Parmesan, freshly grated from a block",
+      "category": "dairy_eggs",
+      "status": "assumed_staple",
+      "default_unit": "cup",
+      "notes": "A hard aged cheese; swap in Pecorino Romano for a sharper bite."
+    },
+    {
+      "id": "lemon",
+      "name": "Fresh lemons",
+      "category": "produce",
+      "status": "assumed_staple",
+      "default_unit": "piece",
+      "notes": "Fresh acid at the end lifts almost everything."
+    }
+  ]
+}
