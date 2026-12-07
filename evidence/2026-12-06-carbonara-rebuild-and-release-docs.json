@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-12-07T00:55:41+00:00",
-  "claim": "The cremini pasta is rebuilt as a carbonara-style dish whose nutty axis is completed rather than replaced, with a required cured-pork family and a required brightener. The dry-started tallow-seared cremini already give a deep roasted nuttiness, and toasted pine nuts supply the kernel half. The repository carries an MIT license plus an external README and contribution guide. Repository visibility was not changed.",
-  "source_revision": "ec7c5b083ff92b4b11afbfcdb21d178501f47ec1",
+  "recorded_at": "2026-12-07T01:04:28+00:00",
+  "claim": "The cremini pasta is rebuilt as a carbonara-style dish whose nutty axis is completed rather than replaced, with a required cured-pork family, a required brightener, and toasted walnuts as the kernel half of the nutty aspect. The repository carries an MIT license, an external README, a contribution guide, a changelog, a security policy, a conduct policy, and issue and PR templates, with the license and policy files enforced by scripts/check_quality.py. Repository visibility was not changed and nothing was pushed.",
+  "source_revision": "c7c2fc81b63a03c1d7b6918b04d17ffd1f6c02d9",
   "dirty": false,
   "commands": [
     {
       "command": "just quality",
       "exit_code": 0,
-      "result": "11 canonical files present, including LICENSE; ruff check and format clean; pytest-fast at 43 passed"
+      "result": "14 canonical files present, including LICENSE, CHANGELOG.md, SECURITY.md, and CODE_OF_CONDUCT.md; ruff check and format clean; pytest-fast at 43 passed"
     },
     {
       "command": "just pantry-check",
@@ -31,24 +31,34 @@
       "result": "cremini-yolk-glaze-pasta [proposed] (medium sauce, 2 servings) -> VALID; exclusions heavy_cream, tomatoes, costco_pesto; variants morel-depth-boost, angel-hair-reverse-order, spaghetti-carbonara-style"
     },
     {
-      "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta --anchor 12 --variant angel-hair-reverse-order",
-      "exit_code": 0,
-      "result": "scale x1.5; 12 oz angel hair, 12 oz cremini, 0.75 cup Pecorino Romano"
-    },
-    {
       "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta",
       "exit_code": 0,
-      "result": "scale x1; 13 required ingredients rendered, including cured_pork and pine_nuts"
+      "result": "scale x1; 13 required ingredients rendered, including cured_pork and walnuts"
     },
     {
-      "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta --servings 4 --anchor 12",
-      "exit_code": 1,
-      "result": "one-line error, no traceback"
+      "command": "git log --oneline origin/main..HEAD",
+      "exit_code": 0,
+      "result": "10 commits unpushed at audit time; origin/main was at ed55f8d and had never seen the LICENSE"
     },
     {
-      "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta --variant nope",
-      "exit_code": 1,
-      "result": "one-line error naming the available variants"
+      "command": "gh repo view RESMP-DEV/pantry --json name,visibility,description,repositoryTopics,licenseInfo,defaultBranchRef,hasIssuesEnabled",
+      "exit_code": 0,
+      "result": "visibility PRIVATE, default branch main, description set, licenseInfo null before the push, repositoryTopics null before topics were added"
+    },
+    {
+      "command": "git log --all -S'/Users/kearm' --oneline",
+      "exit_code": 0,
+      "result": "empty, so no machine-local path was ever committed"
+    },
+    {
+      "command": "rg -n -i \"api[_-]?key|secret|password|BEGIN [A-Z ]*PRIVATE KEY|ghp_|sk-[A-Za-z0-9]\"",
+      "exit_code": 0,
+      "result": "one hit, a docstring in scripts/check_quality.py that says it avoids leaking host secrets; no credential-shaped string"
+    },
+    {
+      "command": "git ls-files | wc -l && du -sh .git",
+      "exit_code": 0,
+      "result": "28 tracked files; 924K of history; largest tracked file 28K"
     }
   ],
   "receipts": [
@@ -58,13 +68,16 @@
     "build/reports/test-complete/receipt.json"
   ],
   "non_claims": [
-    "The revised recipe is un-cooked. No check here evaluates technique, balance, or taste; the cured pork, wine, lemon, and pine nut amounts are reasoned proposals that only cook #2 can confirm, and the recipe is correctly marked proposed.",
-    "Whether toasted pine nuts are the right kernel half for this bowl, and whether the sweet-savory note of Chinese sausage changes the balance, is a hypothesis, not a result.",
-    "An earlier version of this record claimed the dry-started cremini did not read as nutty and that the nuttiness came only from the pine nuts. That claim was wrong and is withdrawn; the roasted nuttiness is real and strong, and the pine nuts complete it rather than replace it.",
+    "The revised recipe is un-cooked. No check here evaluates technique, balance, or taste; the cured pork, wine, lemon, and walnut amounts are reasoned proposals that only cook #2 can confirm, and the recipe is correctly marked proposed.",
+    "Whether toasted walnuts are the right kernel half for this bowl, and whether the sweet-savory note of Chinese sausage changes the balance, is a hypothesis, not a result.",
+    "An earlier version of this record claimed the dry-started cremini did not read as nutty and that the nuttiness came only from the pine nuts. That claim was wrong and is withdrawn; the roasted nuttiness is real and strong, and the walnuts complete it rather than replace it.",
     "The cured_pork item is marked assumed_staple, not confirmed_on_hand, so whichever cut is used still has to be verified on the shelf before the cook.",
-    "The README, LICENSE, and CONTRIBUTING changes prove the files exist and that the checker requires LICENSE; they do not prove an outside contributor can follow them, and no external reader has tried.",
+    "The release audit describes GitHub state at audit time. origin/main was at ed55f8d with 10 commits unpushed, so GitHub reported licenseInfo null; that is a publishing gap, not a content gap, and it changes the moment the commits are pushed.",
+    "The tracked content is publishable as it stands (no machine-local path, no secret-shaped string, no .github ever committed, 28 tracked files, 924K of history), but that is a statement about this checkout, not a guarantee that a future commit will stay clean.",
+    "The README, LICENSE, CONTRIBUTING, CHANGELOG, SECURITY, and CODE_OF_CONDUCT files prove the files exist and that the checker requires four of them; they do not prove an outside contributor can follow them, and no external reader has tried.",
+    "Private vulnerability reporting could not be enabled. The endpoint returns 404 because the active gh token lacks the security_events scope, so SECURITY.md documents that honestly instead of claiming a channel that does not exist.",
     "The repository was not made public, nothing was pushed, and the remote is still the private RESMP-DEV/pantry.",
     "The variant renderer keeps the base ingredient note when it swaps an id, so the angel hair and spaghetti swaps still print the small-shaped-pasta note under the swapped row. That is a pre-existing display limitation, not something this change introduced or fixed.",
-    "The ingredient-scoped measurement rule depends on the ingredient names in data/pantry.json; the pine_nuts, lemon, and dry_white_wine items add single-word keywords such as pine, nuts, lemon, dry, white, and wine, so a future Cook sentence that puts a quantity near one of those words could trip the checker."
+    "The ingredient-scoped measurement rule depends on the ingredient names in data/pantry.json; the walnuts, lemon, and dry_white_wine items add single-word keywords such as walnut, walnuts, pine, nuts, lemon, dry, white, and wine, so a future Cook sentence that puts a quantity near one of those words could trip the checker."
   ]
 }
