@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-12-07T01:04:28+00:00",
-  "claim": "The cremini pasta is rebuilt as a carbonara-style dish whose nutty axis is completed rather than replaced, with a required cured-pork family, a required brightener, and toasted walnuts as the kernel half of the nutty aspect. The repository carries an MIT license, an external README, a contribution guide, a changelog, a security policy, a conduct policy, and issue and PR templates, with the license and policy files enforced by scripts/check_quality.py. Repository visibility was not changed and nothing was pushed.",
-  "source_revision": "c7c2fc81b63a03c1d7b6918b04d17ffd1f6c02d9",
+  "recorded_at": "2026-12-07T01:15:10+00:00",
+  "claim": "The repository is usable by someone other than the maintainer: a fork can run `just init` to write a generic starter pantry and `just new-recipe <slug> <title>` to write a recipe that passes the checker without hand-writing JSON or memorizing the frontmatter schema. The cremini pasta is a carbonara-style dish whose nutty axis is completed rather than replaced, with a required cured-pork family, a required brightener, and toasted walnuts as the kernel half. The repository carries an MIT license, an external README, a contribution guide, a changelog, a security policy, a conduct policy, and issue and PR templates, with the policy files enforced by scripts/check_quality.py. Repository visibility was not changed and nothing was pushed.",
+  "source_revision": "a8a00bab7175481c44a33ab1e68b4b5fde60fc7d",
   "dirty": false,
   "commands": [
     {
       "command": "just quality",
       "exit_code": 0,
-      "result": "14 canonical files present, including LICENSE, CHANGELOG.md, SECURITY.md, and CODE_OF_CONDUCT.md; ruff check and format clean; pytest-fast at 43 passed"
+      "result": "14 canonical files present, including LICENSE, CHANGELOG.md, SECURITY.md, and CODE_OF_CONDUCT.md; ruff check and format clean; pytest-fast at 50 passed"
     },
     {
       "command": "just pantry-check",
@@ -18,12 +18,12 @@
     {
       "command": "just test-fast",
       "exit_code": 0,
-      "result": "43 passed, 12 deselected"
+      "result": "50 passed, 13 deselected"
     },
     {
       "command": "just test-complete",
       "exit_code": 0,
-      "result": "12 passed, 43 deselected"
+      "result": "13 passed, 50 deselected"
     },
     {
       "command": "just recipes",
@@ -31,19 +31,19 @@
       "result": "cremini-yolk-glaze-pasta [proposed] (medium sauce, 2 servings) -> VALID; exclusions heavy_cream, tomatoes, costco_pesto; variants morel-depth-boost, angel-hair-reverse-order, spaghetti-carbonara-style"
     },
     {
-      "command": "python3 scripts/pantry.py show cremini-yolk-glaze-pasta",
+      "command": "fork simulation: just init --force, unlink the bundled recipe, just new-recipe test-dish \"Test Dish\", just pantry-check",
       "exit_code": 0,
-      "result": "scale x1; 13 required ingredients rendered, including cured_pork and walnuts"
+      "result": "init printed its note about the replaced inventory; the scaffolded recipe passed both pantry-schema and recipe checks; just recipes reported test-dish [proposed] -> VALID"
     },
     {
       "command": "git log --oneline origin/main..HEAD",
       "exit_code": 0,
-      "result": "10 commits unpushed at audit time; origin/main was at ed55f8d and had never seen the LICENSE"
+      "result": "13 commits unpushed at audit time; origin/main was at ed55f8d and had never seen the LICENSE"
     },
     {
-      "command": "gh repo view RESMP-DEV/pantry --json name,visibility,description,repositoryTopics,licenseInfo,defaultBranchRef,hasIssuesEnabled",
+      "command": "gh repo view RESMP-DEV/pantry --json visibility,licenseInfo,repositoryTopics,defaultBranchRef",
       "exit_code": 0,
-      "result": "visibility PRIVATE, default branch main, description set, licenseInfo null before the push, repositoryTopics null before topics were added"
+      "result": "visibility PRIVATE, default branch main, licenseInfo null before the push, repositoryTopics null before topics were added"
     },
     {
       "command": "git log --all -S'/Users/kearm' --oneline",
@@ -54,11 +54,6 @@
       "command": "rg -n -i \"api[_-]?key|secret|password|BEGIN [A-Z ]*PRIVATE KEY|ghp_|sk-[A-Za-z0-9]\"",
       "exit_code": 0,
       "result": "one hit, a docstring in scripts/check_quality.py that says it avoids leaking host secrets; no credential-shaped string"
-    },
-    {
-      "command": "git ls-files | wc -l && du -sh .git",
-      "exit_code": 0,
-      "result": "28 tracked files; 924K of history; largest tracked file 28K"
     }
   ],
   "receipts": [
@@ -72,8 +67,10 @@
     "Whether toasted walnuts are the right kernel half for this bowl, and whether the sweet-savory note of Chinese sausage changes the balance, is a hypothesis, not a result.",
     "An earlier version of this record claimed the dry-started cremini did not read as nutty and that the nuttiness came only from the pine nuts. That claim was wrong and is withdrawn; the roasted nuttiness is real and strong, and the walnuts complete it rather than replace it.",
     "The cured_pork item is marked assumed_staple, not confirmed_on_hand, so whichever cut is used still has to be verified on the shelf before the cook.",
-    "The release audit describes GitHub state at audit time. origin/main was at ed55f8d with 10 commits unpushed, so GitHub reported licenseInfo null; that is a publishing gap, not a content gap, and it changes the moment the commits are pushed.",
-    "The tracked content is publishable as it stands (no machine-local path, no secret-shaped string, no .github ever committed, 28 tracked files, 924K of history), but that is a statement about this checkout, not a guarantee that a future commit will stay clean.",
+    "The starter pantry and recipe scaffold prove that a fresh fork can produce a repository that passes pantry-check with no further edits. They do not prove the scaffold teaches good cooking, and the scaffolded recipe is deliberately plain.",
+    "After `just init --force` the bundled recipes no longer validate, because they were written against the pantry they shipped with. That is documented and printed by init, and it is not fixed by this work; a fork must delete or adapt the recipes it does not want.",
+    "The release audit describes GitHub state at audit time. origin/main was at ed55f8d with 13 commits unpushed, so GitHub reported licenseInfo null; that is a publishing gap, not a content gap, and it changes the moment the commits are pushed.",
+    "The tracked content is publishable as it stands (no machine-local path, no secret-shaped string, no .github ever committed), but that is a statement about this checkout, not a guarantee that a future commit will stay clean.",
     "The README, LICENSE, CONTRIBUTING, CHANGELOG, SECURITY, and CODE_OF_CONDUCT files prove the files exist and that the checker requires four of them; they do not prove an outside contributor can follow them, and no external reader has tried.",
     "Private vulnerability reporting could not be enabled. The endpoint returns 404 because the active gh token lacks the security_events scope, so SECURITY.md documents that honestly instead of claiming a channel that does not exist.",
     "The repository was not made public, nothing was pushed, and the remote is still the private RESMP-DEV/pantry.",
